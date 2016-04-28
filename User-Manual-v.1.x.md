@@ -1,19 +1,15 @@
-# UNDER CONSTRUCTION...please see Manual for current 
+# UNDER CONSTRUCTION...please see the [User Manual][1] for current page 
 
 # GBS SNP Calling Reference Optional Pipeline (GBS-SNP-CROP) User Manual
 
-> Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale
-
+> Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale  
 > Department of Biological Science, University of New Hampshire, Durham, NH, USA
-
 
 ## PIPELINE WORKFLOW
 * **Stage 1. Process the raw GBS data**
 
-*Step 1: Parse the raw reads*
-
-*Step 2: Trim based on quality* 
-
+*Step 1: Parse the raw reads*  
+*Step 2: Trim based on quality*  
 *Step 3: Demultiplex*
 
 * **Stage 2. Build the Mock Reference** 
@@ -22,8 +18,7 @@
 
 * **Stage 3. Map the processed reads and generate standardized alignment files**
 
-*Step 5: Align with BWA-mem and process with SAMtools*
-
+*Step 5: Align with BWA-mem and process with SAMtools*  
 *Step 6: Parse mpileup output and produce the SNP discovery master matrix*
 
 * **Stage 4. Call SNPs and Genotypes**
@@ -206,9 +201,9 @@ Output filename example:
 
 **Requirements:**
 
--[Java 7][1] or higher
+-[Java 7][2] or higher
 
--[Trimmomatic][2] (Bolger et al., 2014)
+-[Trimmomatic][3] (Bolger et al., 2014)
 
 * **Details:**
 
@@ -218,7 +213,7 @@ Trimmomatic performs a variety of useful trimming tasks for Illumina data, of wh
 -SLIDINGWINDOW: Scan the read with a sliding window and truncate once the average quality within the window falls below the specified threshold.
 -TRAILING: Trim bases from the end of a read, if below the specified quality threshold.
 -MINLEN: Cull a trimmed read entirely if its length is below a specified minimum.
-More information about Trimmomatic, including detailed descriptions of parameters, can be found at [http://www.usadellab.org/cms/?page=trimmomatic][2]
+More information about Trimmomatic, including detailed descriptions of parameters, can be found at [http://www.usadellab.org/cms/?page=trimmomatic][3]
 Please note that users may use read-cleaning bioinformatics tools other than those specified in the Steps 1 and 2 above. In that situation, we encourage users to concatenate all surviving R1 reads into a single FASTQ file per library/lane, and the same for the corresponding R2 reads (for PE data), because Step 3 (Demultiplex) requires this arrangement.
 
 
@@ -369,9 +364,9 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d SE -b barcodesID.txt -rl 150 -pl
 
 **Requirements:**
 
--[PEAR][3] (Zhang et al., 2014)
+-[PEAR][4] (Zhang et al., 2014)
 
--[USEARCH][4] (Edgar, 2010)
+-[USEARCH][5] (Edgar, 2010)
 
 **Details:**
 
@@ -491,8 +486,8 @@ Note: One complete set of the above output files is created for each genotype in
 
 
 
-
-[1]:https://www.java.com/en/
-[2]:http://www.usadellab.org/cms/?page=trimmomatic
-[3]:http://sco.h-its.org/exelixis/web/software/pear/
-[4]:http://www.drive5.com/usearch/
+[1]:https://github.com/halelab/GBS-SNP-CROP/blob/master/GBS-SNP-CROP-UserManual.pdf
+[2]:https://www.java.com/en/
+[3]:http://www.usadellab.org/cms/?page=trimmomatic
+[4]:http://sco.h-its.org/exelixis/web/software/pear/
+[5]:http://www.drive5.com/usearch/
