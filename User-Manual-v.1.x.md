@@ -121,7 +121,7 @@ Output files are placed in the following three directories:
 
 ./distribs: Text files containing read length distribution summaries.
 
-* **Details:**
+**Details:**
 
 The code associated with Step 1 is compatible with Illumina1.8+ sequencing data, where the input files are assumed to be CASAVA-processed, compressed (*.gz) FASTQ files, either paired-end (i.e. R1 and R2) or single-end (i.e. R1). As per the protocol developed by Poland et al. (2012), these FASTQ files are assumed to contain multiplexed reads from a barcoded library of genotypes. To execute this stage of the pipeline, an auxiliary text file is required that associates each barcode with its corresponding genotype ID (see example "Barcode-ID" file in Appendix A). The script for Step 1 processes the raw reads in a relatively standard manner, beginning by searching the R1 read for a high-confidence barcode sequence (i.e. no more than one mismatch, relative to the provided list of barcodes) immediately preceding the expected cut site remnant of the less frequent cutter. If both barcode and cut site are found, they are trimmed from the read, the barcode is appended to the R1 read headers (and the R2 read headers, for PE data), and the annotated read(s) are retained for further processing. This first parsing script then searches for the 3'-ends of the GBS fragment, indicated by the in-line presence of the Illumina common adapter, coupled with the appropriate cut site residue. If found, the reads are truncated appropriately. Finally, all reads consisting of a majority of uncalled bases (i.e. N’s) are discarded.
 
@@ -140,7 +140,7 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 
 -**ph**: Trimmomatic Phred scale: 33 or 64 (numeric)
 
--**-ad**: Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TrueSeq2-PE.fa:2:30:10***
+-**ad**: Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TrueSeq2-PE.fa:2:30:10***
 
 -**l**: Trimmomatic LEADING parameter value (numeric)
 
@@ -204,9 +204,9 @@ Output filename example:
 
 **Requirements:**
 
--Java 7 or higher
+-[Java 7][1] or higher
 
--Trimmomatic (Bolger et al., 2014)
+-[Trimmomatic][2] (Bolger et al., 2014)
 
 * **Details:**
 
@@ -216,8 +216,9 @@ Trimmomatic performs a variety of useful trimming tasks for Illumina data, of wh
 -SLIDINGWINDOW: Scan the read with a sliding window and truncate once the average quality within the window falls below the specified threshold.
 -TRAILING: Trim bases from the end of a read, if below the specified quality threshold.
 -MINLEN: Cull a trimmed read entirely if its length is below a specified minimum.
-More information about Trimmomatic, including detailed descriptions of parameters, can be found at [http://www.usadellab.org/cms/?page=trimmomatic][1]
+More information about Trimmomatic, including detailed descriptions of parameters, can be found at [http://www.usadellab.org/cms/?page=trimmomatic][2]
 Please note that users may use read-cleaning bioinformatics tools other than those specified in the Steps 1 and 2 above. In that situation, we encourage users to concatenate all surviving R1 reads into a single FASTQ file per library/lane, and the same for the corresponding R2 reads (for PE data), because Step 3 (Demultiplex) requires this arrangement.
+
 
 ### Step 3: Demultiplex
 **Perl script: GBS-SNP-CROP-3.pl**
@@ -237,7 +238,7 @@ Please note that users may use read-cleaning bioinformatics tools other than tho
 **UNIX command example:**
 
 ```bash
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -b barcodesID.txt -fq FileNameSeed
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d PE -b barcodesID.txt -fq FileNameSeed
 ```
 
 **Inputs:**
@@ -263,7 +264,7 @@ etc...
 **UNIX command example:**
 
 ```bash
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -b barcodesID.txt -fq FileNameSeed
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b barcodesID.txt -fq FileNameSeed
 ```
 
 **Inputs:**
@@ -297,9 +298,199 @@ For PE data, this script creates a pair of FASTQ files (R1 and R2) containing hi
 ***
 **Flags : Explanation** (*all required*)
 
+-**d**: Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End) 
+
+-**b**: Barcode-ID file name (.txt file). See Appendix A
+
+-**rl**: Raw GBS read lengths (numeric). Ex: ***100*** bp, ***150*** bp
+
+-***pl***: Minimum length required after merging to retain read (numeric) 
+
+-***p***: p-value for PEAR (Zhang et al. 2014) (numeric)
+
+-***id***: Nucleotide identity value required for USEARCH read clustering (numeric)
+
+-***t***: Number of threads dedicated to USEARCH clustering (Edgar, 2010) (numeric)
+
+-***MR***: Mock Reference name (string)
+***
+
+* ***P***aired-***E***nd (PE) reads:
+
+**UNIX command example:**
+
+```bash
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d PE -b barcodesID.txt -rl 150 -pl 32 -p 0.01 -id 0.93 -t 10 -MR MockRefName
+```
+
+**Inputs:**
+
+-Genotype-specific high quality PE files (.fastq), created in Step 3. 
+
+-Barcode-ID file (.txt)
+
+**Outputs:**
+
+-A daughter directory named ./fastqForRef which contains the PEAR-assembled and manually-stitched FASTQ files used for building the Mock Reference
+
+-A "Pear.log" file detailing the output from PEAR software (Zhang et al., 2014)
+
+-Two different Mock Reference FASTA files:
+
+*MockRefName*.MockRef_Genome.fasta (used for alignment) 
+
+*MockRefName*.MockRef_Clusters.fasta (used for optional downstream analyses)
+
+
+* ***S***ingle-***E***nd (SE) reads:
+
+**UNIX command example:**
+
+```bash
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d SE -b barcodesID.txt -rl 150 -pl 32 -p 0.01 -id 0.93 -t 10 -MR MockRefName
+```
+
+**Inputs:**
+
+-Genotype-specific high-quality SE files (.fastq), created in Step 3. 
+
+-Barcode-ID file (.txt)
+
+**Outputs:**
+
+-Two different Mock Reference FASTA files:
+
+*MockRefName*.MockRef_Genome.fasta (used for alignment) 
+
+*MockRefName*.MockRef_Clusters.fasta (used for optional downstream analyses)
+
+
+**Requirements:**
+
+-[PEAR][3] (Zhang et al., 2014)
+
+-[USEARCH][4] (Edgar, 2010)
+
+**Details:**
+
+If a suitable reference genome is available for the target population, one may move directly to Stage 3 of the pipeline, skipping Stage 2 entirely; although it may be worth conducting a Mock Reference analysis in any case, to complement the results of reference- based approaches. If a reference is unavailable, however, Stage 2 is necessary. In it, the parsed and quality-filtered reads from Stage 1 are used to build a GBS-specific, reduced- representation reference (Mock Reference) to enable GBS read mapping and facilitate SNP discovery.
+For paired-end reads, first, the pipeline calls upon the PEAR software package to merge the processed paired-end reads into single reads spanning the full GBS fragment lengths, wherever sequence overlap is sufficient (≥ 10 bp) between the paired reads to justify merging. For each genotype designated in the Barcode-ID file to contribute to the Mock Reference assembly (see Appendix A), this step generates four different FASTQ files: An “assembled” file, containing successfully merged reads; two “unassembled” files (R1 and R2), comprised of sequentially paired R1 and R2 reads which could not be merged; and a “discarded” file, containing assembled reads that failed to pass PEAR's user-specified minimum sequence length requirement. Second, the pipeline stitches together all unmerged reads by joining pairs of sufficiently long "unassembled" R1 and R2 sequences together with an intermediate run of 20 high-quality A's, thus producing a FASTQ file of "stitched" R1+R2 reads:
+
+@header with barcode R1 seq + AAAAAAAAAAAAAAAAAAAA + R2 seq<br>
++<br>
+R1 quality + IIIIIIIIIIIIIIIIIIII + R2 quality
+
+Representing the reduced genomic space targeted by the GBS restriction protocol, these PEAR-assembled and manually-stitched reads are then concatenated into a single FASTQ file per genotype. Third, GBS-SNP-CROP calls upon the USEARCH software package to cluster these "assembled" and "stitched" reads based on a user-specified similarity threshold, thereby producing a reduced list of non-redundant consensus sequences (centroids) that span the GBS fragment space. To accomplish this, the USEARCH clustering procedure is executed first within each selected genotype and subsequently, if more than one genotype is selected to build the Mock Reference, across all selected genotypes. It is this final list of non-redundant clusters that are linked together, end-to-end, to constitute the Mock Reference. For single-end reads, no pairing or merging is required. Instead, the single-end FASTQ file are fed directly into USEARCH to cluster the reads as described above.
+
+
+## STAGE 3. MAP THE PROCESSED READS AND GENERATE STANDARDIZED ALIGNMENT FILES
+
+### Step 5: Align with BWA-mem and processing with SAMTools
+**Perl script: GBS-SNP-CROP-5.pl**
+
+***
+**Flags : Explanation** (*all required*)
+
+-**d**: Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End) 
+
+-**b**: Barcode-ID file name (.txt file). See Appendix A
+
+-**ref**: Reference FASTA file, either Mock Reference or true reference (file)
+
+-**Q**: Phred score base call quality (numeric) 
+
+-**q**: Alignment quality (numeric)
+
+-**f**: SAMtools flags controlled by small f (numeric) 
+
+-**F**: SAMtools flags controlled by CAPS F (numeric)
+
+-**t**: Number of threads dedicated to BWA-mem mapping (numeric)
+
+-**Opt**: If desired, any additional options for SAMtools view (string within “quotes”)
+***
+
+* ***P***aired-***E***nd (PE) reads:
+
+**UNIX command example:**
+
+```bash
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 2308 -t 10 -Opt "-m1 -s156"
+```
+
+If you do not wish to use some of the above parameters, simply set them to zero. For example, using only the “-Q”, “-f” and “-t” parameters:
+
+```bash
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 0 -t 10 -Opt 0
+```
+
+**Inputs:**
+
+-Genotype-specific high-quality PE files (.fastq), created in Stage 1. 
+
+-Barcode-ID file (.txt)
+
+-Reference genome or Mock Reference [genome], created in Stage 2.
+
+**Outputs:**
+
+-Aligned and filtered reads (.bam)
+
+-Sorted BAM files (.sorted.bam)
+
+-Indexed BAM files (.sorted.bam.bai)
+
+-Indexed reference or Mock Reference (.fasta.idx) 
+
+-Base call alignment summary file (.mpileup)
+
+Note: One complete set of the above output files is created for each genotype in the population.
+
+* ***S***ingle-***E***nd (SE) reads:
+
+**UNIX command example:**
+
+```bash
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d SE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 2308 -t 10 -Opt "-m1 -s156"
+```
+
+If you do not wish to use some of the above parameters, simply set them to zero. For example, using only the “-Q”, “-f” and “-t” parameters:
+
+```bash
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 0 -t 10 -Opt 0
+```
+
+**Inputs:**
+
+-Genotype-specific high-quality PE files (.fastq), created in Stage 1. 
+
+-Barcode-ID file (.txt)
+
+-Reference genome or Mock Reference [genome], created in Stage 2.
+
+**Outputs:**
+
+-Aligned and filtered reads (.bam)
+
+-Sorted BAM files (.sorted.bam)
+
+-Indexed BAM files (.sorted.bam.bai)
+
+-Indexed reference or Mock Reference (.fasta.idx) 
+
+-Base call alignment summary file (.mpileup)
+
+Note: One complete set of the above output files is created for each genotype in the population.
 
 
 
 
 
-[1]:http://www.usadellab.org/cms/?page=trimmomatic
+
+
+
+
+[1]:https://www.java.com/en/
+[2]:http://www.usadellab.org/cms/?page=trimmomatic
+[3]:http://sco.h-its.org/exelixis/web/software/pear/
+[4]:http://www.drive5.com/usearch/
