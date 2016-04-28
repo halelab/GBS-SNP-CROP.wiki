@@ -1,3 +1,5 @@
+# UNDER CONSTRUCTION...please see Manual for current 
+
 # GBS SNP Calling Reference Optional Pipeline (GBS-SNP-CROP) User Manual
 
 > Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale
