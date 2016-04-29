@@ -34,7 +34,7 @@ On the following page is a schematic of the workflow, with inputs and outputs in
 |Flags|Explanation|
 |---|---|
 | -**d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
-|-**b**|Barcode-ID file name (.txt file). See Appendix A|
+|-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
 |-**fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 |-**s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz| 
 |-**e**|End number of FASTQ files (numeric). Ex: FileNameSeed_R1_0***34***.fastq.gz|
@@ -443,3 +443,4 @@ Zhang J, Kobert K, Flouri T, Stamatakis A. PEAR: a fast and accurate Illumina Pa
 [6]:http://bio-bwa.sourceforge.net
 [7]:http://samtools.sourceforge.net
 [8]:https://broadinstitute.github.io/picard/explain-flags.html
+[9]:https://github.com/halelab/GBS-SNP-CROP/wiki/Appendix-A:-Barcode-ID-file-example
