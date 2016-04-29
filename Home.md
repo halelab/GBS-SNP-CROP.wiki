@@ -51,12 +51,12 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 
 **FASTQ file naming convention:**
 
-***P***aired-***E***nd (PE) reads:  
+* ***P***aired-***E***nd (PE) reads:  
 ***FileNameSeed***_R1_001.fastq.gz ***FileNameSeed***_R2_001.fastq.gz  
 ***FileNameSeed***_R1_002.fastq.gz ***FileNameSeed***_R2_002.fastq.gz  
 ***FileNameSeed***_R1_003.fastq.gz ***FileNameSeed***_R2_003.fastq.gz  
 etc...  
-***S***ingle-***E***nd (SE) reads:  
+* ***S***ingle-***E***nd (SE) reads:  
 ***FileNameSeed***_R1_001.fastq.gz  
 ***FileNameSeed***_R1_002.fastq.gz  
 ***FileNameSeed***_R1_003.fastq.gz  
@@ -104,24 +104,24 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 # Trimming Saired-End (SE) reads:
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-SE.fq:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 ```
-If you do not wish to use some of the above parameters, simply set them to zero. For example, you can skip the use of "ILLUMINACLIP" Trimmomatic option by setting -ad 0, once the step 1 already searched by Illumina common adapter, trimming it. So, before run the GBS-SNP-CROP-2.pl, please check for remains of sequencing adapters in your reads.  
+If you do not wish to use some of the above parameters, simply set them to zero. For example, you can skip the use of "ILLUMINACLIP" Trimmomatic option by setting **```-ad```** 0, once the step 1 already searched by Illumina common adapter, trimming it. So, before run the GBS-SNP-CROP-2.pl, please check for remains of sequencing adapters in your reads.  
 ```bash
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 -tr 30 -m 32
 ```
 
 **Inputs:**  
-* Parsed PE or SE read file pairs (.fastq), created in Step 1.
+* Parsed PE or SE reads files (.fastq), created in Step 1.
 
 **Outputs:**  
 * One pair (R1, R2) for PE reads or a single R1 for SE reads file(s) containing all high quality, parsed PE or SE reads (.fastq);   
-* For PE reads only: one pair of files containing all parsed R1 and R2 singletons (.fastq).  
+* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (.fastq).  
 
 Output filename example:  
-***P***aired-***E***nd (PE) reads:  
+* ***P***aired-***E***nd (PE) reads:  
 ***FileNameSeed***_PE_R1parsed.fastq ***FileNameSeed***_PE_R2parsed.fastq  
 ***FileNameSeed***_SE_R1parsed.fastq ***FileNameSeed***_SE_R2parsed.fastq  
 etc...  
-***S***ingle-***E***nd (SE) reads:    
+* ***S***ingle-***E***nd (SE) reads:    
 ***FileNameSeed***_SE_R1parsed.fastq
 etc...
 
@@ -165,15 +165,15 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b barcodesID.txt -fq FileNam
 * Barcode-ID file (.txt)
 
 **Outputs:**  
-* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fastq) per genotype, with all reads associated with that genotype placed inside a daughter directory named ./demultiplexed.  
+* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fastq) per genotype, with all reads associated with that genotype placed inside a daughter directory named *./demultiplexed*.  
 
 Output filename example:  
-***P***aired-***E***nd (PE) reads:  
+* ***P***aired-***E***nd (PE) reads:  
 ***TaxaName1***.R1.fastq ***TaxaName1***.R2.fastq  
 ***TaxaName2***.R1.fastq ***TaxaName2***.R2.fastq  
 ***TaxaName3***.R1.fastq ***TaxaName3***.R2.fastq  
 etc...  
-***S***ingle-***E***nd (PE) reads:   
+* ***S***ingle-***E***nd (PE) reads:   
 ***TaxaName1***.R1.fastq  
 ***TaxaName2***.R1.fastq  
 ***TaxaName3***.R1.fastq  
@@ -196,7 +196,7 @@ For PE data, this script creates a pair of FASTQ files (R1 and R2) containing hi
 |-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
 |-**rl**|Raw GBS read lengths (numeric). Ex: ***100*** bp, ***150*** bp|
 |-**pl**|Minimum length required after merging to retain read (numeric)| 
-|-**p**|p-value for PEAR (Zhang et al. 2014) (numeric)|
+|-**p**|p-value for PEAR (Zhang et al., 2014) (numeric)|
 |-**id**|Nucleotide identity value required for USEARCH read clustering (numeric)|
 |-**t**|Number of threads dedicated to USEARCH clustering (Edgar, 2010) (numeric)|
 |-**MR**| Mock Reference name (string)|
@@ -264,7 +264,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b barcodesID.txt -ref MockRe
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d SE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 2308 -t 10 -Opt "-m1 -s156"
 ```
 
-If you do not wish to use some of the above parameters, simply set them to zero. For example, using only the “-Q”, “-f” and “-t” parameters:
+If you do not wish to use some of the above parameters, simply set them to zero. For example, using only the **```-Q```**, **```-f```** and **```-t```** parameters:
 ```bash
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 0 -t 10 -Opt 0
 ```
