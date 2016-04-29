@@ -49,7 +49,8 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d PE -b barcodesID.txt -fq FileNam
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNameSeed -s 1 -e 2 -enz1 TGCA -enz2 CGG 
 ```
 
-**FASTQ file naming convention:**  
+**FASTQ file naming convention:**
+
 ***P***aired-***E***nd (PE) reads:  
 ***FileNameSeed***_R1_001.fastq.gz ***FileNameSeed***_R2_001.fastq.gz  
 ***FileNameSeed***_R1_002.fastq.gz ***FileNameSeed***_R2_002.fastq.gz  
@@ -66,13 +67,14 @@ etc ...
 * Barcode-ID file (.txt).
 
 **Outputs:**  
-Output files are placed in the following four (PE) or three (SE) directories:  
-* ./parsed: Parsed paired-end or single-end fastq files, with barcode-annotated headers.  
-* ./singles: Parsed, unpaired R1 reads, with barcode-annotated headers.  
-* ./summaries: Text files containing parsing summary information.  
-* ./distribs: Text files containing read length distribution summaries.  
 
-For ***S***ingle-***E***nd (SE) reads the outputs will be placed in only three directories (./parsed ; ./summaries and ./distribs).
+Output files are placed in the following four (PE) or three (SE) directories:  
+*./parsed*: Parsed paired-end or single-end fastq files, with barcode-annotated headers.  
+*./singles*: Parsed, unpaired R1 reads, with barcode-annotated headers.  
+*./summaries*: Text files containing parsing summary information.  
+*./distribs*: Text files containing read length distribution summaries.  
+
+For ***S***ingle-***E***nd (SE) reads the outputs will be placed in only three directories (*./parsed* ; *./summaries* and *./distribs*).
 
 **Details:**
 
