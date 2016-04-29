@@ -369,7 +369,50 @@ For calling heterozygotes, a given genotype must have a user-specified minimum r
 Next, in an effort to retain only broadly informative SNPs, the matrix is further reduced such that all SNPs (i.e. rows) are discarded for which less than some minimum proportion of population (-mnCall) have genotype calls. Finally, users are able to retain only those SNPs with an average depth (D) within a specified range, as a means of deleting all markers with low coverage as well as those that are over-represented. In our analysis, we accept only those SNPs such that 4 < D < 200. The lower bound of this range is in agreement with our -mnHetDepth of 3, a bare minimum depth for genotyping with any confidence. The upper bound is a value commensurate with what "over-representation" means in our particular dataset, namely that roughly 5% of the detected SNPs had an average read depth > 200.  
 To facilitate the characterization of those high-confidence SNPs that satisfy the above filters and criteria, the final SNP genotyping matrix contains both summary statistics as well as complete genotype-specific alignment data for each retained SNP. The first ten columns of the matrix feature the following information: 1) Genome/chromosome identifier; 2) SNP position; 3) Reference base; 4) Average read depth at that SNP position across the population; 5) Primary allele (i.e. the most frequent allele at that position, based on read depth across the population); 6) Secondary allele (i.e. the less frequent allele at that position); 7) Percentage of individuals genotyped at that position; 8) Total number of potential homozygotes for the primary allele; 9) Total number of potential heterozygotes; and 10) Total number of potential homozygotes for the secondary allele. Columns 11 and higher contain the complete alignment data for each individual genotype for all possible SNP positions. The structure of the final SNP genotyping matrix is shown in the figure below:
 
+![](https://cloud.githubusercontent.com/assets/14127603/14917146/98b1453a-0deb-11e6-8c9e-cd5049541599.png)
 
+## DOWNSTREAM TOOL
+**Perl script: GBS-SNP-CROP-8.pl**
+
+**Arguments (*all required*):**
+
+|Flags|Explanation|
+|---|---|
+|-**in**Final SNP genotyping matrix input file (file)|
+|-**out**|Output label name without extension (string)|
+|-**b**|Barcode-ID file name (.txt file). See Appendix A|
+|-**formats**|The name(s) of the software packages (R, Tassel, Plink) for which an input- compatible file format should be created. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
+
+**UNIX command example:**
+```bash
+# Creating input files for R, Tassel GUI, and PLINK
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats R,Tassel,Plink
+# Creating an input file only for Tassel GUI
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats Tassel
+```
+
+**Inputs:**  
+* Final SNP genotyping matrix (.txt), created in Step 7.
+
+**Outputs:**
+* R-compatible final SNP genotyping matrix (“OutString.R_in.txt”);  
+* Tassel GUI-compatible final SNP genotyping matrix (“OutString.Tassel_in.hmp.txt”) - PLINK-compatible final SNP genotyping matrix (“OutString.Plink_in.tped”).
+
+**Details:**
+
+To transform the final SNP genotyping matrix into forms appropriate for downstream analyses via familiar software packages, specifically R (input matrix), TASSEL GUI (HapMap file), and/or PLINK (.tped file).  
+Based on the output formats specified by the user, this script converts the final SNP genotyping matrix from Step 7 into:  
+A version appropriate for diversity analyses within R (R Development Core Team, 2013) (e.g. calculating distance metrics, generating cladograms, etc.), achieved by replacing primary homozygotes with 0, heterozygotes with 0.5, secondary homozygotes with 1, and unassignable genotypes with “NA”;  
+A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; and/or  
+The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007).
+
+## DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
+
+The figure below shows the structure of all directories created by GBS-SNP-CROP over the course of the analysis and is intended to help users navigate efficiently during pipeline execution. Starting with the raw reads (fastq.gz files) in directory “Raw GBS data”, users, Step 1 creates and populates several subdirectories: 1) The "parsed" directory will contain the parsed paired-end FASTQ files with barcode-annotated headers; 2) “singles” will contain the parsed, unpaired R1 reads, with barcode-annotated headers; 2) “distribs,” will contain text files of read length distribution summaries; and 4) “summaries" will contain text files of parsing summary information from Step 1. After Step 1 is completed, users should move to the “parsed” directory to execute Steps 2 and 3.  
+Inside the “demultiplexed” directory, created in Step 3, users will run all subsequent Steps (4, 5, 6 and 7). Step 4 creates the FASTQ files (both PEAR-assembled + manually-stitched) used to assemble the Mock Reference and save them in the “fastqForRef” directory. Step 4 also creates two Mock References (*Cluster.fasta and *Genome.fasta) and stores them in the “demultiplexed” directory. Finally, Step 4 generates a log file (Pear.log) that contains all summary results from both PEAR (Zhang et al., 2014) assembly and manual read stitching; this files is also saved to the "demultiplexed" directory.  
+After mapping all genotype-specific high quality reads to the chosen reference sequence, Step 5 writes all alignment files (.BAM and .BAM.BAI) to the “alignments” directory. At the end of Step 6, after all mpileup files have been parsed and the SNP discovery master matrix created, the alignment summary (.mpileup) and count (*count.txt) files for each genotype can be found in the “mpileup” directory. Finally, in the end (Step 7), both the SNP master matrix and the SNP genotyping matrix can be found inside the “SNPsCalled” directory, within which the three optional downstream scripts may be executed.
+
+![](https://cloud.githubusercontent.com/assets/14127603/14917162/aa0a3512-0deb-11e6-9e7d-c9df0b2920a1.jpg)
 
 
 
