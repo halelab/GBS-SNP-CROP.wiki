@@ -441,7 +441,7 @@ R Development Core Team. R: a language and environment for statistical computing
 
 Zhang J, Kobert K, Flouri T, Stamatakis A. PEAR: a fast and accurate Illumina Paired-End reAd mergeR. Bioinformatics. 2014;30(5):614-20.
 
-[1]:https://github.com/halelab/GBS-SNP-CROP/blob/master/GBS-SNP-CROP-UserManual.pdf
+[1]:https://github.com/halelab/GBS-SNP-CROP/issues/3
 [2]:https://www.java.com/en/
 [3]:http://www.usadellab.org/cms/?page=trimmomatic
 [4]:http://sco.h-its.org/exelixis/web/software/pear/
