@@ -43,3 +43,5 @@ Simulations indicate that this cutoff ratio increases in value as overall read d
 Another parameter with clear ploidy dependency is **```-altStrength```**, the minimum required proportion of secondary reads to all non-primary reads [i.e. 2° allele depth / (2° + 3° + 4° depths)]. In the tetraploid case, assuming an acceptable minimum 0.1 allele depth ratio as calculated above and an upper boundary on sequencing error of 10 errors per kbp [39,40], the suggested minimum value of **```-altStrength```** = 0.1 / (0.1 + 0.01) = 0.9.
 
 With the above rationale and description as a guide, users will hopefully find the following table useful as a rough guide in setting appropriate values for GBS-SNP-CROP Script 7 parameters, based on their study and objectives:
+
+![](https://cloud.githubusercontent.com/assets/14127603/14918422/d7880bda-0df1-11e6-86e6-fb27f0af02cd.png)
