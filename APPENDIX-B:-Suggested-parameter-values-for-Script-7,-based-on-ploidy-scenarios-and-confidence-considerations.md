@@ -2,7 +2,7 @@
 
 Various user-defined parameters within Script 7 of the GBS-SNP-CROP workflow should be adjusted depending on the ploidy of the species under study (i.e. the number of independent copies of a SNP locus in the genome) and the desired level of error control of the user. The following rationale and the summary table at the end of this Additional file are intended to guide users in their selection of these values:
   
-**```–mnHoDepth0```** and **```–mnHoDepth1```**:  
+* **```–mnHoDepth0```** and **```–mnHoDepth1```**:  
 
 Assuming random (i.e. non-biased) allele sampling during GBS library preparation and sequencing, the maximum probability for any given heterozygous locus that a sequenced GBS fragment will capture the primary allele is:
 
@@ -28,7 +28,7 @@ dmin = ln (10^6) / ln (0.75) = 48
 
 Which values are chosen for homozygote depth thresholds depends both on ploidy as well as on the user's attitude toward error control. For this manuscript (48 accessions of 4x kiwiberry), we set –*mnHoDepth* = 11 to call homozygotes in the absence of any reads of the alternative (i.e. secondary) allele but used the higher threshold (-mnHoDepth1 = 48), commensurate with the size of our dataset, when calling a homozygote in the presence of a single read of the alternate allele, such higher error control being needed to dismiss this single read as an error.  
 
-**```-mnAlleleRatio```**:
+* **```-mnAlleleRatio```**:
 
 At low read depth (e.g. the dmin = 11 case above), the minimum acceptable ratio of the depth of the secondary (2°) allele to that of the primary (1°) allele (**```-mnAlleleRatio```**) can be inferred directly, namely:
 
@@ -38,7 +38,7 @@ At low read depth (e.g. the dmin = 11 case above), the minimum acceptable ratio 
 
 Simulations indicate that this cutoff ratio increases in value as overall read depth increases (e.g. for a tetraploid, this value increases to 0.25 [95% confidence] for a read depth of 200); therefore, the calculated value above should once again be considered an absolute minimum for users of this pipeline.
 
-**```-altStrength```**:
+* **```-altStrength```**:
 
 Another parameter with clear ploidy dependency is **```-altStrength```**, the minimum required proportion of secondary reads to all non-primary reads [i.e. 2° allele depth / (2° + 3° + 4° depths)]. In the tetraploid case, assuming an acceptable minimum 0.1 allele depth ratio as calculated above and an upper boundary on sequencing error of 10 errors per kbp [39,40], the suggested minimum value of **```-altStrength```** = 0.1 / (0.1 + 0.01) = 0.9.
 
