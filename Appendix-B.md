@@ -1,4 +1,4 @@
-### APPENDIX B: Suggested parameter values for Script 7, based on ploidy scenarios and confidence considerations
+### Suggested parameter values for Script 7, based on ploidy scenarios and confidence considerations
 
 Various user-defined parameters within Script 7 of the GBS-SNP-CROP workflow should be adjusted depending on the ploidy of the species under study (i.e. the number of independent copies of a SNP locus in the genome) and the desired level of error control of the user. The following rationale and the summary table at the end of this Additional file are intended to guide users in their selection of these values:
   
