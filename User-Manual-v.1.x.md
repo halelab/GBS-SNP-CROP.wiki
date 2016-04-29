@@ -378,7 +378,7 @@ To facilitate the characterization of those high-confidence SNPs that satisfy th
 
 |Flags|Explanation|
 |---|---|
-|-**in**Final SNP genotyping matrix input file (file)|
+|-**in**|Final SNP genotyping matrix input file (file)|
 |-**out**|Output label name without extension (string)|
 |-**b**|Barcode-ID file name (.txt file). See Appendix A|
 |-**formats**|The name(s) of the software packages (R, Tassel, Plink) for which an input- compatible file format should be created. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
@@ -406,7 +406,7 @@ A version appropriate for diversity analyses within R (R Development Core Team, 
 A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; and/or  
 The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007).
 
-## DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
+### DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
 
 The figure below shows the structure of all directories created by GBS-SNP-CROP over the course of the analysis and is intended to help users navigate efficiently during pipeline execution. Starting with the raw reads (fastq.gz files) in directory “Raw GBS data”, users, Step 1 creates and populates several subdirectories: 1) The "parsed" directory will contain the parsed paired-end FASTQ files with barcode-annotated headers; 2) “singles” will contain the parsed, unpaired R1 reads, with barcode-annotated headers; 2) “distribs,” will contain text files of read length distribution summaries; and 4) “summaries" will contain text files of parsing summary information from Step 1. After Step 1 is completed, users should move to the “parsed” directory to execute Steps 2 and 3.  
 Inside the “demultiplexed” directory, created in Step 3, users will run all subsequent Steps (4, 5, 6 and 7). Step 4 creates the FASTQ files (both PEAR-assembled + manually-stitched) used to assemble the Mock Reference and save them in the “fastqForRef” directory. Step 4 also creates two Mock References (*Cluster.fasta and *Genome.fasta) and stores them in the “demultiplexed” directory. Finally, Step 4 generates a log file (Pear.log) that contains all summary results from both PEAR (Zhang et al., 2014) assembly and manual read stitching; this files is also saved to the "demultiplexed" directory.  
@@ -414,7 +414,26 @@ After mapping all genotype-specific high quality reads to the chosen reference s
 
 ![](https://cloud.githubusercontent.com/assets/14127603/14917162/aa0a3512-0deb-11e6-9e7d-c9df0b2920a1.jpg)
 
+### REFERENCES
+Bolger AM, Lohse M, Usadel B. Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics. 2014;30(15): 2114-2120.  
 
+Edgar RC. Search and clustering orders of magnitude faster than BLAST. Bioinformatics. 2010;26(19):2460-2461.  
+
+Glaubitz JC, Casstevens TM, Lu F, Harriman J, Elshire RJ, Sun Q, Buckler ES. TASSEL-GBS: A High Capacity Genotyping by Sequencing Analysis Pipeline. PLoS One. 2014; DOI: 10.1371/journal.pone.0090346.  
+
+Li H, Durbin R. Fast and accurate short read alignment with Burrows-Wheeler Transform. Bioinformatics. 2009; 25:1754-1760.
+
+Li H, Handsaker B, Wysoker A, Fennell T, Ruan J, Homer J, et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics. 2009;25 (16): 2078-2079.  
+
+Melo ATO, Bartaula R, Hale I. GBS-SNP-CROP: A reference-optional pipeline for SNP discovery and plant germplasm characterization using variable length, paired-end genotyping-by-sequencing data. BMC Bioinformatics. 2016; DOI 10.1186/s12859-016- 0879-y.  
+
+Poland JA, Brown PJ, Sorrells ME, Jannink JL. Development of high-density genetic maps for barley and wheat using a novel two-enzyme Genotyping-by- Sequencing approach. PLoS One. 2012; doi:10.1371/journal.pone.0032253.  
+
+Purcell S, Neale B, Todd-Brown K, Thomas L, Ferreira MAR, Bender D, et al. PLINK: a toolset for whole-genome association and population-based linkage analysis. American Journal of Human Genetics. 2007;81(3):559-575.  
+
+R Development Core Team. R: a language and environment for statistical computing. R Foundation for Statistical Computing. 2013.  
+
+Zhang J, Kobert K, Flouri T, Stamatakis A. PEAR: a fast and accurate Illumina Paired-End reAd mergeR. Bioinformatics. 2014;30(5):614-20.
 
 [1]:https://github.com/halelab/GBS-SNP-CROP/blob/master/GBS-SNP-CROP-UserManual.pdf
 [2]:https://www.java.com/en/
