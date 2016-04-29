@@ -447,5 +447,5 @@ Zhang J, Kobert K, Flouri T, Stamatakis A. PEAR: a fast and accurate Illumina Pa
 [6]:http://bio-bwa.sourceforge.net
 [7]:http://samtools.sourceforge.net
 [8]:https://broadinstitute.github.io/picard/explain-flags.html
-[9]:https://github.com/halelab/GBS-SNP-CROP/wiki/Appendix-A:-Barcode-ID-file-example
-[10]:https://github.com/halelab/GBS-SNP-CROP/wiki/APPENDIX-B:-Suggested-parameter-values-for-Script-7,-based-on-ploidy-scenarios-and-confidence-considerations
+[9]:https://github.com/halelab/GBS-SNP-CROP/wiki/Appendix-A
+[10]:https://github.com/halelab/GBS-SNP-CROP/wiki/Appendix-B
