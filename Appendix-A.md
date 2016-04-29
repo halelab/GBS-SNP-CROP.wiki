@@ -1,4 +1,4 @@
-### APPENDIX A: BARCODE-ID file example
+### BARCODE-ID file example
 
 The Barcode-ID file is a simple tab-delimited text file required by GBS-SNP-CROP for the purpose of associating barcodes with genotype names. This file also allows users to specify which individual(s) from the target population are to be used for building the Mock Reference.  
 The file itself contains only three tab-delimited fields per line (i.e. three columns), with one line needed for each unique genotype/barcode combination in the population. The first field (column) contains the 6-10 bp barcode sequences, or index; the second contains the genotype name associated with that barcode; and the third contains a simple flag ( “YES” or “NO”) indicating whether or not the genotype is to be used to build the Mock Reference. The file requires no header. Example of the appearance of the file in Excel:
