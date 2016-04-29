@@ -1,6 +1,6 @@
 # UNDER CONSTRUCTION...please see the [User Manual][1] from the version 1.1
 
-# The GBS-SNP-CROP User Manual page. Version 1.2
+# The GBS-SNP-CROP User Manual page. Version 1.2 - Apr 2016
 > Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale.  
 > Department of Biological Science, University of New Hampshire, Durham, NH, USA
 
