@@ -33,13 +33,13 @@ On the following page is a schematic of the workflow, with inputs and outputs in
 
 |Flags|Explanation|
 |---|---|
-| -**d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
-|-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|-**fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
-|-**s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz| 
-|-**e**|End number of FASTQ files (numeric). Ex: FileNameSeed_R1_0***34***.fastq.gz|
-|-**enz1**| Enzyme 1 restriction site residue sequence (string). Ex: ***TGCA*** (PstI)|
-|-**enz2**| Enzyme 2 restriction site residue sequence (string). Ex: ***CGG*** (MspI)|
+|**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
+|**-s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz| 
+|**-e**|End number of FASTQ files (numeric). Ex: FileNameSeed_R1_0***34***.fastq.gz|
+|**-enz1**| Enzyme 1 restriction site residue sequence (string). Ex: ***TGCA*** (PstI)|
+|**-enz2**| Enzyme 2 restriction site residue sequence (string). Ex: ***CGG*** (MspI)|
 
 **UNIX command examples:**  
 ```bash
@@ -88,21 +88,21 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 
 |Flags|Explanation|
 |---|---|
-|-**d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
-|-**fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
-|-**t**|Number of threads used by Trimmomatic (numeric)|
-|-**ph**|Trimmomatic Phred scale: 33 or 64 (numeric)|
-|-**ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TrueSeq2-PE.fa:2:30:10***|
-|-**l**|Trimmomatic LEADING parameter value (numeric)|
-|-**sl**|Trimmomatic SLIDINGWINDOW parameter values (colon-separated numeric)| 
-|-**tr**|Trimmomatic TRAILING parameter value (numeric)|
-|-**m**|Trimmomatic MINLEN parameter value (numeric)|
+|**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
+|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
+|**-t**|Number of threads used by Trimmomatic (numeric)|
+|**-ph**|Trimmomatic Phred scale: 33 or 64 (numeric)|
+|**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TrueSeq2-PE.fa:2:30:10***|
+|**-l**|Trimmomatic LEADING parameter value (numeric)|
+|**-sl**|Trimmomatic SLIDINGWINDOW parameter values (colon-separated numeric)| 
+|**-tr**|Trimmomatic TRAILING parameter value (numeric)|
+|**-m**|Trimmomatic MINLEN parameter value (numeric)|
 
 **UNIX command examples:**
 ```bash
 # Trimming Paired-End (PE) reads:
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-PE.fq:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
-# Trimming Saired-End (SE) reads:
+# Trimming Single-End (SE) reads:
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-SE.fq:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 ```
 If you do not wish to use some of the above parameters, simply set them to zero. For example, you can skip the use of "ILLUMINACLIP" Trimmomatic option by setting **```-ad```** 0, once the step 1 already searched by Illumina common adapter, trimming it. So, before run the GBS-SNP-CROP-2.pl, please check for remains of sequencing adapters in your reads.  
@@ -150,15 +150,15 @@ Please note that users may use read-cleaning bioinformatics tools other than tho
 
 |Flags|Explanation|
 |---|---|
-|-**d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
-|-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|-**fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
+|**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 
 **UNIX command examples:**
 ```bash
 # Demultiplexing Paired-End (PE) reads:
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d PE -b barcodesID.txt -fq FileNameSeed
-# Demultiplexing Saired-End (SE) reads:
+# Demultiplexing Single-End (SE) reads:
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b barcodesID.txt -fq FileNameSeed
 ```
 
@@ -195,14 +195,14 @@ For PE data, this script creates a pair of FASTQ files (R1 and R2) containing hi
 
 |Flags|Explanation|
 |---|---|
-|-**d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
-|-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|-**rl**|Raw GBS read lengths (numeric). Ex: ***100*** bp, ***150*** bp|
-|-**pl**|Minimum length required after merging to retain read (numeric)| 
-|-**p**|p-value for PEAR (Zhang et al., 2014) (numeric)|
-|-**id**|Nucleotide identity value required for USEARCH read clustering (numeric)|
-|-**t**|Number of threads dedicated to USEARCH clustering (Edgar, 2010) (numeric)|
-|-**MR**| Mock Reference name (string)|
+|**-d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-rl**|Raw GBS read lengths (numeric). Ex: ***100*** bp, ***150*** bp|
+|**-pl**|Minimum length required after merging to retain read (numeric)| 
+|**-p**|p-value for PEAR (Zhang et al., 2014) (numeric)|
+|**-id**|Nucleotide identity value required for USEARCH read clustering (numeric)|
+|**-t**|Number of threads dedicated to USEARCH clustering (Edgar, 2010) (numeric)|
+|**-MR**| Mock Reference name (string)|
 
 **UNIX command examples:**
 ```bash
@@ -249,15 +249,15 @@ Representing the reduced genomic space targeted by the GBS restriction protocol,
 
 |Flags|Explanation|
 |---|---|
-|-**d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
-|-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|-**ref**|Reference FASTA file, either Mock Reference or true reference (file)|
-|-**Q**|Phred score base call quality (numeric)| 
-|-**q**|Alignment quality (numeric)|
-|-**f**|SAMtools flags controlled by small f (numeric)|
-|-**F**|SAMtools flags controlled by CAPS F (numeric)|
-|-**t**|Number of threads dedicated to BWA-mem mapping (numeric)|
-|-**Opt**|If desired, any additional options for SAMtools view (string within “quotes”)|
+|**-d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-ref**|Reference FASTA file, either Mock Reference or true reference (file)|
+|**-Q**|Phred score base call quality (numeric)| 
+|**-q**|Alignment quality (numeric)|
+|**-f**|SAMtools flags controlled by small f (numeric)|
+|**-F**|SAMtools flags controlled by CAPS F (numeric)|
+|**-t**|Number of threads dedicated to BWA-mem mapping (numeric)|
+|**-Opt**|If desired, any additional options for SAMtools view (string within “quotes”)|
 
 **UNIX command examples:**
 ```bash
@@ -292,9 +292,9 @@ Note: One complete set of the above output files is created for each genotype in
 
 **Details:**
 
-In this step, the BWA-mem algorithm (Li & Durbin 2009) is called upon to align the Stage 1 processed reads, genotype-by-genotype, to the reference/Mock Reference.  
+In this step, the BWA-mem algorithm (Li & Durbin, 2009) is called upon to align the Stage 1 processed reads, genotype-by-genotype, to the reference/Mock Reference.  
 SAMtools (Li et al., 2009) is then used to accomplish the following steps: 1) Filter the mapped reads via SAMtools flags, retaining only those which map appropriately as pairs without potentially confounding secondary or supplementary alignments to the reference; 2) Convert the filtered SAM files to BAM files; 3) Index and sort the BAM files; and 4) Index the FASTA reference sequence. These five steps (BWA-mem alignment and the four SAMtools procedures) are carried out individually for each genotype.  
-After alignment, we encourage users to advance only those reads for further analysis that map in proper pairs (-f 2) with no supplementary alignments (-F 2308), criteria applied via SAMtools view flags. For more detailed explanation about SAMtools flags, please refer to [https://broadinstitute.github.io/picard/explain-flags.html][8]. Please note that requiring paired reads to map in proper orientation (-f 2) makes sense only for PE reads; so do not use this flag for SE reads or your .SAM file may be empty.  
+After alignment, we encourage users to advance only those reads for further analysis that map in proper pairs (**```-f```** 2) with no supplementary alignments (**```-F```** 2308), criteria applied via SAMtools view flags. For more detailed explanation about SAMtools flags, please refer to [https://broadinstitute.github.io/picard/explain-flags.html][8]. Please note that requiring paired reads to map in proper orientation (**```-f```** 2) makes sense only for PE reads; so do not use this flag for SE reads or your .SAM file may be empty.  
 Finally, the SAMtools mpileup algorithm is used to make a liberal identification of all potential SNPs based on the individual alignments of each genotype considered separately, producing a base call alignment summary (mpileup file) for each genotype. In addition, this script calls upon SAMtools mpileup flags –B and –C50 to reduce false SNP calling caused by misalignment and delete reads with excessive mismatches, respectively.
 
 ### Step 6: Parse mpileup output and produce the SNP discovery master matrix
@@ -304,8 +304,8 @@ Finally, the SAMtools mpileup algorithm is used to make a liberal identification
 
 |Flags|Explanation|
 |---|---|
-|-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|-**out**|SNP discovery master matrix (tab-delimited .txt file)|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-out**|SNP discovery master matrix (tab-delimited .txt file)|
 
 **UNIX command example:**
 ```bash
@@ -338,16 +338,16 @@ During this parsing, all putative indels are rigorously detected and removed fro
 
 |Flags|Explanation|
 |---|---|
-|-**in**|SNP discovery master matrix input file (file). The output from last step|
-|-**out**|SNP genotyping matrix for the population output file (file)|
-|-**mnHoDepth0**|Minimum depth required for calling a homozygote when the alternative allele depth = 0 (numeric)|
-|-**mnHoDepth1**|Minimum depth required for calling a homozygote when the alternative allele depth = 1 (numeric)|
-|-**mnHetDepth**|Minimum depth required for each allele when calling a heterozygote (numeric)|
-|-**altStrength**|Across the population for a given putative bi-allelic SNP, this alternate allele strength parameter is the minimum proportion of non-primary allele reads that are the secondary allele (numeric)|
-|-**mnAlleleRatio**|Minimum required ratio of less frequent allele depth to more frequent allele depth (numeric)|
-|-**mnCall**|Minimum acceptable proportion of genotyped individuals to retain a SNP (numeric)|
-|-**mnAvgDepth**|Minimum average depth of an acceptable SNP (numeric)|
-|-**mxAvgDepth**|Maximum average depth of an acceptable SNP (numeric)|
+|**-in**|SNP discovery master matrix input file (file). The output from last step|
+|**-out**|SNP genotyping matrix for the population output file (file)|
+|**-mnHoDepth0**|Minimum depth required for calling a homozygote when the alternative allele depth = 0 (numeric)|
+|**-mnHoDepth1**|Minimum depth required for calling a homozygote when the alternative allele depth = 1 (numeric)|
+|**-mnHetDepth**|Minimum depth required for each allele when calling a heterozygote (numeric)|
+|**-altStrength**|Across the population for a given putative bi-allelic SNP, this alternate allele strength parameter is the minimum proportion of non-primary allele reads that are the secondary allele (numeric)|
+|**-mnAlleleRatio**|Minimum required ratio of less frequent allele depth to more frequent allele depth (numeric)|
+|**-mnCall**|Minimum acceptable proportion of genotyped individuals to retain a SNP (numeric)|
+|**-mnAvgDepth**|Minimum average depth of an acceptable SNP (numeric)|
+|**-mxAvgDepth**|Maximum average depth of an acceptable SNP (numeric)|
 
 **UNIX command example:**  
 ```bash
@@ -383,25 +383,26 @@ To facilitate the characterization of those high-confidence SNPs that satisfy th
 
 |Flags|Explanation|
 |---|---|
-|-**in**|Final SNP genotyping matrix input file (file)|
-|-**out**|Output label name without extension (string)|
-|-**b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|-**formats**|The name(s) of the software packages (R, Tassel, Plink) for which an input- compatible file format should be created. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
+|**-in**|Final SNP genotyping matrix input file (file)|
+|**-out**|Output label name without extension (string)|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-formats**|The name(s) of the software packages (R, Tassel, Plink) for which an input- compatible file format should be created. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
 
 **UNIX command example:**
 ```bash
 # Creating input files for R, Tassel GUI, and PLINK
 perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats R,Tassel,Plink
 # Creating an input file only for Tassel GUI
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats Tassel
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats T
 ```
 
 **Inputs:**  
 * Final SNP genotyping matrix (.txt), created in Step 7.
 
 **Outputs:**
-* R-compatible final SNP genotyping matrix (“OutString.R_in.txt”);  
-* Tassel GUI-compatible final SNP genotyping matrix (“OutString.Tassel_in.hmp.txt”) - PLINK-compatible final SNP genotyping matrix (“OutString.Plink_in.tped”).
+* R-compatible final SNP genotyping matrix (*OutString*.R_in.txt);  
+* Tassel GUI-compatible final SNP genotyping matrix (*OutString*.Tassel_in.hmp.txt);  
+* PLINK-compatible final SNP genotyping matrix (*OutString*.Plink_in.tped).
 
 **Details:**
 
