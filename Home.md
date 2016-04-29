@@ -51,14 +51,13 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 
 **FASTQ file naming convention:**
 
-* ***P***aired-***E***nd (PE) reads:
-
+***P***aired-***E***nd (PE) reads:  
 ***FileNameSeed***_R1_001.fastq.gz ***FileNameSeed***_R2_001.fastq.gz  
 ***FileNameSeed***_R1_002.fastq.gz ***FileNameSeed***_R2_002.fastq.gz  
 ***FileNameSeed***_R1_003.fastq.gz ***FileNameSeed***_R2_003.fastq.gz  
-etc...  
-* ***S***ingle-***E***nd (SE) reads:
-  
+etc...
+
+***S***ingle-***E***nd (SE) reads:   
 ***FileNameSeed***_R1_001.fastq.gz  
 ***FileNameSeed***_R1_002.fastq.gz  
 ***FileNameSeed***_R1_003.fastq.gz  
@@ -119,13 +118,12 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 * For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (.fastq).  
 
 Output filename example:  
-* ***P***aired-***E***nd (PE) reads:
-
+***P***aired-***E***nd (PE) reads:  
 ***FileNameSeed***_PE_R1parsed.fastq ***FileNameSeed***_PE_R2parsed.fastq  
 ***FileNameSeed***_SE_R1parsed.fastq ***FileNameSeed***_SE_R2parsed.fastq  
-etc...  
-* ***S***ingle-***E***nd (SE) reads: 
-   
+etc...
+  
+***S***ingle-***E***nd (SE) reads:     
 ***FileNameSeed***_SE_R1parsed.fastq
 etc...
 
@@ -172,12 +170,13 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b barcodesID.txt -fq FileNam
 * One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fastq) per genotype, with all reads associated with that genotype placed inside a daughter directory named *./demultiplexed*.  
 
 Output filename example:  
-* ***P***aired-***E***nd (PE) reads:  
+***P***aired-***E***nd (PE) reads:  
 ***TaxaName1***.R1.fastq ***TaxaName1***.R2.fastq  
 ***TaxaName2***.R1.fastq ***TaxaName2***.R2.fastq  
 ***TaxaName3***.R1.fastq ***TaxaName3***.R2.fastq  
-etc...  
-* ***S***ingle-***E***nd (PE) reads:   
+etc...
+
+***S***ingle-***E***nd (PE) reads:   
 ***TaxaName1***.R1.fastq  
 ***TaxaName2***.R1.fastq  
 ***TaxaName3***.R1.fastq  
