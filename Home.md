@@ -1,4 +1,4 @@
-# UNDER CONSTRUCTION...please see the [User Manual][1] from the original page 
+# UNDER CONSTRUCTION...please see the [User Manual][1] from the version 1.1
 
 # GBS SNP Calling Reference Optional Pipeline (GBS-SNP-CROP) User Manual
   
