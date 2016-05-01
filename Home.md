@@ -1,7 +1,7 @@
-# UNDER CONSTRUCTION...please see the [User Manual][1] from the version 1.1
+# UNDER CONSTRUCTION...please see the [User Manual][1] for version 1.1
 
-# The GBS-SNP-CROP User Manual page. Version 1.2 - Apr 2016
-> Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale.  
+# GBS-SNP-CROP User Manual. Version 1.2 - Apr 2016
+> Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale  
 > Department of Biological Science, University of New Hampshire, Durham, NH, USA
 
 ## PIPELINE WORKFLOW
@@ -20,7 +20,7 @@
 * **Stage 4. Call SNPs and Genotypes**  
 *Step 7: Filter SNPs and call genotypes*
 
-On the following page is a schematic of the workflow, with inputs and outputs indicated for each step (arrow). Red steps (1, 3, 4, and 7) are executed via custom Perl scripts, while blue steps (2 and 5) call upon familiar bioinformatic tools.  
+Below is a schematic of the workflow, with inputs and outputs indicated for each step (arrow). Red steps (1, 3, 4, and 7) are executed via custom Perl scripts, while blue steps (2 and 5) call upon familiar bioinformatics tools.  
 ![GBS-SNP-CROP workflow ](https://cloud.githubusercontent.com/assets/14127603/14888887/49c522e6-0d2a-11e6-8f50-77786343c2f9.png)
 
 ## STAGE 1. PROCESS THE RAW GBS DATA
