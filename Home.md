@@ -1,7 +1,7 @@
 # UNDER CONSTRUCTION...please see the [User Manual][1] for version 1.1
 
 # GBS-SNP-CROP User Manual (v1.2) - Apr 2016
-> Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale  
+> Arthur T. O. Melo, Radhika Bartaula, and Iago Hale  
 > Department of Biological Science, University of New Hampshire, Durham, NH, USA
 
 ## PIPELINE WORKFLOW
