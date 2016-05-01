@@ -1,7 +1,6 @@
 # UNDER CONSTRUCTION...please see the [User Manual][1] for version 1.1
 
-# GBS-SNP-CROP User Manual  
-# Version 1.2 - Apr 2016
+# GBS-SNP-CROP User Manual (v1.2) - Apr 2016
 > Authors: Arthur T. O. Melo, Radhika Bartaula and Iago Hale  
 > Department of Biological Science, University of New Hampshire, Durham, NH, USA
 
@@ -50,18 +49,14 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 
 **FASTQ file naming convention:**
 
-***P***aired-***E***nd (PE) reads:
-
-|R1 filenames|R2 filenames|
+|For ***P***aired-***E***nd (PE) reads:||
 |---|---|
 |***FileNameSeed***_R1_001.fastq.gz|***FileNameSeed***_R2_001.fastq.gz|
 |***FileNameSeed***_R1_002.fastq.gz|***FileNameSeed***_R2_002.fastq.gz|
 |***FileNameSeed***_R1_003.fastq.gz|***FileNameSeed***_R2_003.fastq.gz|
 |etc.|etc.|
 
-***S***ingle-***E***nd (SE) reads:
-
-|R1 filenames|
+|For ***S***ingle-***E***nd (SE) reads:|
 |---|
 |***FileNameSeed***_R1_001.fastq.gz|
 |***FileNameSeed***_R1_002.fastq.gz|
@@ -119,18 +114,19 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 * Parsed PE or SE reads files (.fastq), created in Step 1.
 
 **Outputs:**  
-* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (.fastq);   
-* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 singletons (.fastq).  
+* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (.fastq)  
+* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (.fastq)  
 
-Output filename example:  
-***P***aired-***E***nd (PE) reads:  
-***FileNameSeed***_PE_R1parsed.fastq ***FileNameSeed***_PE_R2parsed.fastq  
-***FileNameSeed***_SE_R1parsed.fastq ***FileNameSeed***_SE_R2parsed.fastq  
-etc...
-  
-***S***ingle-***E***nd (SE) reads:     
-***FileNameSeed***_SE_R1parsed.fastq
-etc...
+**Output filename example:**
+
+|For ***P***aired-***E***nd (PE) reads:||
+|---|---|
+|***FileNameSeed***_PE_R1parsed.fastq|***FileNameSeed***_PE_R2parsed.fastq|
+|***FileNameSeed***_SE_R1parsed.fastq|***FileNameSeed***_SE_R2parsed.fastq|
+
+|For ***S***ingle-***E***nd (SE) reads:|
+|---|
+|***FileNameSeed***_SE_R1parsed.fastq|
 
 **Requirements:**  
 * [Java 7][2] or higher  
@@ -146,7 +142,7 @@ Trimmomatic performs a variety of useful trimming tasks for Illumina data, of wh
 *MINLEN*: Cull a trimmed read entirely if its length is below a specified minimum.  
 More information about Trimmomatic, including detailed descriptions of parameters, can be found at [http://www.usadellab.org/cms/?page=trimmomatic][3].
 
-Please note that users may use read-cleaning bioinformatics tools other than those specified in the Steps 1 and 2 above. In that situation, we encourage users to concatenate all surviving R1 reads into a single FASTQ file per library/lane, and the same for the corresponding R2 reads (for PE data), because Step 3 (Demultiplex) requires this arrangement.
+Please note that users may use read-cleaning bioinformatics tools other than those specified in Steps 1 and 2 above. In that situation, we encourage users to concatenate all surviving R1 reads into a single FASTQ file per library/lane, and the same for the corresponding R2 reads (for PE data), because Step 3 (Demultiplex) requires this arrangement.
 
 ### Step 3: Demultiplex
 **Perl script: GBS-SNP-CROP-3.pl**
