@@ -50,6 +50,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 **FASTQ file naming convention:**
 
 ***P***aired-***E***nd (PE) reads:  
+
 |R1 filenames|R2 filenames|
 |---|---|
 |***FileNameSeed***_R1_001.fastq.gz|***FileNameSeed***_R2_001.fastq.gz|
