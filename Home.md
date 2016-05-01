@@ -34,7 +34,7 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
 |**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
-|**-s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz| 
+|**-s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz|
 |**-e**|End number of FASTQ files (numeric). Ex: FileNameSeed_R1_0***34***.fastq.gz|
 |**-enz1**| Enzyme 1 restriction site residue sequence (string). Ex: ***TGCA*** (PstI)|
 |**-enz2**| Enzyme 2 restriction site residue sequence (string). Ex: ***CGG*** (MspI)|
@@ -56,6 +56,18 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 |***FileNameSeed***_R1_002.fastq.gz|***FileNameSeed***_R2_002.fastq.gz|
 |***FileNameSeed***_R1_003.fastq.gz|***FileNameSeed***_R2_003.fastq.gz|
 |etc...|etc...|
+
+|R1 filenames|R2 filenames|
+|---|---|
+|***FileNameSeed***_R1_001.fastq.gz|***FileNameSeed***_R2_001.fastq.gz|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
+|**-s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz|
+|**-e**|End number of FASTQ files (numeric). Ex: FileNameSeed_R1_0***34***.fastq.gz|
+|**-enz1**| Enzyme 1 restriction site residue sequence (string). Ex: ***TGCA*** (PstI)|
+|**-enz2**| Enzyme 2 restriction site residue sequence (string). Ex: ***CGG*** (MspI)|
+
+
 
 ***S***ingle-***E***nd (SE) reads:   
 ***FileNameSeed***_R1_001.fastq.gz  
