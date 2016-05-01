@@ -67,29 +67,23 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 |***FileNameSeed***_R1_003.fastq.gz|
 |etc.|
 
-
-***FileNameSeed***_R1_001.fastq.gz  
-***FileNameSeed***_R1_002.fastq.gz  
-***FileNameSeed***_R1_003.fastq.gz  
-etc ...
-
 **Inputs:**
-* CASAVA-generated paired-end (R1, R2) or single-end (R1) files (.fastq.tar.gz);  
-* Barcode-ID file (.txt).
+* CASAVA-generated paired-end (R1, R2) or single-end (R1) compressed files (.fastq.tar.gz)  
+* Barcode-ID file (.txt)
 
 **Outputs:**  
 
 Output files are placed in the following four (PE) or three (SE) directories:  
-*./parsed*: Parsed paired-end or single-end fastq files, with barcode-annotated headers.  
-*./singles*: Parsed, unpaired R1 reads, with barcode-annotated headers.  
-*./summaries*: Text files containing parsing summary information.  
-*./distribs*: Text files containing read length distribution summaries.  
+*./parsed*: Parsed paired-end or single-end fastq files, with barcode-annotated headers  
+*./singles*: Parsed, unpaired R1 reads, with barcode-annotated headers (PE data only)  
+*./summaries*: Text files containing parsing summary information  
+*./distribs*: Text files containing read length distribution information  
 
-For ***S***ingle-***E***nd (SE) reads the outputs will be placed in only three directories (*./parsed* ; *./summaries* and *./distribs*).
+For ***S***ingle-***E***nd (SE) reads, there are only three output directories (*./parsed* ; *./summaries* and *./distribs*).
 
 **Details:**
 
-The code associated with Step 1 is compatible with Illumina1.8+ sequencing data, where the input files are assumed to be CASAVA-processed, compressed (*.gz) FASTQ files, either paired-end (i.e. R1 and R2) or single-end (i.e. R1). As per the protocol developed by Poland et al. (2012), these FASTQ files are assumed to contain multiplexed reads from a barcoded library of genotypes. To execute this stage of the pipeline, an auxiliary text file is required that associates each barcode with its corresponding genotype ID (see example "Barcode-ID" file in [Appendix A][9]). The script for Step 1 processes the raw reads in a relatively standard manner, beginning by searching the R1 read for a high-confidence barcode sequence (i.e. no more than one mismatch, relative to the provided list of barcodes) immediately preceding the expected cut site remnant of the less frequent cutter. If both barcode and cut site are found, they are trimmed from the read, the barcode is appended to the R1 read headers (and the R2 read headers, for PE data), and the annotated read(s) are retained for further processing. This first parsing script then searches for the 3'-ends of the GBS fragment, indicated by the in-line presence of the Illumina common adapter, coupled with the appropriate cut site residue. If found, the reads are truncated appropriately. Finally, all reads consisting of a majority of uncalled bases (i.e. N’s) are discarded.
+The code associated with Step 1 is compatible with Illumina1.8+ sequencing data, where the input files are assumed to be CASAVA-processed, compressed (*.gz) FASTQ files, either paired-end (R1 and R2) or single-end (R1). As per the protocol developed by Poland et al. (2012), these FASTQ files are assumed to contain multiplexed reads from a barcoded library of genotypes. To execute this stage of the pipeline, an auxiliary text file is required that associates each barcode with its corresponding genotype ID (see example "Barcode-ID" file in [Appendix A][9]). The script for Step 1 processes the raw reads in a relatively standard manner, beginning by searching the R1 read for a high-confidence barcode sequence (i.e. no more than one mismatch, relative to the provided list of barcodes) immediately preceding the expected cut site remnant of the less frequent cutter. If both barcode and cut site are found, they are trimmed from the read, the barcode is appended to the R1 read headers (and the R2 read headers, for PE data), and the annotated read(s) are retained for further processing. This first parsing script then searches for the 3'-ends of the GBS fragments, indicated by the in-line presence of the Illumina common adapter, coupled with the appropriate cut site residue. If found, the reads are truncated appropriately. Finally, all reads consisting of a majority of uncalled bases (i.e. N’s) are discarded.
 
 ### Step 2: Trim based on quality and adaptors
 **Perl script: GBS-SNP-CROP-2.pl**
@@ -115,7 +109,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 # Trimming Single-End (SE) reads:
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-SE.fq:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 ```
-If you do not wish to use some of the above parameters, simply set them to zero. For example, you can skip the use of "ILLUMINACLIP" Trimmomatic option by setting **```-ad```** 0, once the step 1 already searched by Illumina common adapter, trimming it. So, before run the GBS-SNP-CROP-2.pl, please check for remains of sequencing adapters in your reads.  
+If the Illumina adaptors were successfully removed by Script 1, you may disable Trimmomatic's "ILLUMINACLIP" option by simply setting **```-ad```** to 0:  
 ```bash
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 -tr 30 -m 32
 ```
@@ -124,8 +118,8 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 * Parsed PE or SE reads files (.fastq), created in Step 1.
 
 **Outputs:**  
-* One pair (R1, R2) for PE reads or a single R1 for SE reads file(s) containing all high quality, parsed PE or SE reads (.fastq);   
-* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (.fastq).  
+* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (.fastq);   
+* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 singletons (.fastq).  
 
 Output filename example:  
 ***P***aired-***E***nd (PE) reads:  
