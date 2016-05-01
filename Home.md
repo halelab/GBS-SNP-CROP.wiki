@@ -42,17 +42,17 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 **UNIX command examples:**  
 ```bash
 # Parsing Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d PE -b barcodesID.txt -fq FileNameSeed -s 1 -e 2 -enz1 TGCA -enz2 CGG 
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d PE -b barcodesID.txt -fq FileNameSeed -s 1 -e 20 -enz1 TGCA -enz2 CGG 
 # Parsing Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNameSeed -s 1 -e 2 -enz1 TGCA -enz2 CGG 
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNameSeed -s 1 -e 20 -enz1 TGCA -enz2 CGG 
 ```
 
 **FASTQ file naming convention:**
 
 ***P***aired-***E***nd (PE) reads:  
-***FileNameSeed***_R1_001.fastq.gz     ***FileNameSeed***_R2_001.fastq.gz   
-***FileNameSeed***_R1_002.fastq.gz     ***FileNameSeed***_R2_002.fastq.gz  
-***FileNameSeed***_R1_003.fastq.gz     ***FileNameSeed***_R2_003.fastq.gz  
+|***FileNameSeed***_R1_001.fastq.gz|***FileNameSeed***_R2_001.fastq.gz   
+|***FileNameSeed***_R1_002.fastq.gz|***FileNameSeed***_R2_002.fastq.gz  
+|***FileNameSeed***_R1_003.fastq.gz|***FileNameSeed***_R2_003.fastq.gz  
 etc...
 
 ***S***ingle-***E***nd (SE) reads:   
