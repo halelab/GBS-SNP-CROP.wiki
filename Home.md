@@ -49,7 +49,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 
 **FASTQ file naming convention:**
 
-|For ***P***aired-***E***nd (PE) reads:||
+|For ***P***aired-***E***nd (PE) reads:| |
 |---|---|
 |***FileNameSeed***_R1_001.fastq.gz|***FileNameSeed***_R2_001.fastq.gz|
 |***FileNameSeed***_R1_002.fastq.gz|***FileNameSeed***_R2_002.fastq.gz|
@@ -119,7 +119,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 
 **Output filename example:**
 
-|For ***P***aired-***E***nd (PE) reads:||
+|For ***P***aired-***E***nd (PE) reads:| |
 |---|---|
 |***FileNameSeed***_PE_R1parsed.fastq|***FileNameSeed***_PE_R2parsed.fastq|
 |***FileNameSeed***_SE_R1parsed.fastq|***FileNameSeed***_SE_R2parsed.fastq|
@@ -170,18 +170,21 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b barcodesID.txt -fq FileNam
 **Outputs:**  
 * One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fastq) per genotype, with all reads associated with that genotype placed inside a daughter directory named *./demultiplexed*.  
 
-Output filename example:  
-***P***aired-***E***nd (PE) reads:  
-***TaxaName1***.R1.fastq ***TaxaName1***.R2.fastq  
-***TaxaName2***.R1.fastq ***TaxaName2***.R2.fastq  
-***TaxaName3***.R1.fastq ***TaxaName3***.R2.fastq  
-etc...
+Output filename example:
 
-***S***ingle-***E***nd (PE) reads:   
-***TaxaName1***.R1.fastq  
-***TaxaName2***.R1.fastq  
-***TaxaName3***.R1.fastq  
-etc...
+|***P***aired-***E***nd (PE) reads:| |  
+|---|---|  
+|***TaxaName1***.R1.fastq| ***TaxaName1***.R2.fastq|  
+|***TaxaName2***.R1.fastq| ***TaxaName2***.R2.fastq|  
+|***TaxaName3***.R1.fastq| ***TaxaName3***.R2.fastq|  
+|etc...|etc...|
+
+|***S***ingle-***E***nd (PE) reads:|   
+|---|
+|***TaxaName1***.R1.fastq|  
+|***TaxaName2***.R1.fastq|  
+|***TaxaName3***.R1.fastq|  
+|etc...|
  
 **Details:**
 
@@ -324,9 +327,11 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-6.pl -d PE -b barcodesID.txt -out SNPs_m
 
 The Step 6 script scans the genotype-specific mpileup files from Step 5 and extracts the necessary information to create distilled "count" files, text files containing four essential tab-delimited columns: (1) Reference genome/chromosome identifier; (2) SNP position; (3) Reference base at that position; and (4) A comma-delimited string containing alignment information at that position (i.e. depths of A, C, G, and T reads). Example:  
 
-chr01 71019 A 15,0,2,0  
-chr01 135677 C 0,89,0,0   
-chr01 135714 T 20,0,0,115   
+|chr/MR|SNP pos|Ref|Count (A,C,G,T)|
+|:---:|:---:|:---:|:---:|
+|chr01|71019|A|15,0,2,0|  
+|chr01|135677|C|0,89,0,0|  
+|chr01|135714|T|20,0,0,115|
 
 During this parsing, all putative indels are rigorously detected and removed from the analysis; thus the resultant count files are strictly SNP-specific. Each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence are retained (e.g. the first and third rows in the example above). Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential SNP positions throughout the target population. Comprehensive alignment information is then extracted from the original count files for each genotype for all potential SNP positions in the master list and the data organized into a "master matrix" for the population.
 
