@@ -1,6 +1,6 @@
 # UNDER CONSTRUCTION...please see the [User Manual][1] for version 1.1
 
-# GBS-SNP-CROP User Manual (v1.2) - Apr 2016
+# GBS-SNP-CROP User Manual (v2.0) - Apr 2016
 > Arthur T. O. Melo, Radhika Bartaula, and Iago Hale  
 > Department of Biological Science, University of New Hampshire, Durham, NH, USA
 
@@ -224,10 +224,19 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d SE -b barcodesID.txt -rl 150 -pl
 * Two different Mock Reference FASTA files:  
 *MockRefName*.MockRef_Genome.fasta (used for alignment)   
 *MockRefName*.MockRef_Clusters.fasta (used for optional downstream analyses)  
+* A "*Pear.log*" file detailing the output from PEAR software (Zhang et al., 2014);  
+* A "*PosToMask.txt*" file containing file listing all A's positions from the poly-A's used to stitch two consecutive Clusters.  
+Some few numbers of SNPs can be wrongly called due the possibility of nucleotides from GBS reads are still map at the boundaries of two consecutive linked centroids/clusters. So, for now, two consecutive centroids are stitched together by joining 20 A’s, creating a physical adenine-based boundary between them, providing a better reference for mapping algorithms works. The number of positions are 20 x the number of centroids and in some times this file may be huge. Note the pipeline is able to recognize these centroids boundaries avoiding SNPs in these positions, however, we encourage users found and mask all SNPs which yet was called wrongly using the poly-A’s as reference. A simple way to compare this file (PosToMask.txt) with the final genotyping matrix is:
+```bash
+# Print the position of SNPs called from genotyping matrix (output from step 7)
+awk {'print $2'} GenoMatrix.txt > SNPsPos.txt
+# Compare the two matrixes found for duplicated values, that should be removed from genotyping matrix
+sort PosToMask.txt SNPsPos.txt | uniq -d > PosToMask.txt
+```
 
 For ***P***aired-***E***nd (PE) reads only:  
 * A daughter directory named ./fastqForRef which contains the PEAR-assembled and manually-stitched FASTQ files used for building the Mock Reference;  
-* A "Pear.log" file detailing the output from PEAR software (Zhang et al., 2014);  
+ 
 
 **Requirements:**  
 * [PEAR][4] (Zhang et al., 2014);  
@@ -382,7 +391,9 @@ To facilitate the characterization of those high-confidence SNPs that satisfy th
 
 ![](https://cloud.githubusercontent.com/assets/14127603/14917146/98b1453a-0deb-11e6-8c9e-cd5049541599.png)
 
-## DOWNSTREAM TOOL
+## DOWNSTREAM TOOLS
+
+### Creating input files to software packages R, TASSEL GUI and/or PLINK supporting downstream analyses.
 **Perl script: GBS-SNP-CROP-8.pl**
 
 **Arguments (*all required*):**
@@ -417,6 +428,29 @@ Based on the output formats specified by the user, this script converts the fina
 * A version appropriate for diversity analyses within R (R Development Core Team, 2013) (e.g. calculating distance metrics, generating cladograms, etc.), achieved by replacing primary homozygotes with 0, heterozygotes with 0.5, secondary homozygotes with 1, and unassignable genotypes with “NA”;  
 * A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; and/or  
 * The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007).
+
+### Providing the Cluster/Centroid ID and others descriptive results from the SNPs called (genotyping matrix)
+**Perl script: GBS-SNP-CROP-9.pl**
+
+**Arguments (*all required*):**
+
+|Flags|Explanation|
+|---|---|
+|**-in**|Final SNP genotyping matrix input file (file)|
+|**-out**|Output label name without extension (string)|
+|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-formats**|The name(s) of the software packages (R, Tassel, Plink) for which an input- compatible file format should be created. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
+
+**UNIX command example:**
+```bash
+# Creating input files for R, Tassel GUI, and PLINK
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats R,Tassel,Plink
+# Creating an input file only for Tassel GUI
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats T
+```
+
+**Inputs:**  
+
 
 ### DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
 
