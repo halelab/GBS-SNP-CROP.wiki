@@ -393,7 +393,7 @@ To facilitate the characterization of those high-confidence SNPs that satisfy th
 
 ## DOWNSTREAM TOOLS
 
-### Creating input files to software packages R, TASSEL GUI and/or PLINK supporting downstream analyses.
+### Creating input files to software packages R, TASSEL GUI and/or PLINK for downstream analyses.
 **Perl script: GBS-SNP-CROP-8.pl**
 
 **Arguments (*all required*):**
@@ -438,19 +438,25 @@ Based on the output formats specified by the user, this script converts the fina
 |---|---|
 |**-in**|Final SNP genotyping matrix input file (file)|
 |**-out**|Output label name without extension (string)|
-|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|**-formats**|The name(s) of the software packages (R, Tassel, Plink) for which an input- compatible file format should be created. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
+|**-ref**|Reference FASTA file, either Mock Reference (the Cluster MockRef) or true reference (file)|
 
 **UNIX command example:**
 ```bash
-# Creating input files for R, Tassel GUI, and PLINK
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats R,Tassel,Plink
-# Creating an input file only for Tassel GUI
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats T
+# Creating the descriptive result
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –ref MockRefName.MockRef_Cluster.fasta
 ```
 
 **Inputs:**  
+* Final SNP genotyping matrix (.txt), created in Step 7.
 
+**Outputs:**
+* A descriptive results of SNPs called based on Cluster reference Mock Ref FASTA file.
+
+**Details:**
+
+In order to provide important information that allows users manage the final genotyping matrix and apply further filters based on the distribution of SNPs per Clusters, this new script provide a result that associate to each SNP called to the follow information: Cluster ID; Cluster length; SNP position on Cluster; the number of SNPs called per Cluster; the distance (in bp) between two consecutive SNPs called and the smallest distance (in bp) between two consecutive SNPs called on the same Cluster. Please, the figure bellow is an example of this output. Note the first two columns from the output is the same two columns from the genotyping matrix.
+
+![](https://cloud.githubusercontent.com/assets/14127603/15119561/7c07d880-15df-11e6-9248-bb9e2c7d3977.png)
 
 ### DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
 
