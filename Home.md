@@ -428,7 +428,7 @@ Based on the output formats specified by the user, this script converts the fina
 * A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; and/or  
 * The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007).
 
-### Providing the Cluster/Centroid ID and others descriptive results from the SNPs called (genotyping matrix)
+### Providing the Cluster/Centroid ID and others descriptive results from the SNPs called (genotyping matrix) - ***Only for Mock Reference analysis***
 **Perl script: GBS-SNP-CROP-9.pl**
 
 **Arguments (*all required*):**
