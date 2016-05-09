@@ -91,7 +91,7 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 |**-t**|Number of threads used by Trimmomatic (numeric)|
-|**-ph**|Trimmomatic Phred scale: 33 or 64 (numeric)|
+|**-ph**|Trimmomatic Phred scale: ***33*** or ***64*** (numeric)|
 |**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TrueSeq2-PE.fa:2:30:10***|
 |**-l**|Trimmomatic LEADING parameter value (numeric)|
 |**-sl**|Trimmomatic SLIDINGWINDOW parameter values (colon-separated numeric)| 
@@ -101,9 +101,9 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 **UNIX command examples:**
 ```bash
 # Trimming Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-PE.fq:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 # Trimming Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-SE.fq:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-SE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 ```
 If the Illumina adaptors were successfully removed by Script 1, you may disable Trimmomatic's "ILLUMINACLIP" option by simply setting **```-ad```** to 0:  
 ```bash
@@ -188,7 +188,7 @@ Output filename example:
  
 **Details:**
 
-For PE data, this script creates a pair of FASTQ files (R1 and R2) containing high- quality reads for each genotype. For SE data, it creates one such file (R1 only) for each genotype. Specifically, the script processes each entry of the high quality output files from Step 2, searches for the barcode appended to each header, and writes the reads for each index to its own genotype-specific FASTQ file. The final output from this step is a separate FASTQ file (or pair of files, for PE data) for each genotype, containing all reads associated with that genotype, and featuring the genotype's ID in the filename.
+For PE data, this script creates a pair of FASTQ files (R1 and R2) containing high-quality reads for each genotype. For SE data, it creates one such file (R1 only) for each genotype. Specifically, the script processes each entry of the high quality output files from Step 2, searches for the barcode appended to each header, and writes the reads for each index to its own genotype-specific FASTQ file. The final output from this step is a separate FASTQ file (or pair of files, for PE data) for each genotype, containing all reads associated with that genotype, and featuring the genotype's ID in the filename.
 
 ## STAGE 2. BUILD THE MOCK REFERENCE
 
@@ -322,7 +322,7 @@ Finally, the SAMtools mpileup algorithm is used to make a liberal identification
 
 **UNIX command example:**
 ```bash
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-6.pl -d PE -b barcodesID.txt -out SNPs_master_matrix.txt 
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-6.pl -b barcodesID.txt -out SNPs_master_matrix.txt 
 ```
 
 **Inputs:**  
@@ -366,8 +366,7 @@ During this parsing, all putative indels are rigorously detected and removed fro
 
 **UNIX command example:**  
 ```bash
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-7.pl –in SNPs_master_matrix.txt
-–out SNPs_genotyping_matrix.txt –mnHoDepth0 11 –mnHoDepth1 48 –mnHetDepth 3 – altStrength 0.9 –mnAlleleRatio 0.1 –mnCall 0.75 –mnAvgDepth 4 –mxAvgDepth 200
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-7.pl –in SNPs_master_matrix.txt –out SNPs_genotyping_matrix.txt –mnHoDepth0 11 -mnHoDepth1 48 –mnHetDepth 3 – altStrength 0.9 –mnAlleleRatio 0.1 –mnCall 0.75 –mnAvgDepth 4 –mxAvgDepth 200
 ```
 
 **Inputs:**  
@@ -407,7 +406,7 @@ To facilitate the characterization of those high-confidence SNPs that satisfy th
 
 **UNIX command example:**
 ```bash
-# Creating input files for R, Tassel GUI, and PLINK
+# Creating input files for R, Tassel GUI and PLINK
 perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats R,Tassel,Plink
 # Creating an input file only for Tassel GUI
 perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats T
@@ -454,7 +453,7 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl –in SNPs_genotyping_matrix.txt �
 
 **Details:**
 
-In order to provide important information that allows users manage the final genotyping matrix and apply further filters based on the distribution of SNPs per Clusters, this new script provide a result that associate to each SNP called to the follow information: Cluster ID; Cluster length; SNP position on Cluster; the number of SNPs called per Cluster; the distance (in bp) between two consecutive SNPs called and the smallest distance (in bp) between two consecutive SNPs called on the same Cluster. Please, the figure bellow is an example of this output. Note the first two columns from the output is the same two columns from the genotyping matrix.
+In order to provide important information that allows users manage the final genotyping matrix and apply further filters based on the distribution of SNPs per Clusters, this new script provide a result that associate to each SNP called to the follow information: Cluster ID; Cluster length; SNP position on Cluster; the number of SNPs called per Cluster; the distance (in bp) between two consecutive SNPs called and the smallest distance (in bp) between two consecutive SNPs called on the same Cluster. The figure below is an example of this output. Note the first two columns from this output is the same two columns from the genotyping matrix.
 
 ![](https://cloud.githubusercontent.com/assets/14127603/15119561/7c07d880-15df-11e6-9248-bb9e2c7d3977.png)
 
