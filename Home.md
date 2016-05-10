@@ -223,14 +223,14 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d SE -b barcodesID.txt -rl 150 -pl
 **Outputs:**  
 * Two different Mock Reference FASTA files:  
 *MockRefName*.MockRef_Genome.fasta (used for alignment)   
-*MockRefName*.MockRef_Clusters.fasta (used for optional downstream analyses)  
+*MockRefName*.MockRef_Clusters.fasta (used for optional downstream analyses; see Script 9)  
 * A "*Pear.log*" file detailing the output from PEAR software (Zhang et al., 2014);  
-* A "*PosToMask.txt*" file containing file listing all A's positions from the poly-A's used to stitch two consecutive Clusters.  
-Some few numbers of SNPs can be wrongly called due the possibility of nucleotides from GBS reads are still map at the boundaries of two consecutive linked centroids/clusters. So, for now, two consecutive centroids are stitched together by joining 20 A’s, creating a physical adenine-based boundary between them, providing a better reference for mapping algorithms works. The number of positions are 20 x the number of centroids and in some times this file may be huge. Note the pipeline is able to recognize these centroids boundaries avoiding SNPs in these positions, however, we encourage users found and mask all SNPs which yet was called wrongly using the poly-A’s as reference. A simple way to compare this file (PosToMask.txt) with the final genotyping matrix is:
+* A "*PosToMask.txt*" file containing the coordinates of all adenine-based (poly A) boundaries separating adjacent clusters within the mock reference.  
+A small number of false SNPs can be called due to the mis-alignment of the end of a GBS read across the boundary between two adjacent clusters in the Mock Reference.  To minimize such errors, adjacent centroids are now separated from one another by a string of 20 high-quality A’s, an adenine-based boundary found to enhance alignment accuracy.  If N clusters are used to build the mock reference, the mock reference will contain 20*(N-1) adenine boundary bases.  The coordinates of these bases (found in PosToMask.txt) should be used to mask the final list of putative SNPs in order to avoid calling false SNPs within these artificial boundaries. A simple way to do this (i.e. to compare the PosToMask.txt file with the final genotyping matrix) is:
 ```bash
-# Print the position of SNPs called from genotyping matrix (output from step 7)
+# Print the positions of all putative SNPs in the genotyping matrix (output from step 7)
 awk {'print $2'} GenoMatrix.txt > SNPsPos.txt
-# Compare the two matrixes found for duplicated values, that should be removed from genotyping matrix
+# Inspect the two lists for any duplicated values (position), which should be removed from the genotyping matrix
 sort PosToMask.txt SNPsPos.txt | uniq -d > PosToMask.txt
 ```
 
