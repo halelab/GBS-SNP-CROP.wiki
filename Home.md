@@ -251,11 +251,11 @@ For paired-end (PE) reads, the pipeline first calls upon the PEAR software packa
 +<br>
 R1 quality + IIIIIIIIIIIIIIIIIIII + R2 quality
 
-Representing the reduced genomic space targeted by the GBS restriction protocol, these PEAR-assembled and manually-stitched reads are then concatenated into a single FASTQ file per genotype. The script then calls upon the USEARCH software package to cluster these "assembled" and "stitched" reads based on a user-specified similarity threshold, thereby producing a reduced list of non-redundant consensus sequences (centroids or clusters) that span the GBS fragment space. To maximize both data usage and genotype representation in building the mock reference, the script randomly samples FASTA reads from all designated genotypes for input into USEARCH, up to that program's maximum data limit of 4 Gb (Edgar 2010).  If the total data available for read clustering is less than 4 Gb, the entire dataset is used (i.e. no sampling).  After clustering, it is this final list of non-redundant centroids that are linked together via poly-A boundaries to constitute the Mock Reference. For single-end reads, no pairing or merging is required. Instead, the single-end FASTQ files are fed directly into USEARCH to cluster the reads as described above.
+Representing the reduced genomic space targeted by the GBS restriction protocol, these PEAR-assembled and manually-stitched reads are then concatenated into a single FASTQ file per genotype. The script then calls upon the USEARCH software package to cluster these "assembled" and "stitched" reads based on a user-specified similarity threshold, thereby producing a reduced list of non-redundant consensus sequences (centroids or clusters) that span the GBS fragment space. To maximize both data usage and genotype representation in building the Mock Reference, the script randomly samples FASTA reads from all designated genotypes for input into USEARCH, up to that program's maximum data limit of 4 Gb (Edgar 2010).  If the total data available for read clustering is less than 4 Gb, all data are used (i.e. no sampling).  After clustering, the resultant list of non-redundant centroids are linked together via poly-A boundaries to constitute the Mock Reference. For single-end reads, no pairing or merging is required. Instead, the single-end FASTQ files are fed directly into USEARCH to cluster the reads as described above.
 
 ## STAGE 3. MAP THE PROCESSED READS AND GENERATE STANDARDIZED ALIGNMENT FILES
 
-### Step 5: Align with BWA-mem and processing with SAMTools
+### Step 5: Align with BWA-mem and processing with SAMtools
 **Perl script: GBS-SNP-CROP-5.pl**
 
 **Arguments (*all required*):**
@@ -307,7 +307,7 @@ Note: One complete set of the above output files is created for each genotype in
 
 In this step, the BWA-mem algorithm (Li & Durbin, 2009) is called upon to align the Stage 1 processed reads, genotype-by-genotype, to the reference/Mock Reference.  
 SAMtools (Li et al., 2009) is then used to accomplish the following steps: 1) Filter the mapped reads via SAMtools flags, retaining only those which map appropriately as pairs without potentially confounding secondary or supplementary alignments to the reference; 2) Convert the filtered SAM files to BAM files; 3) Index and sort the BAM files; and 4) Index the FASTA reference sequence. These five steps (BWA-mem alignment and the four SAMtools procedures) are carried out individually for each genotype.  
-After alignment, we encourage users to advance only those reads for further analysis that map in proper pairs (**```-f```** 2) with no supplementary alignments (**```-F```** 2308), criteria applied via SAMtools view flags. For more detailed explanation about SAMtools flags, please refer to [https://broadinstitute.github.io/picard/explain-flags.html][8]. Please note that requiring paired reads to map in proper orientation (**```-f```** 2) makes sense only for PE reads; so do not use this flag for SE reads or your .SAM file may be empty.  
+After alignment, we encourage users to advance only those reads for further analysis that map in proper pairs (**```-f```** 2) with no supplementary alignments (**```-F```** 2308), criteria applied via SAMtools view flags. For more detailed explanation about SAMtools flags, please refer to [https://broadinstitute.github.io/picard/explain-flags.html][8]. Please note that requiring paired reads to map in proper orientation (**```-f```** 2) makes sense only for PE reads; so do not use this flag for SE reads or your .SAM file will be empty.  
 Finally, the SAMtools mpileup algorithm is used to make a liberal identification of all potential SNPs based on the individual alignments of each genotype considered separately, producing a base call alignment summary (mpileup file) for each genotype. In addition, this script calls upon SAMtools mpileup flags –B and –C50 to reduce false SNP calling caused by misalignment and delete reads with excessive mismatches, respectively.
 
 ### Step 6: Parse mpileup output and produce the SNP discovery master matrix
@@ -327,10 +327,11 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-6.pl -b barcodesID.txt -out SNPs_master_
 
 **Inputs:**  
 * One base call alignment summary file (.mpileup) per genotype, created in Step 5;  
-* Barcode_ID file (.txt).
+* Barcode_ID file (.txt)
 
 **Outputs:**  
-* One reduced base call alignment summary count file (.txt) per genotype - The SNP discovery master matrix (.txt).
+* One base call alignment summary count file (.txt) per genotype
+* The SNP discovery master matrix (.txt)
 
 **Details:**
 
@@ -342,7 +343,7 @@ The Step 6 script scans the genotype-specific mpileup files from Step 5 and extr
 |chr01|135677|C|0,89,0,0|  
 |chr01|135714|T|20,0,0,115|
 
-During this parsing, all putative indels are rigorously detected and removed from the analysis; thus the resultant count files are strictly SNP-specific. Each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence are retained (e.g. the first and third rows in the example above). Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential SNP positions throughout the target population. Comprehensive alignment information is then extracted from the original count files for each genotype for all potential SNP positions in the master list and the data organized into a "master matrix" for the population.
+During this parsing, all putative indels are rigorously detected and removed from the analysis; thus the resultant count files are strictly SNP-specific. Each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence (e.g. the first and third rows in the example above) are retained. Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential SNP positions throughout the target population. Comprehensive alignment information is then extracted from the original count files for each genotype for all potential SNP positions in the master list and the data organized into a "master matrix" for the population.
 
 ## STAGE 4. CALLING SNPs AND GENOTYPES
 
@@ -377,15 +378,14 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-7.pl –in SNPs_master_matrix.txt –out
 
 **Details:**
 
-In this step, the master matrix created in Step 6 is systematically pared down based on a series of SNP-culling filters to arrive at a final "SNP genotyping matrix" containing only high-confidence SNPs and genotypes. First, the master list of potential SNPs is parsed based upon a flat criteria of independence, namely that a SNP is retained for further consideration if and only if there exist independent reads of the putative secondary allele, at a specified minimum depth (**```-mnHetDepth```**), across at least three genotypes. This simple requirement for independent instances of the secondary allele is an essential strategy for minimizing false SNP declarations due to random sequencing and PCR errors, including strand bias errors.  
-GBS-SNP-CROP considers only potential bi-allelic SNPs (i.e. it excludes multi-allelic variants) by imposing a population-level allele frequency filter via a user-defined Alternative Allele Strength parameter (**```-altStrength```**). For each potential SNP position, this parameter considers the total read depth, across the whole population, of all four bases. A
-potential SNP is retained for further downstream analysis if and only if it is strongly bi- allelic, that is if:
+In this step, the master matrix created in Step 6 is systematically pared down based on a series of SNP-culling filters to arrive at a final "SNP genotyping matrix" containing only high-confidence SNPs and genotypes. First, the master list of potential SNPs is parsed based upon a flat criterion of independence, namely that a SNP is retained for further consideration if and only if there exist independent reads of the putative secondary allele, at a specified minimum depth (**```-mnHetDepth```**), across at least three genotypes. This simple requirement for independent instances of the secondary allele is an essential strategy for minimizing false SNP declarations due to random sequencing and PCR errors, including strand bias errors.  
+GBS-SNP-CROP considers only potential bi-allelic SNPs (i.e. it excludes multi-allelic variants) by imposing a population-level allele frequency filter via a user-defined Alternative Allele Strength parameter (**```-altStrength```**). For each potential SNP position, this parameter considers the total read depth, across the whole population, of all four bases. A potential SNP is retained for further downstream analysis if and only if it is strongly bi-allelic, that is if:
  
 ((2° 𝐴𝑙𝑙𝑒𝑙𝑒 𝐷𝑒𝑝𝑡h / (2° 𝐷𝑒𝑝𝑡h + 3° 𝐷𝑒𝑝𝑡h + 4° 𝐷𝑒𝑝𝑡h)) > 𝑎𝑙𝑡𝑆𝑡𝑟𝑒𝑛𝑔𝑡h   
 
 For a tetraploid species, we suggest a minimum value of 0.90 for this parameter, though higher values may be imposed in the interest of stricter error control ([see Appendix B][10]).  
-For calling heterozygotes, a given genotype must have a user-specified minimum read depth for each allele (**```-mnHetDepth```**); and the depth ratio of the lower-depth to the higher-depth allele must exceed a specified ploidy-appropriate threshold (**```-mnAlleleRatio```**; [see Appendix B][10]). The GBS-SNP-CROP genotyping criterion for homozygotes is more stringent, requiring a relatively high, user-specified minimum depth secondary allele count is zero (**```-mnHoDepth0```**) and an even higher depth when the secondary allele count is one (**```-mnHoDepth1```**) in an effort to reduce the rate of erroneous calls (i.e. true heterozygotes called as homozygous due to sampling bias; [see Appendix B][10]). 
-Next, in an effort to retain only broadly informative SNPs, the matrix is further reduced such that all SNPs (i.e. rows) are discarded for which less than some minimum proportion of population (**```-mnCall```**) have genotype calls. Finally, users are able to retain only those SNPs with an average depth (D) within a specified range, as a means of deleting all markers with low coverage as well as those that are over-represented. In our analysis, we accept only those SNPs such that 4 < D < 200. The lower bound of this range is in agreement with our **```-mnHetDepth```** of 3, a bare minimum depth for genotyping with any confidence. The upper bound is a value commensurate with what "over-representation" means in our particular dataset, namely that roughly 5% of the detected SNPs had an average read depth > 200.  
+For calling heterozygotes, a given genotype must have a user-specified minimum read depth for each allele (**```-mnHetDepth```**); and the depth ratio of the lower-depth to the higher-depth allele must exceed a specified ploidy-appropriate threshold (**```-mnAlleleRatio```**; [see Appendix B][10]). The GBS-SNP-CROP genotyping criterion for homozygotes is more stringent, requiring a relatively high, user-specified minimum depth when the secondary allele count is zero (**```-mnHoDepth0```**) and an even higher depth when the secondary allele count is one (**```-mnHoDepth1```**) in an effort to reduce the rate of erroneous calls (i.e. true heterozygotes called as homozygous due to sampling bias; [see Appendix B][10]). 
+Next, in an effort to retain only broadly informative SNPs, the matrix is further reduced such that all SNPs (i.e. rows) are discarded for which less than some minimum proportion of the population (**```-mnCall```**) have genotype calls. Finally, users are able to retain only those SNPs with an average depth (D) within a specified range, as a means of deleting all markers with low coverage as well as those that are over-represented. In our example analysis, we accept only those SNPs such that 4 < D < 200. The lower bound of this range is in agreement with our **```-mnHetDepth```** of 3, a bare minimum depth for genotyping with any confidence. The upper bound is a value commensurate with what "over-representation" means in our particular dataset, namely that roughly 5% of the detected SNPs had an average read depth > 200.  
 To facilitate the characterization of those high-confidence SNPs that satisfy the above filters and criteria, the final SNP genotyping matrix contains both summary statistics as well as complete genotype-specific alignment data for each retained SNP. The first ten columns of the matrix feature the following information: 1) Genome/chromosome identifier; 2) SNP position; 3) Reference base; 4) Average read depth at that SNP position across the population; 5) Primary allele (i.e. the most frequent allele at that position, based on read depth across the population); 6) Secondary allele (i.e. the less frequent allele at that position); 7) Percentage of individuals genotyped at that position; 8) Total number of potential homozygotes for the primary allele; 9) Total number of potential heterozygotes; and 10) Total number of potential homozygotes for the secondary allele. Columns 11 and higher contain the complete alignment data for each individual genotype for all possible SNP positions. The structure of the final SNP genotyping matrix is shown in the figure below:
 
 ![](https://cloud.githubusercontent.com/assets/14127603/14917146/98b1453a-0deb-11e6-8c9e-cd5049541599.png)
@@ -428,7 +428,7 @@ Based on the output formats specified by the user, this script converts the fina
 * A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; and/or  
 * The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007).
 
-### Providing the Cluster/Centroid ID and others descriptive results from the SNPs called (genotyping matrix) - ***Only for Mock Reference analysis***
+### Provide the cluster/centroid ID and other descriptors for all called SNPs - ***Only for Mock Reference analysis***
 **Perl script: GBS-SNP-CROP-9.pl**
 
 **Arguments (*all required*):**
@@ -437,11 +437,10 @@ Based on the output formats specified by the user, this script converts the fina
 |---|---|
 |**-in**|Final SNP genotyping matrix input file (file)|
 |**-out**|Output label name without extension (string)|
-|**-ref**|Reference FASTA file, either Mock Reference (the Cluster MockRef) or true reference (file)|
+|**-ref**|Reference FASTA file (the Cluster MockRef) (file)|
 
 **UNIX command example:**
 ```bash
-# Creating the descriptive result
 perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –ref MockRefName.MockRef_Cluster.fasta
 ```
 
@@ -449,11 +448,11 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl –in SNPs_genotyping_matrix.txt �
 * Final SNP genotyping matrix (.txt), created in Step 7.
 
 **Outputs:**
-* A descriptive results of SNPs called based on Cluster reference Mock Ref FASTA file.
+* A descriptive file (.txt) containing information on the distribution of called SNPs within clusters.
 
 **Details:**
 
-In order to provide important information that allows users manage the final genotyping matrix and apply further filters based on the distribution of SNPs per Clusters, this new script provide a result that associate to each SNP called to the follow information: cluster ID; cluster length; start position of cluster on genome; end position of cluster on genome; SNP position on Cluster; the number of SNPs called per Cluster; the distance (bp) between the consecutive SNPs called in the same cluster; the smallest distance (bp) between two consecutive SNPs called on the same cluster and the biggest distance (bp) between two consecutive SNPs called on the same cluster. The figure below is an example of this output. Note the first two columns from this output is the same two columns from the genotyping matrix.
+To better support user decision-making in applying subsequent filters based on the distributions of SNPs within centroids/clusters, this script extracts and presents the following information for each identified SNP: cluster ID; cluster length; start position of cluster on genome; end position of cluster on genome; SNP position on Cluster; the number of SNPs called per Cluster; the distance (bp) between the consecutive SNPs called in the same cluster; the smallest distance (bp) between two consecutive SNPs called on the same cluster and the biggest distance (bp) between two consecutive SNPs called on the same cluster. The figure below is an example of this output. Note the first two columns from this output is the same two columns from the genotyping matrix.
 
 ![](https://cloud.githubusercontent.com/assets/14127603/15125165/74952688-15f9-11e6-9ce5-85fe3208b06d.png)
 
