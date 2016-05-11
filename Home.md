@@ -1,4 +1,4 @@
-# GBS-SNP-CROP User Manual (v.2.0)  May 2016
+# GBS-SNP-CROP User Manual (v.2.0)   May 2016
 > Arthur T. O. Melo, Radhika Bartaula, and Iago Hale  
 > Department of Biological Science, University of New Hampshire, Durham, NH, USA
 
