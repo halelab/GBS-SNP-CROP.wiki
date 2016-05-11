@@ -454,7 +454,7 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl â€“in SNPs_genotyping_matrix.txt â€
 
 To better support user decision-making in applying subsequent filters based on the distributions of SNPs within centroids/clusters, this script extracts and presents the following information for each identified SNP (Note the first two columns from this output is the same two columns from the genotyping matrix):
 
-![](https://cloud.githubusercontent.com/assets/14127603/15125165/74952688-15f9-11e6-9ce5-85fe3208b06d.png)
+![](https://cloud.githubusercontent.com/assets/14127603/15179846/1f0843f4-174c-11e6-81c4-4b0154e80389.png)
 
 ### DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
 
