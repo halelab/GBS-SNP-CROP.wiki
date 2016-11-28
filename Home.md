@@ -90,7 +90,7 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 |**-t**|Number of threads used by Trimmomatic (numeric)|
 |**-ph**|Trimmomatic Phred scale: ***33*** or ***64*** (numeric)|
-|**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TrueSeq2-PE.fa:2:30:10***|
+|**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TruSeq3-PE.fa:2:30:10***|
 |**-l**|Trimmomatic LEADING parameter value (numeric)|
 |**-sl**|Trimmomatic SLIDINGWINDOW parameter values (colon-separated numeric)| 
 |**-tr**|Trimmomatic TRAILING parameter value (numeric)|
@@ -99,9 +99,9 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 **UNIX command examples:**
 ```bash
 # Trimming Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 # Trimming Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TrueSeq3-SE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-SE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 ```
 If the Illumina adaptors were successfully removed by Script 1, you may disable Trimmomatic's "ILLUMINACLIP" option by simply setting **```-ad```** to 0:  
 ```bash
