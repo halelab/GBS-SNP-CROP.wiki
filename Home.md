@@ -365,7 +365,7 @@ During this parsing, all putative indels are rigorously detected and removed fro
 
 **UNIX command example:**  
 ```bash
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-7.pl –in SNPs_master_matrix.txt –out SNPs_genotyping_matrix.txt –mnHoDepth0 11 -mnHoDepth1 48 –mnHetDepth 3 – altStrength 0.9 –mnAlleleRatio 0.1 –mnCall 0.75 –mnAvgDepth 4 –mxAvgDepth 200
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-7.pl -in SNPs_master_matrix.txt -out SNPs_genotyping_matrix.txt -mnHoDepth0 11 -mnHoDepth1 48 -mnHetDepth 3 -altStrength 0.9 -mnAlleleRatio 0.1 -mnCall 0.75 -mnAvgDepth 4 -mxAvgDepth 200
 ```
 
 **Inputs:**  
@@ -405,9 +405,9 @@ To facilitate the characterization of those high-confidence SNPs that satisfy th
 **UNIX command example:**
 ```bash
 # Creating input files for R, Tassel GUI and PLINK
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats R,Tassel,Plink
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats R,Tassel,Plink
 # Creating an input file only for Tassel GUI
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –b barcodeID.txt –formats T
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats T
 ```
 
 **Inputs:**  
@@ -439,7 +439,7 @@ Based on the output formats specified by the user, this script converts the fina
 
 **UNIX command example:**
 ```bash
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl –in SNPs_genotyping_matrix.txt –out SNP_genotyping –ref MockRefName.MockRef_Cluster.fasta
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -ref MockRefName.MockRef_Cluster.fasta
 ```
 
 **Inputs:**  
