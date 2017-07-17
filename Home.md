@@ -151,7 +151,7 @@ Please note that users may use read-cleaning bioinformatics tools other than tho
 |---|---|
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
 |**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
+|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq|
 
 **UNIX command examples:**
 ```bash
