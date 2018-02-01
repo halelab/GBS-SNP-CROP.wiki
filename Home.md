@@ -90,7 +90,7 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 |**-t**|Number of threads used by Trimmomatic (numeric)|
 |**-ph**|Trimmomatic Phred scale: ***33*** or ***64*** (numeric)|
-|**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TruSeq3-PE.fa:2:30:10***|
+|**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TruSeq3-PE.fa:2:30:10:true***|
 |**-l**|Trimmomatic LEADING parameter value (numeric)|
 |**-sl**|Trimmomatic SLIDINGWINDOW parameter values (colon-separated numeric)| 
 |**-tr**|Trimmomatic TRAILING parameter value (numeric)|
