@@ -68,7 +68,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 **Outputs:**  
 
 Output files are placed in the following four (PE) or three (SE) directories:  
-*./parsed*: Parsed paired-end or single-end fastq files, with barcode-annotated headers  
+*./parsed*: Parsed paired-end or single-end compressed fastq files, with barcode-annotated headers  
 *./singles*: Parsed, unpaired R1 reads, with barcode-annotated headers (PE data only)  
 *./summaries*: Text files containing parsing summary information  
 *./distribs*: Text files containing read length distribution information  
@@ -87,10 +87,10 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 |Flags|Explanation|
 |---|---|
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
-|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
+|**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_001.R1parsed.fq.gz|
 |**-t**|Number of threads used by Trimmomatic (numeric)|
 |**-ph**|Trimmomatic Phred scale: ***33*** or ***64*** (numeric)|
-|**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TruSeq3-PE.fa:2:30:10:true***|
+|**-ad**|Trimmomatic ILLUMINACLIP adaptor (string). Ex: ***TruSeq3-PE.fa:2:30:10***|
 |**-l**|Trimmomatic LEADING parameter value (numeric)|
 |**-sl**|Trimmomatic SLIDINGWINDOW parameter values (colon-separated numeric)| 
 |**-tr**|Trimmomatic TRAILING parameter value (numeric)|
@@ -99,7 +99,7 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 **UNIX command examples:**
 ```bash
 # Trimming Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-PE.fa:2:30:10:true -l 30 -sl 4:30 -tr 30 -m 32
+perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 # Trimming Single-End (SE) reads:
 perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-SE.fa:2:30:10:true -l 30 -sl 4:30 -tr 30 -m 32
 ```
@@ -109,22 +109,22 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 ```
 
 **Inputs:**  
-* Parsed PE or SE reads files (.fastq), created in Step 1.
+* Parsed PE or SE reads files (.fq.gz), created in Step 1.
 
 **Outputs:**  
-* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (.fastq)  
-* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (.fastq)  
+* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (.fq.gz)  
+* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (SE) (.fq.gz)  
 
 **Output filename example:**
 
 |For ***P***aired-***E***nd (PE) reads:| |
 |---|---|
-|***FileNameSeed***_PE_R1parsed.fastq|***FileNameSeed***_PE_R2parsed.fastq|
-|***FileNameSeed***_SE_R1parsed.fastq|***FileNameSeed***_SE_R2parsed.fastq|
+|***FileNameSeed***_PE_R1parsed.fq.gz|***FileNameSeed***_PE_R2parsed.fq.gz|
+|***FileNameSeed***_SE_R1parsed.fq.gz|***FileNameSeed***_SE_R2parsed.fq.gz|
 
 |For ***S***ingle-***E***nd (SE) reads:|
 |---|
-|***FileNameSeed***_SE_R1parsed.fastq|
+|***FileNameSeed***_SE_R1parsed.fq.gz|
 
 **Requirements:**  
 * [Java 7][2] or higher  
@@ -162,26 +162,26 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b barcodesID.txt -fq FileNam
 ```
 
 **Inputs:**  
-* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fastq) per library, created in Step 2;  
+* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fq.gz) per library, created in Step 2;  
 * Barcode-ID file (.txt)
 
 **Outputs:**  
-* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fastq) per genotype, with all reads associated with that genotype placed inside a daughter directory named *./demultiplexed*.  
+* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fq.gz) per genotype, with all reads associated with that genotype placed inside a daughter directory named *./demultiplexed*.  
 
 Output filename example:
 
 |***P***aired-***E***nd (PE) reads:| |  
 |---|---|  
-|***TaxaName1***.R1.fastq| ***TaxaName1***.R2.fastq|  
-|***TaxaName2***.R1.fastq| ***TaxaName2***.R2.fastq|  
-|***TaxaName3***.R1.fastq| ***TaxaName3***.R2.fastq|  
+|***TaxaName1***.R1.fq.gz| ***TaxaName1***.R2.fq.gz|  
+|***TaxaName2***.R1.fq.gz| ***TaxaName2***.R2.fq.gz|  
+|***TaxaName3***.R1.fq.gz| ***TaxaName3***.R2.fq.gz|  
 |etc...|etc...|
 
 |***S***ingle-***E***nd (PE) reads:|   
 |---|
-|***TaxaName1***.R1.fastq|  
-|***TaxaName2***.R1.fastq|  
-|***TaxaName3***.R1.fastq|  
+|***TaxaName1***.R1.fq.gz|  
+|***TaxaName2***.R1.fq.gz|  
+|***TaxaName3***.R1.fq.gz|  
 |etc...|
  
 **Details:**
@@ -215,7 +215,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d SE -b barcodesID.txt -rl 150 -pl
 ```
 
 **Inputs:**  
-* Genotype-specific high quality PE or SE files (.fastq), created in Step 3;  
+* Genotype-specific high quality PE or SE files (.fq.gz), created in Step 3;  
 * Barcode-ID file (.txt).
 
 **Outputs:**  
