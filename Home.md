@@ -73,7 +73,7 @@ Output files are placed in the following four (PE) or three (SE) directories:
 *./summaries*: Text files containing parsing summary information  
 *./distribs*: Text files containing read length distribution information  
 
-For ***S***ingle-***E***nd (SE) reads, there are only three output directories (*./parsed* ; *./summaries* and *./distribs*).
+For **S**ingle-**E**nd (SE) reads, there are only three output directories (*./parsed* ; *./summaries* and *./distribs*).
 
 **Details:**
 
