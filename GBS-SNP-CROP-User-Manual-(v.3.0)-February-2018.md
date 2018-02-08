@@ -350,9 +350,9 @@ When both SNPs and indels are called (**`-indel`**), this fourth column will be 
 
 |chr/MR|SNP/indel pos|Ref|Count (A,C,G,T,indel1,depth1,indel2,depth2)|
 |:---:|:---:|:---:|:---:|
-|chr01|1612|A|78,53,0,0,_,_,_,_|  
-|chr01|2245|C|0,73,0,0,-1C,20,_,_|  
-|chr01|35378|T|0,0,0,115,-2AT,89,_,_|
+|chr01|1612|A|78,53,0,0,\_,\_,\_,_|  
+|chr01|2245|C|0,73,0,0,-1C,20,\_,\_|  
+|chr01|35378|T|0,0,0,115,-2AT,89,\_,\_|
 |chr01|37941|+3TGA|0,0,0,0,+3TGA,151,-2AT,87|
 
 During the mpileup parsing, all putative bi-allelic indels are rigorously detected and stored, along with putative SNPs, in a Perl hash along with their associated read counts. Thus using the basic strategy from previous versions, the count files can report indel information in addition to SNP information, provided the user calls the "-indel" flag. As before, each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence are retained. Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential variant positions throughout the target population. Comprehensive alignment information for all potential variants is then extracted from the original count files of all genotypes in the population and organized into a "master matrix" for downstream processing.
@@ -408,7 +408,7 @@ To facilitate the characterization of those high-confidence variants that satisf
 
 ## DOWNSTREAM TOOLS
 
-### Creating input files to software packages R, TASSEL GUI and/or PLINK for downstream analyses.
+### Creating input files to software packages R, TASSEL GUI and/or PLINK and the genotyping matrix in VCF for downstream analyses.
 **Perl script: GBS-SNP-CROP-8.pl**
 
 **Arguments (*all required*):**
@@ -418,12 +418,12 @@ To facilitate the characterization of those high-confidence variants that satisf
 |**-in**|Final SNP genotyping matrix input file (file)|
 |**-out**|Output label name without extension (string)|
 |**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
-|**-formats**|The name(s) of the software packages (R, Tassel, Plink) for which an input- compatible file format should be created. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
+|**-formats**|The name(s) (R, Tassel, Plink, vcf) for which the GBS-SNP-CROP final genotyping matrix should be converted. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
 
 **UNIX command example:**
 ```bash
 # Creating input files for R, Tassel GUI and PLINK
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats R,Tassel,Plink
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats R,Tassel,Plink.vcf
 # Creating an input file only for Tassel GUI
 perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats T
 ```
@@ -434,15 +434,17 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out
 **Outputs:**
 * R-compatible final SNP genotyping matrix (*OutString*.R_in.txt);  
 * Tassel GUI-compatible final SNP genotyping matrix (*OutString*.Tassel_in.hmp.txt);  
-* PLINK-compatible final SNP genotyping matrix (*OutString*.Plink_in.tped).
+* PLINK-compatible final SNP genotyping matrix (*OutString*.Plink_in.tped);
+* GBS-SNP-CROP genotyping matrix in VCF format (*OutString*.vcf)
 
 **Details:**
 
-To transform the final SNP genotyping matrix into forms appropriate for downstream analyses via familiar software packages, specifically R (input matrix), TASSEL GUI (HapMap file), and/or PLINK (.tped file).  
+To transform the final SNP genotyping matrix into forms appropriate for downstream analyses via familiar software packages, specifically R (input matrix), TASSEL GUI (HapMap file), PLINK (.tped file) or convert to VCF format.  
 Based on the output formats specified by the user, this script converts the final SNP genotyping matrix from Step 7 into:  
 * A version appropriate for diversity analyses within R (R Development Core Team, 2013) (e.g. calculating distance metrics, generating cladograms, etc.), achieved by replacing primary homozygotes with 0, heterozygotes with 0.5, secondary homozygotes with 1, and unassignable genotypes with “NA”;  
 * A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; and/or  
-* The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007).
+* The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007);
+* The VCF (Variant Call Format).
 
 ### Provide the cluster/centroid ID and other descriptors for all called SNPs - ***Only for Mock Reference analysis***
 **Perl script: GBS-SNP-CROP-9.pl**
