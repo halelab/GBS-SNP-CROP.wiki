@@ -12,3 +12,5 @@ For example, the current recommended Trimmomatic ILLUMINACLIP parameters for Scr
 ```
 
 Please refer to the [Trimmomatic user manual][15] for more details. 
+
+[15]:http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
