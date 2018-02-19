@@ -18,7 +18,7 @@
 *Step 7: Filter SNPs and call genotypes*
 
 Below is a schematic of the workflow, with inputs and outputs (boxes) indicated for each step (arrows). Red steps (1, 3, 4, and 7) are executed via custom Perl scripts, while blue steps (2 and 5) call upon familiar bioinformatics tools.  
-![GBS-SNP-CROP workflow ](https://www.dropbox.com/s/46uke2i7vyg2s7a/workflow_SEPE.png?dl=0)
+![](https://cloud.githubusercontent.com/assets/14127603/14888887/49c522e6-0d2a-11e6-8f50-77786343c2f9.png)
 
 ## STAGE 1. PROCESS THE RAW GBS DATA
 ### Step 1: Parsing the raw reads
