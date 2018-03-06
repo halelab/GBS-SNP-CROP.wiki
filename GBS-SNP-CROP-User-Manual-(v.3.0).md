@@ -506,7 +506,7 @@ Zhang J, Kobert K, Flouri T, Stamatakis A. PEAR: a fast and accurate Illumina Pa
 [1]:https://github.com/halelab/GBS-SNP-CROP/issues/3
 [2]:https://www.java.com/en/
 [3]:http://www.usadellab.org/cms/?page=trimmomatic
-[4]:http://sco.h-its.org/exelixis/web/software/pear/
+[4]:https://www.h-its.org/en/research/sco/software/#NextGenerationSequencingSequenceAnalysis
 [5]:https://github.com/torognes/vsearch
 [6]:http://bio-bwa.sourceforge.net
 [7]:http://samtools.sourceforge.net
