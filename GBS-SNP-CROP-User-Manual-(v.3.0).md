@@ -433,9 +433,9 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out
 
 **Outputs:**
 * R-compatible final genotyping matrix **(SNPs + Indels)** (*OutString*.R.txt);  
-* Tassel GUI-compatible final **SNPs only** genotyping matrix (*OutString*.Tassel.hmp.txt);  
-* PLINK-compatible final **SNPs only** genotyping matrix (*OutString*.Plink.tped);
-* GBS-SNP-CROP genotyping matrix **(SNPs + Indels)** in VCF format (*OutString*.vcf)
+* Tassel GUI-compatible final genotyping matrix **(SNPs only)** (*OutString*.Tassel.hmp.txt);  
+* PLINK-compatible final genotyping matrix **(SNPs only)** (*OutString*.Plink.tped);
+* GBS-SNP-CROP final genotyping matrix **(SNPs + Indels)** in VCF format (*OutString*.vcf)
 
 **Details:**
 
