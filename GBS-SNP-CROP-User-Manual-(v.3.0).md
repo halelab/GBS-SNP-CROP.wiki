@@ -439,10 +439,10 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out
 
 **Details:**
 
-To transform the final SNP genotyping matrix into forms appropriate for downstream analyses via familiar software packages, specifically R (input matrix), TASSEL GUI (HapMap file), PLINK (.tped file) or convert to VCF format.  
+To transform the final genotyping matrix into forms appropriate for downstream analyses via familiar software packages, specifically R (input matrix), TASSEL GUI (HapMap file), PLINK (.tped file) or convert to VCF format.  
 Based on the output formats specified by the user, this script converts the final SNP genotyping matrix from Step 7 into:  
 * A version appropriate for diversity analyses within R (R Development Core Team, 2013) (e.g. calculating distance metrics, generating cladograms, etc.), achieved by replacing primary homozygotes with 0, heterozygotes with 0.5, secondary homozygotes with 1, and unassignable genotypes with “NA”;  
-* A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; and/or  
+* A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; 
 * The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007);
 * The VCF (Variant Call Format).
 
