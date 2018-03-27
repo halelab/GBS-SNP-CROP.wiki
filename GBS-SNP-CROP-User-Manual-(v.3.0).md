@@ -423,7 +423,7 @@ To facilitate the characterization of those high-confidence variants that satisf
 **UNIX command example:**
 ```bash
 # Creating input files for R, Tassel GUI and PLINK
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats R,Tassel,Plink.vcf
+perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats R,Tassel,Plink,vcf
 # Creating an input file only for Tassel GUI
 perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats T
 ```
@@ -432,10 +432,10 @@ perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out
 * Final SNP genotyping matrix (.txt), created in Step 7.
 
 **Outputs:**
-* R-compatible final SNP genotyping matrix (*OutString*.R_in.txt);  
-* Tassel GUI-compatible final SNP genotyping matrix (*OutString*.Tassel_in.hmp.txt);  
-* PLINK-compatible final SNP genotyping matrix (*OutString*.Plink_in.tped);
-* GBS-SNP-CROP genotyping matrix in VCF format (*OutString*.vcf)
+* R-compatible final genotyping matrix **(SNPs + Indels)** (*OutString*.R.txt);  
+* Tassel GUI-compatible final **SNPs only** genotyping matrix (*OutString*.Tassel.hmp.txt);  
+* PLINK-compatible final **SNPs only** genotyping matrix (*OutString*.Plink.tped);
+* GBS-SNP-CROP genotyping matrix **(SNPs + Indels)** in VCF format (*OutString*.vcf)
 
 **Details:**
 
