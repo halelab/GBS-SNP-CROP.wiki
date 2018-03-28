@@ -29,7 +29,7 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 |Flags|Explanation|
 |---|---|
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
-|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 |**-s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz|
 |**-e**|End number of FASTQ files (numeric). Ex: FileNameSeed_R1_0***34***.fastq.gz|
@@ -40,9 +40,9 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 **UNIX command examples:**  
 ```bash
 # Parsing Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d PE -b barcodesID.txt -fq FileNameSeed -s 1 -e 20 -enz1 TGCA -enz2 CGG -t 10 
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d PE -b BarcodeID.txt -fq FileNameSeed -s 1 -e 20 -enz1 TGCA -enz2 CGG -t 10 
 # Parsing Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNameSeed -s 1 -e 20 -enz1 TGCA -enz2 CGG -t 10
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b BarcodeID.txt -fq FileNameSeed -s 1 -e 20 -enz1 TGCA -enz2 CGG -t 10
 ```
 
 **FASTQ file naming convention:**
@@ -63,7 +63,7 @@ perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b barcodesID.txt -fq FileNam
 
 **Inputs:**
 * CASAVA-generated paired-end (R1, R2) or single-end (R1) compressed files (.fastq.tar.gz)  
-* Barcode-ID file (.txt)
+* BarcodeID file (.txt)
 
 **Outputs:**  
 
@@ -99,13 +99,13 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 **UNIX command examples:**
 ```bash
 # Trimming Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 # Trimming Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-SE.fa:2:30:10:true -l 30 -sl 4:30 -tr 30 -m 32
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d SE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-SE.fa:2:30:10:true -l 30 -sl 4:30 -tr 30 -m 32
 ```
 If the Illumina adaptors were successfully removed by Script 1, you may disable Trimmomatic's "ILLUMINACLIP" option by simply setting **```-ad```** to 0:  
 ```bash
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 -tr 30 -m 32
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 -tr 30 -m 32
 ```
 
 **Inputs:**  
@@ -150,20 +150,20 @@ Please note that users may use read-cleaning bioinformatics tools other than tho
 |Flags|Explanation|
 |---|---|
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
-|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq|
 
 **UNIX command examples:**
 ```bash
 # Demultiplexing Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d PE -b barcodesID.txt -fq FileNameSeed
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d PE -b BarcodeID.txt -fq FileNameSeed
 # Demultiplexing Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b barcodesID.txt -fq FileNameSeed
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b BarcodeID.txt -fq FileNameSeed
 ```
 
 **Inputs:**  
 * One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fq.gz) per library, created in Step 2;  
-* Barcode-ID file (.txt)
+* BarcodeID file (.txt)
 
 **Outputs:**  
 * One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fq.gz) per genotype, with all reads associated with that genotype placed inside a daughter directory named *./demultiplexed*.  
@@ -198,7 +198,7 @@ For PE data, this script creates a pair of FASTQ files (R1 and R2) containing hi
 |Flags|Explanation|
 |---|---|
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
-|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-rl**|Raw GBS read lengths (numeric). Ex: ***100*** bp, ***150*** bp|
 |**-pl**|Minimum length required after merging to retain read (numeric)| 
 |**-p**|p-value for PEAR (Zhang et al., 2014) (numeric)|
@@ -209,27 +209,27 @@ For PE data, this script creates a pair of FASTQ files (R1 and R2) containing hi
 **UNIX command examples:**
 ```bash
 # Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d PE -b barcodesID.txt -rl 150 -pl 32 -p 0.01 -id 0.93 -t 10 -MR MockRefName
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d PE -b BarcodeID.txt -rl 150 -pl 32 -p 0.01 -id 0.93 -t 10 -MR MRef
 # Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d SE -b barcodesID.txt -rl 150 -pl 32 -p 0.01 -id 0.93 -t 10 -MR MockRefName
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-4.pl -d SE -b BarcodeID.txt -rl 150 -pl 32 -p 0.01 -id 0.93 -t 10 -MR MRef
 ```
 
 **Inputs:**  
 * Genotype-specific high quality PE or SE files (.fq.gz), created in Step 3;  
-* Barcode-ID file (.txt).
+* BarcodeID file (.txt).
 
 **Outputs:**  
 * Two different Mock Reference FASTA files:  
-*MockRefName*.MockRef_Genome.fa (used for alignment)   
-*MockRefName*.MockRef_Clusters.fa (used for optional downstream analyses; see Script 9)  
+*MRef*.MockRef_Genome.fa (used for alignment)   
+*MRef*.MockRef_Clusters.fa (used for optional downstream analyses; see Script 9)  
 * A "*Pear.log*" file detailing the output from PEAR software (Zhang et al., 2014) - **For PE analysis only**;  
 * A "*PosToMask.txt*" file containing the coordinates of all adenine-based (poly A) boundaries separating adjacent clusters within the mock reference.  
 A small number of false SNPs can be called due to the mis-alignment of the end of a GBS read across the boundary between two adjacent clusters in the Mock Reference.  To minimize such errors, adjacent centroids are now separated from one another by a string of 20 high-quality A’s, an adenine-based boundary found to enhance alignment accuracy.  If N clusters are used to build the mock reference, the mock reference will contain 20*(N-1) adenine boundary bases.  The coordinates of these bases (found in PosToMask.txt) should be used to mask the final list of putative SNPs in order to avoid calling false SNPs within these artificial boundaries. A simple way to do this (i.e. to compare the PosToMask.txt file with the final genotyping matrix) is:
 ```bash
 # Print the positions of all putative SNPs in the genotyping matrix (output from step 7)
-awk {'print $2'} GenoMatrix.txt > SNPsPos.txt
+awk {'print $2'} GenotypingMatrix.txt > VarPos.txt
 # Inspect the two lists for any duplicated values (position), which should be removed from the genotyping matrix
-sort PosToMask.txt SNPsPos.txt | uniq -d > MaskedPos.txt
+sort PosToMask.txt VarPos.txt | uniq -d > MaskedPos.txt
 ```
 
 For ***P***aired-***E***nd (PE) reads only:  
@@ -261,7 +261,7 @@ Representing the reduced genomic space targeted by the GBS restriction protocol,
 |Flags|Explanation|
 |---|---|
 |**-d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
-|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-ref**|Reference FASTA file, either Mock Reference or true reference (file)|
 |**-Q**|Phred score base call quality (numeric)| 
 |**-q**|Alignment quality (numeric)|
@@ -273,19 +273,19 @@ Representing the reduced genomic space targeted by the GBS restriction protocol,
 **UNIX command examples:**
 ```bash
 # Paired-End (PE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 2308 -t 10 -Opt "-m1 -s156"
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b BarcodeID.txt -ref MRef.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 2308 -t 10 -Opt "-m1 -s156"
 # Single-End (SE) reads:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d SE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 0 -F 2308 -t 10 -Opt "-m1 -s156"
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d SE -b BarcodeID.txt -ref MRef.MockRef_Genome.fasta -Q 30 -q 0 -f 0 -F 2308 -t 10 -Opt "-m1 -s156"
 ```
 
 If you do not wish to use some of the above parameters, simply set them to zero. For example, using only the **```-Q```**, **```-f```** and **```-t```** parameters:
 ```bash
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b barcodesID.txt -ref MockRefName.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 0 -t 10 -Opt 0
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-5.pl -d PE -b BarcodeID.txt -ref MRef.MockRef_Genome.fasta -Q 30 -q 0 -f 2 -F 0 -t 10 -Opt 0
 ```
 
 **Inputs:**  
 * Genotype-specific high-quality PE or SE files (.fq.gz), created in Stage 1;  
-* Barcode-ID file (.txt);  
+* BarcodeID file (.txt);  
 * Reference genome or Mock Reference [genome], created in Stage 2.
 
 **Outputs:**  
@@ -315,21 +315,21 @@ Finally, the SAMtools mpileup algorithm is used to make a liberal identification
 
 |Flags|Explanation|
 |---|---|
-|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-out**|SNP discovery master matrix (tab-delimited .txt file)|
 |**-indels**| Turn on indel parsing (string)|
 
 **UNIX command example:**
 ```bash
 # Identifying SNPs only (default):
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-6.pl -b barcodesID.txt -out SNPs_master_matrix.txt 
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-6.pl -b BarcodeID.txt -out MasterMatrix.txt 
 # Identifying both SNPs and indels:
-perl /path-to-GBS-SNP-CROP/GBS-SNP-CROP-6.pl -b barcodesID.txt -out SNPs_master_matrix.txt -indels
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-6.pl -b BarcodeID.txt -out MasterMatrix.txt -indels
 ```
 
 **Inputs:**  
 * One base call alignment summary file (.mpileup) per genotype, created in Step 5;  
-* Barcode_ID file (.txt)
+* BarcodeID file (.txt)
 
 **Outputs:**  
 * One base call alignment summary count file (.txt) per genotype
@@ -366,8 +366,8 @@ During the mpileup parsing, all putative bi-allelic indels are rigorously detect
 
 |Flags|Explanation|
 |---|---|
-|**-in**|SNP discovery master matrix input file (file). The output from last step|
-|**-out**|SNP genotyping matrix for the population output file (file)|
+|**-in**|Discovery master matrix input file (file). The output from last step|
+|**-out**|Genotyping matrix for the population output file (file)|
 |**-indels**| Turn on indel parsing (string)|
 |**-mnHoDepth0**|Minimum depth required for calling a homozygote when the alternative allele depth = 0 (numeric)|
 |**-mnHoDepth1**|Minimum depth required for calling a homozygote when the alternative allele depth = 1 (numeric)|
@@ -381,9 +381,9 @@ During the mpileup parsing, all putative bi-allelic indels are rigorously detect
 **UNIX command example:**  
 ```bash
 # Calling SNPs only (default):
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-7.pl -in SNPs_master_matrix.txt -out SNPs_genotyping_matrix.txt -mnHoDepth0 11 -mnHoDepth1 48 -mnHetDepth 3 -altStrength 0.9 -mnAlleleRatio 0.1 -mnCall 0.75 -mnAvgDepth 4 -mxAvgDepth 200
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-7.pl -in MasterMatrix.txt -out GenotypingMatrix.txt -mnHoDepth0 11 -mnHoDepth1 48 -mnHetDepth 3 -altStrength 0.9 -mnAlleleRatio 0.1 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
 # Calling SNPs and indels:
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-7.pl -in SNPs_master_matrix.txt -out SNPs_genotyping_matrix.txt -indels -mnHoDepth0 11 -mnHoDepth1 48 -mnHetDepth 3 -altStrength 0.9 -mnAlleleRatio 0.1 -mnCall 0.75 -mnAvgDepth 4 -mxAvgDepth 200
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-7.pl -in MasterMatrix.txt -out GenotypingMatrix.txt -indels -mnHoDepth0 11 -mnHoDepth1 48 -mnHetDepth 3 -altStrength 0.9 -mnAlleleRatio 0.1 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
 ```
 
 **Inputs:**  
@@ -415,27 +415,27 @@ To facilitate the characterization of those high-confidence variants that satisf
 
 |Flags|Explanation|
 |---|---|
-|**-in**|Final SNP genotyping matrix input file (file)|
+|**-in**|Final genotyping matrix input file (file)|
 |**-out**|Output label name without extension (string)|
-|**-b**|Barcode-ID file name (.txt file). [See Appendix A][9]|
+|**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-formats**|The name(s) (R, Tassel, Plink, vcf) for which the GBS-SNP-CROP final genotyping matrix should be converted. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below. (string)|
 
 **UNIX command example:**
 ```bash
 # Creating input files for R, Tassel GUI and PLINK
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats R,Tassel,Plink,vcf
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-8.pl -in GenotypingMatrix.txt -out output -b BarcodeID.txt -formats R,Tassel,Plink,vcf
 # Creating an input file only for Tassel GUI
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-8.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -b barcodeID.txt -formats T
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-8.pl -in GenotypingMatrix.txt -out output -b BarcodeID.txt -formats T
 ```
 
 **Inputs:**  
-* Final SNP genotyping matrix (.txt), created in Step 7.
+* Final genotyping matrix (.txt), created in Step 7.
 
 **Outputs:**
-* R-compatible final genotyping matrix **(SNPs + Indels)** (*OutString*.R.txt);  
-* Tassel GUI-compatible final genotyping matrix **(SNPs only)** (*OutString*.Tassel.hmp.txt);  
-* PLINK-compatible final genotyping matrix **(SNPs only)** (*OutString*.Plink.tped);
-* GBS-SNP-CROP final genotyping matrix **(SNPs + Indels)** in VCF format (*OutString*.vcf)
+* R-compatible final genotyping matrix **(SNPs + Indels)** (*output*.R.txt);  
+* Tassel GUI-compatible final genotyping matrix **(SNPs only)** (*output*.Tassel.hmp.txt);  
+* PLINK-compatible final genotyping matrix **(SNPs only)** (*output*.Plink.tped);
+* GBS-SNP-CROP final genotyping matrix **(SNPs + Indels)** in VCF format (*output*.vcf)
 
 **Details:**
 
@@ -453,17 +453,17 @@ Based on the output formats specified by the user, this script converts the fina
 
 |Flags|Explanation|
 |---|---|
-|**-in**|Final SNP genotyping matrix input file (file)|
+|**-in**|Final genotyping matrix input file (file)|
 |**-out**|Output label name without extension (string)|
 |**-ref**|Reference FASTA file (the Cluster MockRef) (file)|
 
 **UNIX command example:**
 ```bash
-perl /path to GBS_SNP_CROP/GBS-SNP-CROP-9.pl -in SNPs_genotyping_matrix.txt -out SNP_genotyping -ref MockRefName.MockRef_Cluster.fasta
+perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-9.pl -in GenotypingMatrix.txt -out output -ref MRef.MockRef_Cluster.fasta
 ```
 
 **Inputs:**  
-* Final SNP genotyping matrix (.txt), created in Step 7.
+* Final genotyping matrix (.txt), created in Step 7.
 
 **Outputs:**
 * A descriptive file (.txt) containing information on the distribution of called SNPs within clusters.
