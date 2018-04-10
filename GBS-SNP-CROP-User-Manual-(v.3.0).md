@@ -372,11 +372,11 @@ During the mpileup parsing, all putative bi-allelic indels are rigorously detect
 |**-mnHoDepth0**|Minimum depth required for calling a homozygote when the alternative allele depth = 0 (numeric)|
 |**-mnHoDepth1**|Minimum depth required for calling a homozygote when the alternative allele depth = 1 (numeric)|
 |**-mnHetDepth**|Minimum depth required for each allele when calling a heterozygote (numeric)|
-|**-altStrength**|Across the population for a given putative bi-allelic SNP, this alternate allele strength parameter is the minimum proportion of non-primary allele reads that are the secondary allele (numeric)|
+|**-altStrength**|Across the population for a given putative bi-allelic variant, this alternate allele strength parameter is the minimum proportion of non-primary allele reads that are the secondary allele (numeric)|
 |**-mnAlleleRatio**|Minimum required ratio of less frequent allele depth to more frequent allele depth (numeric)|
-|**-mnCall**|Minimum acceptable proportion of genotyped individuals to retain a SNP (numeric)|
-|**-mnAvgDepth**|Minimum average depth of an acceptable SNP (numeric)|
-|**-mxAvgDepth**|Maximum average depth of an acceptable SNP (numeric)|
+|**-mnCall**|Minimum acceptable proportion of genotyped individuals to retain a variant (numeric)|
+|**-mnAvgDepth**|Minimum average depth of an acceptable variant (numeric)|
+|**-mxAvgDepth**|Maximum average depth of an acceptable variant (numeric)|
 
 **UNIX command example:**  
 ```bash
