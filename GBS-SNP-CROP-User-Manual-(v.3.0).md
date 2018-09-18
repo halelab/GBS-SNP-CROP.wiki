@@ -28,7 +28,7 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 
 |Flags|Explanation|
 |---|---|
-|**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
+|**-d**|Data type (string). Ex: ***PE*** (Paired-End) or ***SE*** (Single-End)|
 |**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 |**-s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz|
