@@ -47,14 +47,14 @@ perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b BarcodeID.txt -fq FileName
 
 **FASTQ file naming convention:**
 
-|For ***P***aired-***E***nd (PE) reads:| |
+|For Paired-End (PE) reads:| |
 |---|---|
 |***FileNameSeed***_R1_001.fastq.gz|***FileNameSeed***_R2_001.fastq.gz|
 |***FileNameSeed***_R1_002.fastq.gz|***FileNameSeed***_R2_002.fastq.gz|
 |***FileNameSeed***_R1_003.fastq.gz|***FileNameSeed***_R2_003.fastq.gz|
 |etc.|etc.|
 
-|For ***S***ingle-***E***nd (SE) reads:|
+|For Single-End (SE) reads:|
 |---|
 |***FileNameSeed***_R1_001.fastq.gz|
 |***FileNameSeed***_R1_002.fastq.gz|
