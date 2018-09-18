@@ -28,7 +28,7 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 
 |Flags|Explanation|
 |---|---|
-|**-d**|Data type (string). Ex: ***PE*** (Paired-End) or ***SE*** (Single-End)|
+|**-d**|Data type (string). Ex: ***PE*** (**P**aired-**E**nd) or ***SE*** (**S**ingle-**E**nd)|
 |**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq.gz|
 |**-s**|Start number of FASTQ files (numeric). Ex: FileNameSeed_R1_00***1***.fastq.gz|
@@ -47,14 +47,14 @@ perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b BarcodeID.txt -fq FileName
 
 **FASTQ file naming convention:**
 
-|For Paired-End (PE) reads:| |
+|For **P**aired-**E**nd (PE) reads:| |
 |---|---|
 |***FileNameSeed***_R1_001.fastq.gz|***FileNameSeed***_R2_001.fastq.gz|
 |***FileNameSeed***_R1_002.fastq.gz|***FileNameSeed***_R2_002.fastq.gz|
 |***FileNameSeed***_R1_003.fastq.gz|***FileNameSeed***_R2_003.fastq.gz|
 |etc.|etc.|
 
-|For Single-End (SE) reads:|
+|For **S**ingle-**E**nd (SE) reads:|
 |---|
 |***FileNameSeed***_R1_001.fastq.gz|
 |***FileNameSeed***_R1_002.fastq.gz|
@@ -86,7 +86,7 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 
 |Flags|Explanation|
 |---|---|
-|**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
+|**-d**|Data type (string). Ex: ***PE*** (**P**aired-**E**nd) or ***SE*** (**S**ingle-**E**nd)|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_001.R1parsed.fq.gz|
 |**-t**|Number of threads used by Trimmomatic (numeric)|
 |**-ph**|Trimmomatic Phred scale: ***33*** or ***64*** (numeric)|
@@ -113,16 +113,16 @@ perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33
 
 **Outputs:**  
 * One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (.fq.gz)  
-* For ***P***aired-***E***nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (SE) (.fq.gz)  
+* For **P**aired-**E**nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (SE) (.fq.gz)  
 
 **Output filename example:**
 
-|For ***P***aired-***E***nd (PE) reads:| |
+|For **P**aired-**E**nd (PE) reads:| |
 |---|---|
 |***FileNameSeed***_PE_R1parsed.fq.gz|***FileNameSeed***_PE_R2parsed.fq.gz|
 |***FileNameSeed***_SE_R1parsed.fq.gz|***FileNameSeed***_SE_R2parsed.fq.gz|
 
-|For ***S***ingle-***E***nd (SE) reads:|
+|For **S**ingle-**E**nd (SE) reads:|
 |---|
 |***FileNameSeed***_SE_R1parsed.fq.gz|
 
@@ -149,7 +149,7 @@ Please note that users may use read-cleaning bioinformatics tools other than tho
 
 |Flags|Explanation|
 |---|---|
-|**-d**|Data type (string). Ex: ***PE*** (***P***aired-***E***nd) or ***SE*** (***S***ingle-***E***nd)|
+|**-d**|Data type (string). Ex: ***PE*** (**P**aired-**E**nd) or ***SE*** (**S**ingle-**E**nd)|
 |**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-fq**|FASTQ file name seed (string). Ex: ***FileNameSeed***_R1_001.fastq|
 
