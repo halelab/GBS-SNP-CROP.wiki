@@ -170,14 +170,14 @@ perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-3.pl -d SE -b BarcodeID.txt -fq FileName
 
 Output filename example:
 
-|***P***aired-***E***nd (PE) reads:| |  
+|**P**aired-**E**nd (PE) reads:| |  
 |---|---|  
 |***TaxaName1***.R1.fq.gz| ***TaxaName1***.R2.fq.gz|  
 |***TaxaName2***.R1.fq.gz| ***TaxaName2***.R2.fq.gz|  
 |***TaxaName3***.R1.fq.gz| ***TaxaName3***.R2.fq.gz|  
 |etc...|etc...|
 
-|***S***ingle-***E***nd (PE) reads:|   
+|**S**ingle-**E**nd (PE) reads:|   
 |---|
 |***TaxaName1***.R1.fq.gz|  
 |***TaxaName2***.R1.fq.gz|  
@@ -197,7 +197,7 @@ For PE data, this script creates a pair of FASTQ files (R1 and R2) containing hi
 
 |Flags|Explanation|
 |---|---|
-|**-d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
+|**-d**|Data type (string). Ex: ***PE*** (**P**aired-End) or ***SE*** (**S**ingle-End)|
 |**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-rl**|Raw GBS read lengths (numeric). Ex: ***100*** bp, ***150*** bp|
 |**-pl**|Minimum length required after merging to retain read (numeric)| 
@@ -232,7 +232,7 @@ awk {'print $2'} GenotypingMatrix.txt > VarPos.txt
 sort PosToMask.txt VarPos.txt | uniq -d > MaskedPos.txt
 ```
 
-For ***P***aired-***E***nd (PE) reads only:  
+For **P**aired-**E**nd (PE) reads only:  
 * A daughter directory named ./fastaForRef which contains the PEAR-assembled and manually-stitched FASTA files used for building the Mock Reference;  
  
 
@@ -260,7 +260,7 @@ Representing the reduced genomic space targeted by the GBS restriction protocol,
 
 |Flags|Explanation|
 |---|---|
-|**-d**|Data type (string). Ex: ***PE*** (***P***aired-End) or ***SE*** (***S***ingle-End)|
+|**-d**|Data type (string). Ex: ***PE*** (**P**aired-End) or ***SE*** (**S**ingle-End)|
 |**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
 |**-ref**|Reference FASTA file, either Mock Reference or true reference (file)|
 |**-Q**|Phred score base call quality (numeric)| 
