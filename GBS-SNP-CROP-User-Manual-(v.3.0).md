@@ -446,7 +446,7 @@ Based on the output formats specified by the user, this script converts the fina
 * The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007);
 * The VCF (Variant Call Format).
 
-### Provide the cluster/centroid ID and other descriptors for all called SNPs - ***Only for Mock Reference analysis***
+### Provide the cluster/centroid ID and other descriptors for all called variants - ***Only for Mock Reference analysis***
 **Perl script: GBS-SNP-CROP-9.pl**
 
 **Arguments (*all required*):**
@@ -470,7 +470,7 @@ perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-9.pl -in GenotypingMatrix.txt -out outpu
 
 **Details:**
 
-To better support user decision-making in applying subsequent filters based on the distributions of SNPs within centroids/clusters, this script extracts and presents the following information for each identified SNP (Note the first two columns from this output is the same two columns from the genotyping matrix):
+To better support user decision-making in applying subsequent filters based on the distributions of variants within centroids/clusters, this script extracts and presents the following information for each identified variant (Note the first two columns from this output is the same two columns from the genotyping matrix):
 
 ![](https://cloud.githubusercontent.com/assets/14127603/15179846/1f0843f4-174c-11e6-81c4-4b0154e80389.png)
 
