@@ -316,7 +316,7 @@ Finally, the SAMtools mpileup algorithm is used to make a liberal identification
 |Flags|Explanation|
 |---|---|
 |**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
-|**-out**|SNP discovery master matrix (tab-delimited .txt file)|
+|**-out**|Discovery master matrix (tab-delimited .txt file)|
 |**-indels**| Turn on indel parsing (string)|
 
 **UNIX command example:**
