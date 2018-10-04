@@ -14,8 +14,8 @@
 *Step 5: Align with BWA-mem and process with SAMtools*  
 *Step 6: Parse mpileup output and produce the variants discovery master matrix*
 
-* **Stage 4. Call SNPs and Genotypes**  
-*Step 7: Filter SNPs and call genotypes*
+* **Stage 4. Call variants and Genotypes**  
+*Step 7: Filter variants and call genotypes*
 
 Below is a schematic of the workflow, with inputs and outputs (boxes) indicated for each step (arrows). Red steps (1, 3, 4, and 7) are executed via custom Perl scripts, while blue steps (2 and 5) call upon familiar bioinformatics tools.  
 ![](https://cloud.githubusercontent.com/assets/14127603/14888887/49c522e6-0d2a-11e6-8f50-77786343c2f9.png)
@@ -357,9 +357,9 @@ When both SNPs and indels are called (**`-indel`**), this fourth column will be 
 
 During the mpileup parsing, all putative bi-allelic indels are rigorously detected and stored, along with putative SNPs, in a Perl hash along with their associated read counts. Thus using the basic strategy from previous versions, the count files can report indel information in addition to SNP information, provided the user calls the "-indel" flag. As before, each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence are retained. Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential variant positions throughout the target population. Comprehensive alignment information for all potential variants is then extracted from the original count files of all genotypes in the population and organized into a "master matrix" for downstream processing.
 
-## STAGE 4. CALLING SNPs AND GENOTYPES
+## STAGE 4. CALLING VARIANTS AND GENOTYPES
 
-### Step 7: Filter SNPs and call genotypes
+### Step 7: Filter variants and call genotypes
 **Perl script: GBS-SNP-CROP-7.pl**
 
 **Arguments (*all required*):**
