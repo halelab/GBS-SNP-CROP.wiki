@@ -12,7 +12,7 @@
 
 * **Stage 3. Map the processed reads and generate standardized alignment files**  
 *Step 5: Align with BWA-mem and process with SAMtools*  
-*Step 6: Parse mpileup output and produce the SNP discovery master matrix*
+*Step 6: Parse mpileup output and produce the variants discovery master matrix*
 
 * **Stage 4. Call SNPs and Genotypes**  
 *Step 7: Filter SNPs and call genotypes*
