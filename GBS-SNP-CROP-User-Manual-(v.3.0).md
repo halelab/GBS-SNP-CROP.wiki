@@ -4,7 +4,7 @@
 ## PIPELINE WORKFLOW
 * **Stage 1. Process the raw GBS data**  
 *Step 1: Parse the raw reads*  
-*Step 2: Trim based on quality*  
+*Step 2: Trim based on quality and adaptors*  
 *Step 3: Demultiplex*
 
 * **Stage 2. Build the Mock Reference**   
@@ -26,7 +26,7 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 
 **Arguments (*all required*):**
 
-|Flags|Explanation|
+|Flags|Explanation
 |---|---|
 |**-d**|Data type (string). Ex: ***PE*** (**P**aired-**E**nd) or ***SE*** (**S**ingle-**E**nd)|
 |**-b**|BarcodeID file name (.txt file). [See Appendix A][9]|
