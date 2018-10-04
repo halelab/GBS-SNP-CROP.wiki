@@ -14,7 +14,7 @@
 *Step 5: Align with BWA-mem and process with SAMtools*  
 *Step 6: Parse mpileup output and produce the variants discovery master matrix*
 
-* **Stage 4. Call variants and Genotypes**  
+* **Stage 4. Call Variants and Genotypes**  
 *Step 7: Filter variants and call genotypes*
 
 Below is a schematic of the workflow, with inputs and outputs (boxes) indicated for each step (arrows). Red steps (1, 3, 4, and 7) are executed via custom Perl scripts, while blue steps (2 and 5) call upon familiar bioinformatics tools.  
