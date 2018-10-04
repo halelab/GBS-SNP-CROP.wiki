@@ -408,7 +408,7 @@ To facilitate the characterization of those high-confidence variants that satisf
 
 ## DOWNSTREAM TOOLS
 
-### Creating input files to software packages R, TASSEL GUI and/or PLINK and the genotyping matrix in VCF for downstream analyses.
+### Creating input files for downstream analyses.
 **Perl script: GBS-SNP-CROP-8.pl**
 
 **Arguments (*all required*):**
@@ -446,7 +446,7 @@ Based on the output formats specified by the user, this script converts the fina
 * The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007);
 * The VCF (Variant Call Format).
 
-### Provide the cluster/centroid ID and other descriptors for all called variants - ***Only for Mock Reference analysis***
+### Provide descriptors for all called variants - ***Only for Mock Reference analysis***
 **Perl script: GBS-SNP-CROP-9.pl**
 
 **Arguments (*all required*):**
