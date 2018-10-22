@@ -22,7 +22,7 @@ Below is a schematic of the workflow, with inputs and outputs (boxes) indicated 
 
 ## STAGE 1. PROCESS THE RAW GBS DATA
 ### Step 1: Parsing the raw reads
-**Perl script: GBS-SNP-CROP-1.pl**
+**Help: perl GBS-SNP-CROP-1.pl**
 
 **Arguments (*all required*):**
 
