@@ -455,7 +455,7 @@ perl GBS-SNP-CROP-8.pl -in GSC.GenoMatrix.txt -out GSC -b BarcodeID.txt -formats
 * Tassel GUI-compatible final genotyping matrix **(SNPs only)** (*output*.Tassel.hmp.txt);  
 * PLINK-compatible final genotyping matrix **(SNPs only)** (*output*.Plink.tped);
 * GBS-SNP-CROP final genotyping matrix **(SNPs + Indels)** in VCF format (*output*.vcf)
-* A matrix of allele depth ratios at all heterozygous loci (SNPs + Indels), for use as input to PloidyVisualizer.R, as described below (*output*.HetFreq.txt)
+* A matrix of allele depth ratios at all heterozygous loci **(SNPs + Indels)**, for use as input to PloidyVisualizer.R, as described below (*output*.HetFreq.txt)
 
 **Details:**
 
@@ -467,7 +467,8 @@ Based on the output formats specified by the user, this script converts the fina
 * The VCF (Variant Call Format) version 4.1.
 * A matrix of allele depth ratios for all heterozygous loci. The resulting file (GSC.HetFreq.txt) can be parsed using the PloidyVisualizer.R, an R script that generates allele depth distribution plots that provide insight into the ploidy levels of individual genotypes. Please see link for more details.
 
-### Provide descriptors for all called variants - ***Only for Mock Reference analysis***
+### Provide descriptors for all called variants 
+*Only for Mock Reference analysis*
 **Help: GBS-SNP-CROP-9.pl**
 
 **Arguments:**
