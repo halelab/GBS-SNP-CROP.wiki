@@ -1,8 +1,8 @@
 > Arthur T. O. Melo, Radhika Bartaula, and Iago Hale  
 > Department of Agriculture, Nutrition and Food Systems, University of New Hampshire, Durham, NH, USA
-
+This is [an example](http://example.com/ "Title") inline link.
 ### Table of content
-Step 1: Parse the raw reads*  
+Step 1: [Parse the raw reads](https://github.com/halelab/GBS-SNP-CROP/wiki/GBS-SNP-CROP-User-Manual-(v.4.0)/ "Step 1: Parse the raw reads")  
 Step 2: Trim based on quality and adaptors  
 Step 3: Demultiplex  
 Step 4: Cluster reads and assemble the Mock Reference  
