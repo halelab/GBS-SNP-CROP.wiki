@@ -14,7 +14,7 @@ Step 9: [Provide descriptors for all called variants
 ***
 ***
 ***
-## Step 1: Parse the raw reads
+## Step 1. Parse the raw reads
 **Help: perl GBS-SNP-CROP-1.pl**
 
 **Arguments:**
