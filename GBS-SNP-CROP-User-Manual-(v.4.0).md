@@ -468,7 +468,8 @@ Based on the output formats specified by the user, this script converts the fina
 * A matrix of allele depth ratios for all heterozygous loci. The resulting file (GSC.HetFreq.txt) can be parsed using the PloidyVisualizer.R, an R script that generates allele depth distribution plots that provide insight into the ploidy levels of individual genotypes. Please see link for more details.
 
 ### Provide descriptors for all called variants 
-*Only for Mock Reference analysis*
+*Only for Mock Reference analysis*  
+
 **Help: GBS-SNP-CROP-9.pl**
 
 **Arguments:**
