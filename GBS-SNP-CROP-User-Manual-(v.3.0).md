@@ -18,7 +18,7 @@
 *Step 7: Filter variants and call genotypes*
 
 Below is a schematic of the workflow, with inputs and outputs (boxes) indicated for each step (arrows). 
-![](https://www.dropbox.com/s/sxdttractqwefky/workflow.jpg?dl=0)
+![](https://github.com/halelab/GBS-SNP-CROP/blob/master/images/workflow.jpg)
 
 ## STAGE 1. PROCESS THE RAW GBS DATA
 ### Step 1: Parsing the raw reads
