@@ -3,8 +3,8 @@
 
 ### Table of content
 [Step 1: Parse the raw reads](#step-1-parse-the-raw-reads)  
-[Step 2: Trim based on quality and adaptors](https://github.com/halelab/GBS-SNP-CROP/wiki/GBS-SNP-CROP-User-Manual-(v.4.0)/ "Step 2: Trim based on quality and adaptors")  
-[demultiplex](#demultiplex)  
+[Step 2: Trim based on quality and adaptors](#step-2-trim-based-on-quality-and-adaptors)  
+[Step 3: Demultiplex](#step-3-demultiplex)  
 Step 4: Cluster reads and assemble the Mock Reference  
 Step 5: Align with BWA-mem and process with SAMtools  
 Step 6: Parse mpileup output and produce the variants discovery master matrix  
