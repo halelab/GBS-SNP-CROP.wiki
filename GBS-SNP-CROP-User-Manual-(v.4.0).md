@@ -1,25 +1,6 @@
 > Arthur T. O. Melo, Radhika Bartaula, and Iago Hale  
 > Department of Agriculture, Nutrition and Food Systems, University of New Hampshire, Durham, NH, USA
 
-## PIPELINE WORKFLOW
-**Stage 1. Process the raw GBS data**  
-- *Step 1: Parse the raw reads*  
-- *Step 2: Trim based on quality and adaptors*  
-- *Step 3: Demultiplex*
-
-**Stage 2. Build the Mock Reference**   
-- *Step 4: Cluster reads and assemble the Mock Reference*
-
-**Stage 3. Map the processed reads and generate standardized alignment files**  
-- *Step 5: Align with BWA-mem and process with SAMtools*  
-- *Step 6: Parse mpileup output and produce the variants discovery master matrix*
-
-**Stage 4. Call Variants and Genotypes**  
-- *Step 7: Filter variants and call genotypes*
-
-Below is a schematic of the workflow, with inputs and outputs (boxes) indicated for each step (arrows). 
-![](https://github.com/halelab/GBS-SNP-CROP/blob/master/images/workflow.jpg)
-
 ### Table of content
 Step 1: Parse the raw reads*  
 Step 2: Trim based on quality and adaptors  
