@@ -2,9 +2,9 @@
 > Department of Agriculture, Nutrition and Food Systems, University of New Hampshire, Durham, NH, USA
 
 ### Table of content
-[Step 1: Parse the raw reads] (https://github.com/halelab/GBS-SNP-CROP/wiki/GBS-SNP-CROP-User-Manual-(v.4.0)/ "Step 1: Parse the raw reads")  
+[Step 1: Parse the raw reads](https://github.com/halelab/GBS-SNP-CROP/wiki/GBS-SNP-CROP-User-Manual-(v.4.0)/ "Step 1: Parse the raw reads")  
 [Step 2: Trim based on quality and adaptors](https://github.com/halelab/GBS-SNP-CROP/wiki/GBS-SNP-CROP-User-Manual-(v.4.0)/ "Step 2: Trim based on quality and adaptors")  
-Step 3: Demultiplex  
+[[Step 3: Demultiplex|Step 3: Demultiplex]]  
 Step 4: Cluster reads and assemble the Mock Reference  
 Step 5: Align with BWA-mem and process with SAMtools  
 Step 6: Parse mpileup output and produce the variants discovery master matrix  
