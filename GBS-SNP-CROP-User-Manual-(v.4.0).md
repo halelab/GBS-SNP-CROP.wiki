@@ -5,12 +5,12 @@
 [Step 1: Parse the raw reads](#step-1-parse-the-raw-reads)  
 [Step 2: Trim based on quality and adaptors](#step-2-trim-based-on-quality-and-adaptors)  
 [Step 3: Demultiplex](#step-3-demultiplex)  
-Step 4: Cluster reads and assemble the Mock Reference  
-Step 5: Align with BWA-mem and process with SAMtools  
-Step 6: Parse mpileup output and produce the variants discovery master matrix  
-Step 7: Filter variants and call genotypes  
-Step 8: Creating input files for downstream analyses  
-Step 9: [Provide descriptors for all called variants  
+[Step 4: Cluster reads and assemble the Mock Reference](#step-4-cluster-reads-and-assemble-the-mock-reference)  
+[Step 5: Align with BWA-mem and process with SAMtools](#step-5-align-with-bwa-mem-and-process-with-samtools)  
+[Step 6: Parse mpileup output and produce the variants discovery master matrix](#step-6-parse-mpileup-output-and-produce-the-variants-discovery-master-matrix)  
+[Step 7: Filter variants and call genotypes](#step-7-filter-variants-and-call-genotypes)  
+[Step 8: Creating input files for downstream analyses](#step-8-creating-input-files-for-downstream-analyses)  
+[Step 9: [Provide descriptors for all called variants](#step-9-provide-descriptors-for-all-called-variants)  
 ***
 ***
 ***
