@@ -9,8 +9,8 @@
 [Step 5: Align with BWA-mem and process with SAMtools](#step-5-align-with-bwa-mem-and-process-with-samtools)  
 [Step 6: Parse mpileup outputs and produce the variants discovery matrix](#step-6-parse-mpileup-outputs-and-produce-the-variants-discovery-matrix)  
 [Step 7: Filter variants and call genotypes](#step-7-filter-variants-and-call-genotypes)  
-[Step 8: Creating input files for downstream analyses](#step-8-creating-input-files-for-downstream-analyses)  
-[Step 9: Provide descriptors for all called variants](#step-9-provide-descriptors-for-all-called-variants)  
+[Creating input files for downstream analyses](#creating-input-files-for-downstream-analyses)  
+[Provide descriptors for all called variants](#provide-descriptors-for-all-called-variants)  
 ***
 ***
 ***
