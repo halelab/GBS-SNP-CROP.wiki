@@ -17,8 +17,8 @@
 * **Stage 4. Call Variants and Genotypes**  
 *Step 7: Filter variants and call genotypes*
 
-Below is a schematic of the workflow, with inputs and outputs (boxes) indicated for each step (arrows). Red steps (1, 3, 4, and 7) are executed via custom Perl scripts, while blue steps (2 and 5) call upon familiar bioinformatics tools.  
-![](https://cloud.githubusercontent.com/assets/14127603/14888887/49c522e6-0d2a-11e6-8f50-77786343c2f9.png)
+Below is a schematic of the workflow, with inputs and outputs (boxes) indicated for each step (arrows). 
+![](https://www.dropbox.com/s/sxdttractqwefky/workflow.jpg?dl=0)
 
 ## STAGE 1. PROCESS THE RAW GBS DATA
 ### Step 1: Parsing the raw reads
