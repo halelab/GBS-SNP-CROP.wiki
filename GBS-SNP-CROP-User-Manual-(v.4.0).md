@@ -140,7 +140,7 @@ Please note that users may use read-cleaning bioinformatics tools other than tho
 ***
 ***
 ***
-## demultiplex
+## Step 3: Demultiplex
 **Help: GBS-SNP-CROP-3.pl**
 
 **Arguments:**
