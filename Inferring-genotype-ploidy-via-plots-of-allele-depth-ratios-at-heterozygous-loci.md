@@ -12,4 +12,6 @@ When the *HetFreq* option is specified, Script 8 converts the final GBS-SNP-CROP
 
 ADR = depth of primary allele / (depth of primary allele + depth of secondary allele)  
 
-As part of this conversion, "NA" is printed wherever a genotypic call is missing or if the genotypic state is homozygous.  The converted matrix (GSC.HetFreq.txt) can then be used as an input into the R script PloidyVisualizer.R  to produce a PDF containing separate distribution plots for all individuals in the population.
+As part of this conversion, "NA" is printed wherever a genotypic call is missing or if the genotypic state is homozygous.  The converted matrix [GSC.HetFreq.txt](https://github.com/halelab/GBS-SNP-CROP/blob/master/PloidyVisualization/GSC.HetFreq.txt) can then be used as an input into the R script [PloidyVisualizer.R](https://github.com/halelab/GBS-SNP-CROP/blob/master/PloidyVisualization/PloidyVisualizer.R) to produce a [PDF output](https://github.com/halelab/GBS-SNP-CROP/blob/master/PloidyVisualization/PloidyVisualizerOut.pdf) containing separate distribution plots for all individuals in the population.
+
+
