@@ -18,4 +18,5 @@ As part of this conversion, "NA" is printed wherever a genotypic call is missing
 **References**
 
 Melo ATO, et al. (2017) GBS-Based deconvolution of the surviving North American collection of cold-hardy kiwifruit (Actinidia spp.) germplasm. PloS ONE, 12(1): 1-21.  
+
 Yoshida K, et al. (2013) The rise and fall of the Phytophthora infestans lineage that triggered the Irish potato famine. eLIFE. 2:e00731.
