@@ -489,7 +489,7 @@ perl GBS-SNP-CROP-9.pl -in GSC.GenoMatrix.txt -out GSC -ref GSC.MR.Cluster.fa
 * Final genotyping matrix (.txt), created in Step 7.
 
 **Outputs:**
-* A descriptive file (.txt) containing information on the distribution of called SNPs within clusters.
+* A descriptive file (.txt) containing information on the distribution of called variants within clusters.
 
 **Details:**
 
