@@ -334,7 +334,7 @@ Finally, the SAMtools mpileup algorithm is used to make a liberal identification
 # Identifying SNPs only:
 perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -p snp -t 10 
 # Identifying both SNPs and indels:
-perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out MasterMatrix.txt -p indels -t 10
+perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -p indel -t 10
 ```
 
 **Inputs:**  
@@ -393,7 +393,7 @@ During the mpileup parsing, all putative bi-allelic indels are rigorously detect
 # Calling SNPs only:
 perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenoMatrix.txt -p snp -mnHoDepth0 5 -mnHoDepth1 20 -mnHetDepth 3 -altStrength 0.8 -mnAlleleRatio 0.25 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
 # Calling SNPs and indels:
-perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenotMatrix.txt -p indels -mnHoDepth0 5 -mnHoDepth1 20 -mnHetDepth 3 -altStrength 0.8 -mnAlleleRatio 0.25 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
+perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenotMatrix.txt -p indel -mnHoDepth0 5 -mnHoDepth1 20 -mnHetDepth 3 -altStrength 0.8 -mnAlleleRatio 0.25 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
 ```
 
 **Inputs:**  
