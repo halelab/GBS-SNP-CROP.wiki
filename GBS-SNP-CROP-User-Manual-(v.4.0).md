@@ -312,15 +312,15 @@ Finally, the SAMtools mpileup algorithm is used to make a liberal identification
 |---|---|---|---|
 |**-b**|BarcodeID file [See Appendix A][9]|File|--|
 |**-out**|Discovery master matrix|File output name|GSC.MasterMatrix.txt|
-|**-p**|Identify SNPs only (snp) or SNPs + indels (indel)|String|--|
+|**-indel**|Turn on indel parsing|String|Off (SNPs only)|
 |**-t**|Number of threads dedicated to Parallel::ForkManager|Numeric|10|
 
 **UNIX command example:**
 ```bash
 # Identifying SNPs only:
-perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -p snp -t 10 
+perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -t 10 
 # Identifying both SNPs and indels:
-perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -p indel -t 10
+perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -indel -t 10
 ```
 
 **Inputs:**  
@@ -362,7 +362,7 @@ During the mpileup parsing, all putative bi-allelic indels are rigorously detect
 |---|---|---|---|
 |**-in**|Discovery master matrix input file. The output from last step|File|GSC.MasterMatrix.txt
 |**-out**|Genotyping matrix for the population|Output file|GSC.GenoMatrix.txt|
-|**-p**|Identify SNPs only (snp) or SNPs + indels (indel)|String|--|
+|**-indel**|Turn on indel parsing|String|Off (SNPs only)|
 |**-mnHoDepth0**|Minimum depth required for calling a homozygote when the alternative allele depth = 0|Numeric|5|
 |**-mnHoDepth1**|Minimum depth required for calling a homozygote when the alternative allele depth = 1|Numeric|20|
 |**-mnHetDepth**|Minimum depth required for each allele when calling a heterozygote|Numeric|3|
@@ -375,9 +375,9 @@ During the mpileup parsing, all putative bi-allelic indels are rigorously detect
 **UNIX command example:**  
 ```bash
 # Calling SNPs only:
-perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenoMatrix.txt -p snp -mnHoDepth0 5 -mnHoDepth1 20 -mnHetDepth 3 -altStrength 0.8 -mnAlleleRatio 0.25 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
+perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenoMatrix.txt -mnHoDepth0 5 -mnHoDepth1 20 -mnHetDepth 3 -altStrength 0.8 -mnAlleleRatio 0.25 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
 # Calling SNPs and indels:
-perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenotMatrix.txt -p indel -mnHoDepth0 5 -mnHoDepth1 20 -mnHetDepth 3 -altStrength 0.8 -mnAlleleRatio 0.25 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
+perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenotMatrix.txt -indel -mnHoDepth0 5 -mnHoDepth1 20 -mnHetDepth 3 -altStrength 0.8 -mnAlleleRatio 0.25 -mnCall 0.75 -mnAvgDepth 3 -mxAvgDepth 200
 ```
 
 **Inputs:**  
@@ -409,7 +409,7 @@ To facilitate the characterization of those high-confidence variants that satisf
 ***
 ## DOWNSTREAM TOOLS
 
-### Creating input files for downstream analyses.
+### Script 8: Creating input files for downstream analyses.
 **Help: GBS-SNP-CROP-8.pl**
 
 **Arguments:**
@@ -449,7 +449,7 @@ Based on the output formats specified by the user, this script converts the fina
 * The VCF (Variant Call Format) version 4.1.
 * A matrix of allele depth ratios for all heterozygous loci. The resulting file (GSC.HetFreq.txt) can be parsed using the PloidyVisualizer.R, an R script that generates allele depth distribution plots that provide insight into the ploidy levels of individual genotypes. Please see link for more details.
 
-### Provide descriptors for all called variants 
+### Script 9: Provide descriptors for all called variants 
 *Only for Mock Reference analysis*  
 
 **Help: GBS-SNP-CROP-9.pl**
