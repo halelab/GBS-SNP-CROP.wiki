@@ -1,7 +1,5 @@
-> Arthur T. O. Melo, Radhika Bartaula, and Iago Hale  
-> Department of Agriculture, Nutrition and Food Systems, University of New Hampshire, Durham, NH, USA
-
-### Table of content
+> 
+### Table of contents
 [Step 1: Parse the raw reads](#step-1-parse-the-raw-reads)  
 [Step 2: Trim based on quality and adaptors](#step-2-trim-based-on-quality-and-adaptors)  
 [Step 3: Demultiplex](#step-3-demultiplex)  
@@ -11,8 +9,6 @@
 [Step 7: Filter variants and call genotypes](#step-7-filter-variants-and-call-genotypes)  
 [Creating input files for downstream analyses](#creating-input-files-for-downstream-analyses)  
 [Provide descriptors for all called variants](#provide-descriptors-for-all-called-variants)  
-***
-***
 ***
 ## Step 1: Parse the raw reads
 **Help: perl GBS-SNP-CROP-1.pl**
@@ -71,8 +67,6 @@ For **S**ingle-**E**nd (SE) reads, there are only three output directories (*./p
 **Details:**
 
 The code associated with Step 1 is compatible with Illumina1.8+ sequencing data, where the input files are assumed to be CASAVA-processed, compressed (*.gz) FASTQ files, either paired-end (R1 and R2) or single-end (R1). As per the protocol developed by Poland et al. (2012), these FASTQ files are assumed to contain multiplexed reads from a barcoded library of genotypes. To execute this stage of the pipeline, an auxiliary text file is required that associates each barcode with its corresponding genotype ID (see example "Barcode-ID" file in [Appendix A][9]). The script for Step 1 processes the raw reads in a relatively standard manner, beginning by searching the R1 read for a high-confidence barcode sequence (i.e. no more than one mismatch, relative to the provided list of barcodes) immediately preceding the expected cut site remnant of the less frequent cutter. If both barcode and cut site are found, they are trimmed from the read, the barcode is appended to the R1 read headers (and the R2 read headers, for PE data), and the annotated read(s) are retained for further processing. This first parsing script then searches for the 3'-ends of the GBS fragments, indicated by the in-line presence of the Illumina common adapter, coupled with the appropriate cut site residue. If found, the reads are truncated appropriately. Finally, all reads consisting of a majority of uncalled bases (i.e. N’s) are discarded.
-***
-***
 ***
 ## Step 2: Trim based on quality and adaptors
 **Help: Perl GBS-SNP-CROP-2.pl**
@@ -138,8 +132,6 @@ More information about Trimmomatic, including detailed descriptions of parameter
 
 Please note that users may use read-cleaning bioinformatics tools other than those specified in Steps 1 and 2 above. In that situation, we encourage users to concatenate all surviving R1 reads into a single FASTQ file per library/lane, and the same for the corresponding R2 reads (for PE data), because Step 3 (Demultiplex) requires this arrangement.
 ***
-***
-***
 ## Step 3: Demultiplex
 **Help: GBS-SNP-CROP-3.pl**
 
@@ -185,8 +177,6 @@ Output filename example:
 **Details:**
 
 For PE data, this script creates a pair of FASTQ files (R1 and R2) containing high-quality reads for each genotype. For SE data, it creates one such file (R1 only) for each genotype. Specifically, the script processes each entry of the high quality output files from Step 2, searches for the barcode appended to each header, and writes the reads for each index to its own genotype-specific FASTQ file. The final output from this step is a separate FASTQ file (or pair of files, for PE data) for each genotype, containing all reads associated with that genotype, and featuring the genotype's ID in the filename.
-***
-***
 ***
 ## Step 4: Cluster reads and assemble the Mock Reference
 **Help: GBS-SNP-CROP-4.pl**
@@ -256,8 +246,6 @@ Representing the reduced genomic space targeted by the GBS restriction protocol,
 - centroids: https://drive5.com/usearch/manual/uclust_algo.html
 - consout: https://www.drive5.com/usearch/manual/consensus.html
 ***
-***
-***
 ## Step 5: Align with BWA-mem and process with SAMTools
 **Help: GBS-SNP-CROP-5.pl**
 
@@ -315,8 +303,6 @@ SAMtools (Li et al., 2009) is then used to accomplish the following steps: 1) Fi
 After alignment, we encourage users to advance only those reads for further analysis that map in proper pairs (**```-f```** 2) with no supplementary alignments (**```-F```** 2308), criteria applied via SAMtools view flags. For more detailed explanation about SAMtools flags, please refer to [https://broadinstitute.github.io/picard/explain-flags.html][8]. Please note that requiring paired reads to map in proper orientation (**```-f```** 2) makes sense only for PE reads; so do not use this flag for SE reads or your .SAM file will be empty.  
 Finally, the SAMtools mpileup algorithm is used to make a liberal identification of all potential SNPs based on the individual alignments of each genotype considered separately, producing a base call alignment summary (mpileup file) for each genotype. In addition, this script calls upon SAMtools mpileup flags –B and –C50 to reduce false SNP calling caused by misalignment and delete reads with excessive mismatches, respectively.
 ***
-***
-***
 ## Step 6: Parse mpileup outputs and produce the variants discovery matrix
 **Help: Perl GBS-SNP-CROP-6.pl**
 
@@ -366,8 +352,6 @@ When both SNPs and indels are called (**`-indel`**), this fourth column will be 
 |chr01|37941|+3TGA|0,0,0,0,+3TGA,151,-2AT,87|
 
 During the mpileup parsing, all putative bi-allelic indels are rigorously detected and stored, along with putative SNPs, in a Perl hash along with their associated read counts. Thus using the basic strategy from previous versions, the count files can report indel information in addition to SNP information, provided the user calls the "-indel" flag. As before, each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence are retained. Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential variant positions throughout the target population. Comprehensive alignment information for all potential variants is then extracted from the original count files of all genotypes in the population and organized into a "master matrix" for downstream processing.
-***
-***
 ***
 ## Step 7: Filter variants and call genotypes
 **Help: GBS-SNP-CROP-7.pl**
@@ -422,8 +406,6 @@ where n is the total number of reads summed over all heterozygous individuals.  
 
 To facilitate the characterization of those high-confidence variants that satisfy the above filters and criteria, the final genotyping matrix contains both summary statistics as well as complete genotype-specific alignment data for each retained locus.  The first twelve columns of the matrix feature the following information: 1) Genome/chromosome identifier; 2) Variant position; 3) Variant Type; 4) Reference allele/primary allele (i.e. the most frequent allele at that position, based on read depth across the population); 5) Alternative allele/secondary allele (i.e. the less frequent allele at that position); 6) Average read depth at that variant position across the population; 7) Percentage of individuals genotyped at that position; 8) Total number of homozygotes for the primary allele; 9) Total number of heterozygotes; 10) Total number of homozygotes for the secondary allele; 11) The mean minor allele frequency (MAF); and 12) The allele depth ratio Z-score for identifying likely homolog variants.  Columns 13 and higher contain the complete alignment data for each individual genotype for all retained variants.  The genotype order in this final matrix matches the order in the original barcode-ID file (i.e. the genotype in Column 13 is the genotype in row one of the barcode-ID file, and so forth). The structure of the final genotyping matrix is shown in the figure below:
 ![](https://github.com/halelab/GBS-SNP-CROP/blob/master/images/GenoMatrix.jpg)
-***
-***
 ***
 ## DOWNSTREAM TOOLS
 
@@ -496,16 +478,12 @@ perl GBS-SNP-CROP-9.pl -in GSC.GenoMatrix.txt -out GSC -ref GSC.MR.Cluster.fa
 To better support user decision-making in applying subsequent filters based on the distributions of variants within centroids/clusters, this script extracts and presents the following information for each identified variant (Note the first two columns from this output is the same two columns from the genotyping matrix):
 ![](https://cloud.githubusercontent.com/assets/14127603/15179846/1f0843f4-174c-11e6-81c4-4b0154e80389.png)
 ***
-***
-***
 ### DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
 
 The figure below presents the structure of all directories created by GBS-SNP-CROP over the course of the analysis and is intended to help users navigate efficiently during pipeline execution. Starting with the raw reads (fastq.gz files) in directory “Raw GBS data”, Step 1 creates and populates several subdirectories: 1) "parsed" contains the parsed paired-end FASTQ files with barcode-annotated headers; 2) “singles” contains the parsed, unpaired R1 reads, with barcode-annotated headers; 2) “distribs” contains text files of read length distribution summaries; and 4) “summaries" contains text files of parsing summary information from Step 1. After Step 1 is completed, users should move to the “parsed” directory to execute Steps 2 and 3.  
 Inside the “demultiplexed” directory, created in Step 3, users will run all subsequent Steps (4, 5, 6 and 7). Step 4 creates the FASTA files (both PEAR-assembled and manually-stitched) used to assemble the Mock Reference and save them in the “fastaForRef” directory. Step 4 also creates two Mock References (*Cluster.fasta and *Genome.fasta), both stored in the “demultiplexed” directory. Finally, Step 4 generates a log file (Pear.log) that contains all summary results from both PEAR (Zhang et al., 2014) assembly and manual read stitching; this file is also saved to the "demultiplexed" directory.  
 After mapping all genotype-specific high quality reads to the chosen reference sequence, Step 5 writes all alignment files (.BAM and .BAM.BAI) to the “alignments” directory. At the end of Step 6, after all mpileup files have been parsed and the SNP discovery master matrix created, the alignment summary (.mpileup) and count (*count.txt) files for each genotype can be found in the “mpileup” directory. Finally, in the end (Step 7), both the SNP master matrix and the SNP genotyping matrix can be found inside the “variants” directory, within which the optional downstream scripts may be executed.
 ![](https://user-images.githubusercontent.com/14127603/36384305-db861abe-155c-11e8-8388-02429d093c5d.jpg)
-***
-***
 ***
 ### REFERENCES
 Bolger AM, et al. (2014) Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, 30(15):2114-2120.  
