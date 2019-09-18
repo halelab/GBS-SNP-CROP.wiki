@@ -1,5 +1,4 @@
-> 
-### Table of contents
+## Table of contents
 [Step 1: Parse the raw reads](#step-1-parse-the-raw-reads)  
 [Step 2: Trim based on quality and adaptors](#step-2-trim-based-on-quality-and-adaptors)  
 [Step 3: Demultiplex](#step-3-demultiplex)  
