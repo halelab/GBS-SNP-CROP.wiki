@@ -74,12 +74,12 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 
 |Flag|Explanation|Type|Default|
 |---|---|---|---|
-|**-tm**|Path to Trimmomatic jar file|String|/usr/local/bin/trimmomatic-0.33.jar|
+|**-tm**|Path to Trimmomatic jar file|String|/usr/local/bin/trimmomatic-0.39.jar|
 |**-d**|Data type. Ex: ***PE*** (**P**aired-**E**nd) or ***SE*** (**S**ingle-**E**nd)|String|--|
 |**-fq**|FASTQ file name seed. Ex: ***FileNameSeed***_001.R1parsed.fq.gz|String|--|
 |**-t**|Number of threads used by Trimmomatic|Numeric|10|
 |**-ph**|Trimmomatic Phred scale: ***33*** or ***64***|Numeric|33|
-|**-ad**|Trimmomatic ILLUMINACLIP adaptor. Ex: ***TruSeq3-PE.fa:2:30:10***|String|TruSeq3-PE.fa:2:30:10|
+|**-ad**|Trimmomatic ILLUMINACLIP adaptor and parameterization. Ex: ***TruSeq3-SE.fa:2:30:10***|String|TruSeq3-PE.fa:2:30:10|
 |**-l**|Trimmomatic LEADING parameter value|Numeric|30|
 |**-sl**|Trimmomatic SLIDINGWINDOW parameter values|Colon-separated numeric)|4:30| 
 |**-tr**|Trimmomatic TRAILING parameter value|Numeric|30|
@@ -88,9 +88,9 @@ The code associated with Step 1 is compatible with Illumina1.8+ sequencing data,
 **UNIX command examples:**
 ```bash
 # Trimming Paired-End (PE) reads:
-perl GBS-SNP-CROP-2.pl -tm /usr/local/bin/trimmomatic-0.33.jar -d PE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
+perl GBS-SNP-CROP-2.pl -tm /usr/local/bin/trimmomatic-0.39.jar -d PE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-PE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 # Trimming Single-End (SE) reads:
-perl GBS-SNP-CROP-2.pl -tm /usr/local/bin/trimmomatic-0.33.jar -d SE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-SE.fa:2:30:10:true -l 30 -sl 4:30 -tr 30 -m 32
+perl GBS-SNP-CROP-2.pl -tm /usr/local/bin/trimmomatic-0.39.jar -d SE -fq FileNameSeed -t 10 -ph 33 -ad TruSeq3-SE.fa:2:30:10 -l 30 -sl 4:30 -tr 30 -m 32
 ```
 If the Illumina adaptors were successfully removed by Script 1, you may disable Trimmomatic's "ILLUMINACLIP" option by simply setting **```-ad```** to 0:  
 ```bash
@@ -108,16 +108,16 @@ perl GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 
 
 |For **P**aired-**E**nd (PE) reads:| |
 |---|---|
-|***FileNameSeed***_PE_R1parsed.fq.gz|***FileNameSeed***_PE_R2parsed.fq.gz|
-|***FileNameSeed***_SE_R1parsed.fq.gz|***FileNameSeed***_SE_R2parsed.fq.gz|
+|***FileNameSeed***.PE.R1parsed.merged.trimmed.fq.gz|***FileNameSeed***.PE.R2parsed.merged.trimmed.fq.gz|
+|***FileNameSeed***.SE.R1parsed.merged.trimmed.fq.gz|***FileNameSeed***.SE.R2parsed.merged.trimmed.fq.gz|
 
 |For **S**ingle-**E**nd (SE) reads:|
 |---|
-|***FileNameSeed***_SE_R1parsed.fq.gz|
+|***FileNameSeed***.SE.R1parsed.merged.trimmed.fq.gz|
 
 **Requirements:**  
-* [Java 7][2] or higher  
-* [Trimmomatic][3] (Bolger et al., 2014)
+* [Java 7][2] or higher - script tested with version 8 (update 221)
+* [Trimmomatic][3] (Bolger et al., 2014) - script tested with v0.39
 
 **Details:**
 
