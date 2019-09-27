@@ -63,6 +63,9 @@ Output files are placed in the following four (PE) or three (SE) directories:
 
 For **S**ingle-**E**nd (SE) reads, there are only three output directories (*./parsed* ; *./summaries* and *./distribs*).
 
+**Requirements:**  
+* cpan modules Getopt::Long, IO::Zlib, Parallel::ForkManager
+
 **Details:**
 
 The code associated with Step 1 is compatible with Illumina1.8+ sequencing data, where the input files are assumed to be CASAVA-processed, compressed (*.gz) FASTQ files, either paired-end (R1 and R2) or single-end (R1). As per the protocol developed by Poland et al. (2012), these FASTQ files are assumed to contain multiplexed reads from a barcoded library of genotypes. To execute this stage of the pipeline, an auxiliary text file is required that associates each barcode with its corresponding genotype ID (see example "Barcode-ID" file in [Appendix A][9]). The script for Step 1 processes the raw reads in a relatively standard manner, beginning by searching the R1 read for a high-confidence barcode sequence (i.e. no more than one mismatch, relative to the provided list of barcodes) immediately preceding the expected cut site remnant of the less frequent cutter. If both barcode and cut site are found, they are trimmed from the read, the barcode is appended to the R1 read headers (and the R2 read headers, for PE data), and the annotated read(s) are retained for further processing. This first parsing script then searches for the 3'-ends of the GBS fragments, indicated by the in-line presence of the Illumina common adapter, coupled with the appropriate cut site residue. If found, the reads are truncated appropriately. Finally, all reads consisting of a majority of uncalled bases (i.e. N’s) are discarded.
@@ -118,6 +121,7 @@ perl GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 
 **Requirements:**  
 * [Java 7][2] or higher - script tested with version 8 (update 221)
 * [Trimmomatic][3] (Bolger et al., 2014) - script tested with v0.39
+* cpan module Getopt::Long
 
 **Details:**
 
@@ -172,7 +176,10 @@ Output filename example:
 |***TaxaName2***.R1.fq.gz|  
 |***TaxaName3***.R1.fq.gz|  
 |etc...|
- 
+
+**Requirements:**  
+* cpan module Getopt::Long 
+
 **Details:**
 
 For PE data, this script creates a pair of FASTQ files (R1 and R2) containing high-quality reads for each genotype. For SE data, it creates one such file (R1 only) for each genotype. Specifically, the script processes each entry of the high quality output files from Step 2, searches for the barcode appended to each header, and writes the reads for each index to its own genotype-specific FASTQ file. The final output from this step is a separate FASTQ file (or pair of files, for PE data) for each genotype, containing all reads associated with that genotype, and featuring the genotype's ID in the filename.
@@ -226,11 +233,11 @@ sort PosToMask.txt VarPos.txt | uniq -d > MaskedPos.txt
 
 For **P**aired-**E**nd (PE) reads only:  
 * A daughter directory named ./FastaForRef which contains the PEAR-assembled and manually-stitched FASTA files used for building the Mock Reference;  
- 
 
 **Requirements:**  
-* [PEAR v.0.96][4] (Zhang et al., 2014), only for PE data;  
-* [Vsearch v2.6.2][5] (Rognes et al., 2016)]
+* [PEAR][4] (Zhang et al., 2014), only for PE data - script tested with v0.9.11 
+* [VSEARCH][5] (Rognes et al., 2016)] - script tested with v2.13.7
+* cpan modules Getopt::Long, List::Util, List::MoreUtils
 
 **Details:**
 
@@ -292,8 +299,9 @@ perl GBS-SNP-CROP-5.pl -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -
 Note: One complete set of the above output files is created for each genotype in the population.
 
 **Requirements:**  
-* [BWA-mem][6] (Li & Durbin 2009);  
-* [SAMTools][7] (Li et al., 2009).
+* [BWA-mem][6] (Li & Durbin 2009) - script tested with v0.7.12
+* [SAMTools][7] (Li et al., 2009) - script tested with v1.7
+* cpan modules Getopt::Long, Parallel::ForkManager
 
 **Details:**
 
@@ -329,6 +337,9 @@ perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -indel -t 10
 **Outputs:**  
 * One base call alignment summary count file (.txt) per genotype
 * The variants (SNPs only or SNPs + indels) discovery master matrix (.txt)
+
+**Requirements:**  
+* cpan modules Getopt::Long, List::Util, Parallel::ForkManager
 
 **Details:**
 
@@ -385,8 +396,10 @@ perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenotMatrix.txt -indel 
 **Outputs:**  
 * Final genotyping matrix (.txt).
 
-**Details:**
+**Requirements:**  
+* cpan modules Getopt::Long, List::Util, Parallel::ForkManager
 
+**Details:**
 In this step, the master matrix created in Step 6 is systematically pared down, based on a series of variant culling filters, to arrive at a final "Genotyping matrix" that contains only high-confidence variants (SNPs or SNPs + Indels) for all genotypes. First, the master list of potential variants is parsed based upon a flat criterion of independence, namely that a variant is retained for further consideration if and only if there exist independent reads of the putative secondary allele at a specified minimum depth (**`-mnHetDepth`**) across at least three genotypes. This simple requirement for independent instances of the secondary allele is an essential strategy for minimizing false declarations due to random sequencing and PCR errors, including strand bias errors.  
 GBS-SNP-CROP considers only potential bi-allelic markers (i.e. it excludes multi-allelic variants) by imposing a population-level allele frequency filter via a user-defined Alternative Allele Strength parameter (**`-altStrength`**). For each potential variant position, this parameter considers the total read depth, across the whole population, of all detected alleles (four bases, plus primary and secondary indels, if present). A potential variant is retained for further downstream analysis if and only if it is strongly bi-allelic, that is if:
  
@@ -397,14 +410,13 @@ For calling heterozygotes, a given genotype must have a user-specified minimum r
 Finally, users are able to retain only those variants with an average depth (D) within a specified range, as a means of deleting all markers with low coverage as well as those that are over-represented. In our example analysis, we accept only those SNPs such that 4 < D < 200. The lower bound of this range is in agreement with our **```-mnHetDepth```** of 3, a bare minimum depth for genotyping with any confidence. The upper bound is a value commensurate with what "over-representation" means in our particular dataset, namely that roughly 5% of the detected variants had an average read depth > 200.
 
 **Filter homolog variants:**
-
 GBS-SNP-CROP v.4.0 integrates a novel metric for filtering artifactual polymorphisms among homologs. Whether the result of gene duplication (intragenomic homology) or polyploidization (homology across subgenomes), the existence of multiple copies of highly-related but non-allelic sequences hampers reliable short-read genotyping due to the challenge of separating such sequences into their respective loci. This problem is further exacerbated by the absence of a reference genome, the very situation for which GBS-SNP-CROP was intended. To address this fundamental issue and help users distinguish real allelic variation from apparent polymorphism due to homology (i.e. homolog variants), GBS-SNP-CROP now calculates for each called variant the mean allele depth ratio observed across all heterozygous individuals. Following the strategy described by McKinney et al. (2017), the deviation of this ratio from its expected value (1:1) is expressed as a Z-score, based on a binomial distribution with p = 0.5. For each locus i, the standard deviation is calculated as: `σi = sqrt(np*(1-p))`,
 where n is the total number of reads summed over all heterozygous individuals.  The Z-score for each locus then follows as: `Zi = ((n/2)-nA)/σi`, where nA is the total number of reads for one of the two alleles, summed over all heterozygous individuals. Using these Z-scores, reported in a new column in the pipeline's final genotyping matrix, users can now identify and filter likely homolog variants (i.e. false/artifactual polymorphisms). While McKinney et al. suggest a threshold of |Zi| < 7 for declaring diploid loci, we suggest a more conservative threshold of |Zi| < 5. To further support filtering of likely homolog variants, an additional column reporting the minor allele frequency (MAF) for each called variant is also reported in the final genotyping matrix. By integrating metrics to enable the identification of likely homolog variants, GBS-SNP-CROP is better suited for reliable variant calling in polyploid species, thereby filling an important gap among bioinformatic tools for plant scientists.
 
 **The final genotyping matrix:**
-
 To facilitate the characterization of those high-confidence variants that satisfy the above filters and criteria, the final genotyping matrix contains both summary statistics as well as complete genotype-specific alignment data for each retained locus.  The first twelve columns of the matrix feature the following information: 1) Genome/chromosome identifier; 2) Variant position; 3) Variant Type; 4) Reference allele/primary allele (i.e. the most frequent allele at that position, based on read depth across the population); 5) Alternative allele/secondary allele (i.e. the less frequent allele at that position); 6) Average read depth at that variant position across the population; 7) Percentage of individuals genotyped at that position; 8) Total number of homozygotes for the primary allele; 9) Total number of heterozygotes; 10) Total number of homozygotes for the secondary allele; 11) The mean minor allele frequency (MAF); and 12) The allele depth ratio Z-score for identifying likely homolog variants.  Columns 13 and higher contain the complete alignment data for each individual genotype for all retained variants.  The genotype order in this final matrix matches the order in the original barcode-ID file (i.e. the genotype in Column 13 is the genotype in row one of the barcode-ID file, and so forth). The structure of the final genotyping matrix is shown in the figure below:
 ![](https://github.com/halelab/GBS-SNP-CROP/blob/master/images/GenoMatrix.jpg)
+
 ***
 ## DOWNSTREAM TOOLS
 
