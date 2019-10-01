@@ -269,19 +269,19 @@ Representing the reduced genomic space targeted by the GBS restriction protocol,
 |**-f**|SAMtools flags controlled by small f|Numeric|2|
 |**-F**|SAMtools flags controlled by CAPS F|Numeric|2308|
 |**-t**|Number of threads dedicated to BWA-mem and used by Parallel::ForkManager during SAMtools parsing|Numeric|10|
-|**-Opt**|If desired, any additional options for SAMtools view|String within “quotes”|0|
+|**-opt**|If desired, any additional options for SAMtools view|String within “quotes”|0|
 
 **UNIX command examples:**
 ```bash
 # Paired-End (PE) reads:
-perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 2 -F 2308 -t 10 -Opt "-m1 -s156"
+perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 2 -F 2308 -t 10 -opt "-m1 -s156"
 # Single-End (SE) reads:
-perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d SE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 0 -F 2308 -t 10 -Opt "-m1 -s156"
+perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d SE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 0 -F 2308 -t 10 -opt "-m1 -s156"
 ```
 
 If you do not wish to use some of the above parameters, simply set them to zero. For example, using only the **```-Q```**, **```-f```** and **```-t```** parameters:
 ```bash
-perl GBS-SNP-CROP-5.pl -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 2 -F 0 -t 10 -Opt 0
+perl GBS-SNP-CROP-5.pl -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 2 -F 0 -t 10 -opt 0
 ```
 
 **Inputs:**  
