@@ -71,7 +71,7 @@ For **S**ingle-**E**nd (SE) reads, there are only three output directories (*./p
 The code associated with Step 1 is compatible with Illumina1.8+ sequencing data, where the input files are assumed to be CASAVA-processed, compressed (*.gz) FASTQ files, either paired-end (R1 and R2) or single-end (R1). As per the protocol developed by Poland et al. (2012), these FASTQ files are assumed to contain multiplexed reads from a barcoded library of genotypes. To execute this stage of the pipeline, an auxiliary text file is required that associates each barcode with its corresponding genotype ID (see example "Barcode-ID" file in [Appendix A][9]). The script for Step 1 processes the raw reads in a relatively standard manner, beginning by searching the R1 read for a high-confidence barcode sequence (i.e. no more than one mismatch, relative to the provided list of barcodes) immediately preceding the expected cut site remnant of the less frequent cutter. If both barcode and cut site are found, they are trimmed from the read, the barcode is appended to the R1 read headers (and the R2 read headers, for PE data), and the annotated read(s) are retained for further processing. This first parsing script then searches for the 3'-ends of the GBS fragments, indicated by the in-line presence of the Illumina common adapter, coupled with the appropriate cut site residue. If found, the reads are truncated appropriately. Finally, all reads consisting of a majority of uncalled bases (i.e. N’s) are discarded.
 ***
 ## Step 2: Trim based on quality and adaptors
-**Help: Perl GBS-SNP-CROP-2.pl**
+**Help: perl GBS-SNP-CROP-2.pl**
 
 **Arguments:**
 
@@ -97,25 +97,28 @@ perl GBS-SNP-CROP-2.pl -tm /usr/local/bin/trimmomatic-0.39.jar -d SE -fq FileNam
 ```
 If the Illumina adaptors were successfully removed by Script 1, you may disable Trimmomatic's "ILLUMINACLIP" option by simply setting **```-ad```** to 0:  
 ```bash
-perl GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 -tr 30 -m 32
+perl GBS-SNP-CROP-2.pl -tm /usr/local/bin/trimmomatic-0.39.jar -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 -tr 30 -m 32
 ```
 
 **Inputs:**  
 * Parsed PE or SE reads files (.fq.gz), created in Step 1.
 
 **Outputs:**  
-* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (.fq.gz)  
-* For **P**aired-**E**nd (PE) reads only: one pair of files containing all parsed R1 and R2 singletons (SE) (.fq.gz)  
+* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed reads (parsed.merged.fq.gz)
+* One pair of files (R1, R2) for PE reads or a single file (R1) for SE reads containing all high quality, parsed, and trimmed reads (parsed.merged.trimmed.fq.gz)  
+* For **P**aired-**E**nd (PE) reads only: one pair of files containing all parsed and trimmed R1 and R2 singletons (SE) (parsed.merged.trimmed.fq.gz)  
 
 **Output filename example:**
 
 |For **P**aired-**E**nd (PE) reads:| |
 |---|---|
+|***FileNameSeed***.R1parsed.merged.fq.gz|***FileNameSeed***.R2parsed.merged.fq.gz|
 |***FileNameSeed***.PE.R1parsed.merged.trimmed.fq.gz|***FileNameSeed***.PE.R2parsed.merged.trimmed.fq.gz|
 |***FileNameSeed***.SE.R1parsed.merged.trimmed.fq.gz|***FileNameSeed***.SE.R2parsed.merged.trimmed.fq.gz|
 
 |For **S**ingle-**E**nd (SE) reads:|
 |---|
+|***FileNameSeed***.R1parsed.merged.fq.gz|
 |***FileNameSeed***.SE.R1parsed.merged.trimmed.fq.gz|
 
 **Requirements:**  
@@ -125,7 +128,7 @@ perl GBS-SNP-CROP-2.pl -d PE -fq FileNameSeed -t 10 -ph 33 -ad 0 -l 30 -sl 4:30 
 
 **Details:**
 
-Trimmomatic performs a variety of useful trimming tasks for Illumina data, of which only a subset are called upon by GBS-SNP-CROP. What follows is a description of the parameters provided to Trimmomatic via the command line:  
+Step 2 does nothing more than to call upon Trimmomatic to further clean the reads. Trimmomatic performs a variety of useful trimming tasks for Illumina data, of which only a subset are called upon by GBS-SNP-CROP. What follows is a description of the parameters provided to Trimmomatic via the command line:  
 *ILLUMINACLIP*: Cut adapter and other illumina-specific sequences from the read.  
 *LEADING*: Trim bases from the beginning of a read, if below the specified quality threshold.  
 *SLIDINGWINDOW*: Scan the read with a sliding window and truncate once the average quality within the window falls below the specified threshold.  
@@ -133,10 +136,10 @@ Trimmomatic performs a variety of useful trimming tasks for Illumina data, of wh
 *MINLEN*: Cull a trimmed read entirely if its length is below a specified minimum.  
 More information about Trimmomatic, including detailed descriptions of parameters, can be found at [http://www.usadellab.org/cms/?page=trimmomatic][3].
 
-Please note that users may use read-cleaning bioinformatics tools other than those specified in Steps 1 and 2 above. In that situation, we encourage users to concatenate all surviving R1 reads into a single FASTQ file per library/lane, and the same for the corresponding R2 reads (for PE data), because Step 3 (Demultiplex) requires this arrangement.
+Please note that you may opt to use read-cleaning bioinformatics tools other than those specified in Steps 1 and 2 above. In such a situation, we encourage you to concatenate all surviving R1 reads into a single FASTQ file per library/lane, and the same for the corresponding R2 reads (for PE data), because Step 3 (Demultiplex) requires this arrangement.
 ***
 ## Step 3: Demultiplex
-**Help: GBS-SNP-CROP-3.pl**
+**Help: perl GBS-SNP-CROP-3.pl**
 
 **Arguments:**
 
