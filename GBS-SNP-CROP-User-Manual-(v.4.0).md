@@ -56,10 +56,10 @@ perl /path_to_GBS-SNP-CROP/GBS-SNP-CROP-1.pl -d SE -b BarcodeID.txt -fq FileName
 **Outputs:**  
 
 Output files are placed in the following four (PE) or three (SE) directories:  
-*./parsed*: Parsed paired-end or single-end compressed fastq files, with barcode-annotated headers  
-*./singles*: Parsed, unpaired R1 reads, with barcode-annotated headers (PE data only)  
-*./summaries*: Text files containing parsing summary information  
-*./distribs*: Text files containing read length distribution information  
+* *./parsed*: Parsed paired-end or single-end compressed fastq files, with barcode-annotated headers  
+* *./singles*: Parsed, unpaired R1 reads, with barcode-annotated headers (PE data only)  
+* *./summaries*: Text files containing parsing summary information  
+* *./distribs*: Text files containing read length distribution information  
 
 For **S**ingle-**E**nd (SE) reads, there are only three output directories (*./parsed* ; *./summaries* and *./distribs*).
 
@@ -147,7 +147,7 @@ Please note that you may opt to use read-cleaning bioinformatics tools other tha
 |---|---|---|---|
 |**-d**|Data type. Ex: ***PE*** (**P**aired-**E**nd) or ***SE*** (**S**ingle-**E**nd)|String|--|
 |**-b**|BarcodeID file name. [See Appendix A][9]|File|--|
-|**-fq**|FASTQ file name seed. Ex: ***FileNameSeed***_R1_001.fastq|String|--|
+|**-fq**|FASTQ file name seed. Ex: ***FileNameSeed***.PE.R1parsed.merged.trimmed.fq.gz|String|--|
 
 **UNIX command examples:**
 ```bash
@@ -158,11 +158,11 @@ perl GBS-SNP-CROP-3.pl -d SE -b BarcodeID.txt -fq FileNameSeed
 ```
 
 **Inputs:**  
-* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fq.gz) per library, created in Step 2;  
+* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.parsed.merged.trimmed.fq.gz) per library, created in Step 2;  
 * BarcodeID file (.txt)
 
 **Outputs:**  
-* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fq.gz) per genotype, with all reads associated with that genotype placed inside a daughter directory named *./demultiplexed*.  
+* One pair (R1, R2) for PE reads or a single R1 for SE reads of high-quality files (.fq.gz) per genotype, with all reads associated with that genotype placed inside a sub-directory named *./demultiplexed*.  
 
 Output filename example:
 
@@ -188,32 +188,32 @@ Output filename example:
 For PE data, this script creates a pair of FASTQ files (R1 and R2) containing high-quality reads for each genotype. For SE data, it creates one such file (R1 only) for each genotype. Specifically, the script processes each entry of the high quality output files from Step 2, searches for the barcode appended to each header, and writes the reads for each index to its own genotype-specific FASTQ file. The final output from this step is a separate FASTQ file (or pair of files, for PE data) for each genotype, containing all reads associated with that genotype, and featuring the genotype's ID in the filename.
 ***
 ## Step 4: Cluster reads and assemble the Mock Reference
-**Help: GBS-SNP-CROP-4.pl**
+**Help: perl GBS-SNP-CROP-4.pl**
 
 **Arguments:**
 
 |Flag|Explanation|Type|Default|
 |---|---|---|---|
-|**-pr**|Path to Pear executable file|String|/usr/local/bin/pear|
-|**-vs**|Path to Vsearch executable file|String|/usr/local/bin/vsearch|
+|**-pr**|Path to PEAR executable file, only for PE analysis|String|/usr/local/bin/pear|
+|**-vs**|Path to VSEARCH executable file|String|/usr/local/bin/vsearch|
 |**-d**|Data type. Ex: ***PE*** (**P**aired-End) or ***SE*** (**S**ingle-End)|String|--|
 |**-b**|BarcodeID file [See Appendix A][9]|File|--|
-|**-t**|Number of threads dedicated to Vsearch clustering|Numeric)|10|
-|**-cl**|Vsearch clustering algorithm. Ex: ***consout*** or ***centroids***|String|consout|
-|**-rl**|Raw GBS read lengths. Ex: ***100*** bp, ***150*** bp|Numeric|150|
-|**-pl**|Minimum length required after merging to retain read|Numeric|32| 
-|**-p**|p-value for Pear|Numeric|0.01|
-|**-id**|Nucleotide identity value required for Vsearch read clustering|Numeric|0.93
-|**-db**|Number of blocks for Vsearch deduplication process|Numeric|Number of genotypes|
+|**-rl**|Raw GBS read lengths, in bp (ex. ***100*** bp, ***150*** bp)|Numeric|150|
+|**-p**|PEAR p-value|Numeric|0.01|
+|**-pl**|PEAR parameter: Minimum length required after merging to retain read|Numeric|32| 
+|**-t**|Number of threads dedicated to VSEARCH clustering|Numeric)|10|
+|**-cl**|VSEARCH clustering algorithm. Ex: ***consout*** or ***centroids***|String|consout|
+|**-id**|Nucleotide identity value required for VSEARCH read clustering|Numeric|0.93
+|**-db**|Number of blocks for VSEARCH deduplication process|Numeric|Number of genotypes|
 |**-min**|Minimum acceptable length (bp) of a Mock Reference cluster|Numeric|32|
-|**-MR**| Mock Reference name|String|GSC.MR|
+|**-MR**|Mock Reference file name|String|GSC.MR|
 
 **UNIX command examples:**
 ```bash
 # Paired-End (PE) reads:
-perl GBS-SNP-CROP-4.pl -pr /usr/local/bin/pear -vs /usr/local/bin/vsearch -d PE -b BarcodeID.txt -t 10 -cl consout -rl 150 -pl 32 -p 0.01 -id 0.93 -db 1 -min 32 -MR GSC.MR
+perl GBS-SNP-CROP-4.pl -pr /usr/local/bin/pear -vs /usr/local/bin/vsearch -d PE -b BarcodeID.txt -rl 150 -p 0.01 -pl 32 -t 10 -cl consout -id 0.93 -db 1 -min 32 -MR GSC.MR
 # Single-End (SE) reads:
-perl GBS-SNP-CROP-4.pl -vs /usr/local/bin/vsearch -d SE -b BarcodeID.txt -t 10 -cl consout -p 0.01 -id 0.93 -db 1 -min 32 -MR GSC.MR
+perl GBS-SNP-CROP-4.pl -vs /usr/local/bin/vsearch -d SE -b BarcodeID.txt -rl 150 -t 10 -cl consout -id 0.93 -db 1 -min 32 -MR GSC.MR
 ```
 
 **Inputs:**  
@@ -225,17 +225,17 @@ perl GBS-SNP-CROP-4.pl -vs /usr/local/bin/vsearch -d SE -b BarcodeID.txt -t 10 -
 *GSC.MR.Genome.fa (used for alignment)   
 *GSC.MR.Clusters.fa (used for optional downstream analyses; see Script 9)  
 * A "*Pear.log*" file detailing the output from PEAR software (Zhang et al., 2014) - **For PE analysis only**;  
-* A "*PosToMask.txt*" file containing the coordinates of all thymine-based (poly T) "stitches" between unmerged PE reads and all adenine-based (poly A) boundaries separating adjacent clusters within the mock reference.  
-A small number of false variants can be called due to the mis-alignment of the end of a GBS read across the boundary between two stitched reads or two adjacent clusters in the Mock Reference. To minimize such errors, adjacent clusters are now separated from one another by a string of 20 high-quality A’s, while manually stitched unmerged PE reads are now separated from one another by a string of 20 high-quality T’s. The coordinates of these bases (found in PosToMask.txt) should be used to mask the final list of putative variants in order to avoid calling false variants within these artificial boundaries. A simple way to do this (i.e. to compare the PosToMask.txt file with the final genotyping matrix) is:
+* A "*PosToMask.txt*" file containing the coordinates of all adenine-based (poly A) "stitches" between unmerged PE reads and "boundaries" separating adjacent clusters within the mock reference.  
+A small number of false variants can be called due to the mis-alignment of the end of a GBS read across the boundary between two stitched reads or two adjacent clusters in the Mock Reference. To minimize such errors, adjacent clusters are separated from one another by a string of 20 high-quality A’s; similarly, manually-stitched PE reads that PEAR failed to merge are also separated from one another by a string of 20 high-quality A’s. The coordinates of these bases (found in PosToMask.txt) should be used to mask the final list of putative variants in order to avoid calling false variants within these artificial boundaries. A simple way to do this (i.e. to compare the PosToMask.txt file with the final genotyping matrix) is:
 ```bash
-# Print the positions of all putative variants called (output from step 7)
+# Print the positions of all putative variants called (output from Step 7)
 awk {'print $2'} GSC.GenoMatrix.txt > VarPos.txt
-# Inspect the two lists for any duplicated values (position), which should be removed from the genotyping matrix
+# Inspect the two lists for any duplicated values (i.e. positions), which should be removed from the genotyping matrix
 sort PosToMask.txt VarPos.txt | uniq -d > MaskedPos.txt
 ```
 
 For **P**aired-**E**nd (PE) reads only:  
-* A daughter directory named ./FastaForRef which contains the PEAR-assembled and manually-stitched FASTA files used for building the Mock Reference;  
+* A sub-directory named ./FastaForRef which contains the PEAR-assembled and manually-stitched FASTA files used for building the Mock Reference;  
 
 **Requirements:**  
 * [PEAR][4] (Zhang et al., 2014), only for PE data - script tested with v0.9.11 
@@ -245,18 +245,18 @@ For **P**aired-**E**nd (PE) reads only:
 **Details:**
 
 If a suitable reference genome is available for the target population, one may move directly to Stage 3 of the pipeline, skipping Stage 2 entirely; although it may be worth conducting a Mock Reference analysis in any case, to complement the results of reference-based approaches. If a reference is unavailable, however, Stage 2 is necessary. In it, the parsed and quality-filtered reads from Stage 1 are used to build a GBS-specific, reduced-representation reference (Mock Reference) to enable GBS read mapping and facilitate SNP discovery.  
-For paired-end (PE) reads, the pipeline first calls upon the PEAR software package to merge the processed PE reads into single reads spanning the full GBS fragment lengths, wherever sequence overlap is sufficient (e.g. ≥ 10 bp) between the paired reads to justify merging. For each genotype designated in the Barcode-ID file to contribute to the Mock Reference assembly ([see Appendix A][9]), this step generates four different FASTQ files: An “assembled” file, containing successfully merged reads; two “unassembled” files (R1 and R2), comprised of sequentially paired R1 and R2 reads which could not be merged; and a “discarded” file, containing assembled reads that failed to pass PEAR's user-specified minimum sequence length requirement. Next, the pipeline stitches together all unmerged reads by joining pairs of sufficiently long "unassembled" R1 and R2 sequences together with an intermediate run of 20 high-quality T's, thus producing a FASTQ file of "stitched" R1+R2 reads:
+For paired-end (PE) reads, the pipeline first calls upon the PEAR software package to merge the processed PE reads into single reads spanning the full GBS fragment lengths, wherever sequence overlap is sufficient (e.g. ≥ 10 bp) between the paired reads to justify merging. For each genotype designated in the Barcode-ID file to contribute to the Mock Reference assembly ([see Appendix A][9]), this step generates four different FASTQ files: An “assembled” file, containing successfully merged reads; two “unassembled” files (R1 and R2), comprised of sequentially paired R1 and R2 reads which could not be merged; and a “discarded” file, containing assembled reads that failed to pass PEAR's user-specified minimum sequence length requirement. Next, the pipeline stitches together all unmerged reads by joining pairs of sufficiently long "unassembled" R1 and R2 sequences together with an intermediate run of 20 high-quality A's, thus producing a FASTQ file of "stitched" R1+R2 reads:
 
-@header with barcode R1 seq + TTTTTTTTTTTTTTTTTTTT + R2 seq<br>
+@header with barcode R1 seq + AAAAAAAAAAAAAAAAAAAA + R2 seq<br>
 +<br>
 R1 quality + IIIIIIIIIIIIIIIIIIII + R2 quality
 
-Representing the reduced genomic space targeted by the GBS restriction protocol, these PEAR-assembled and manually-stitched reads are then concatenated into a single FASTQ file per genotype. At this point, a deduplication process to remove redundant reads (common in GBS) is done using the `-derep_fulllength` command in Vsearch. This process, completed prior to Vsearch clusterization, is first done individually for each genotype sampled for MR assembly. If more than one genotype is selected for MR assembly, a second round of deduplication is carried out across samples. To reduce RAM memory requirements, this process can be done in blocks, activated through a new command line option `-db`; and the suggested value for this flag is simply the number of samples (genotypes). Using the deduplicated FASTQ file as input, the script calls upon Vsearch to cluster (using either **consout** or **centroids** clusterization algorithm) the "assembled" and "stitched" reads based on a user-specified similarity threshold, thereby producing a reduced list of non-redundant consensus sequences (centroids or clusters) that span the GBS fragment space with an acceptable minimum length controlled by the flag `-min` (default 32 bp). After clustering, the resultant list of non-redundant centroids are linked together via poly-A boundaries to constitute the Mock Reference. For single-end reads, no pairing or merging is required.  Instead, the single-end FASTQ files are fed directly into Vsearch to cluster the reads, as described above.  For information about the difference between the two clusterization algorithms, please see:
+Representing the reduced genomic space targeted by the GBS restriction protocol, these PEAR-assembled and manually-stitched reads are then concatenated into a single FASTQ file per genotype. At this point, a deduplication process to remove redundant reads (common in GBS) is done using the `-derep_fulllength` command in VSEARCH. This process, completed prior to VSEARCH clusterization, is first done individually for each genotype sampled for MR assembly. If more than one genotype is selected for MR assembly, a second round of deduplication is carried out across samples. To reduce RAM memory requirements, this process can be done in blocks, activated through a new command line option `-db`; and the suggested value for this flag is simply the number of samples (genotypes). Using the deduplicated FASTQ file as input, the script calls upon VSEARCH to cluster (using either **consout** or **centroids** clusterization algorithm) the "assembled" and "stitched" reads based on a user-specified similarity threshold, thereby producing a reduced list of non-redundant consensus sequences (centroids or clusters) that span the GBS fragment space with an acceptable minimum length controlled by the flag `-min` (default 32 bp). After clustering, the resultant list of non-redundant centroids are linked together via poly-A boundaries to constitute the Mock Reference. For single-end reads, no pairing or merging is required.  Instead, the single-end FASTQ files are fed directly into VSEARCH for clustering, as described above.  For information about the difference between the two clustering algorithms, please see:
 - centroids: https://drive5.com/usearch/manual/uclust_algo.html
 - consout: https://www.drive5.com/usearch/manual/consensus.html
 ***
-## Step 5: Align with BWA-mem and process with SAMTools
-**Help: GBS-SNP-CROP-5.pl**
+## Step 5: Align with BWA-mem and process with SAMtools
+**Help: perl GBS-SNP-CROP-5.pl**
 
 **Arguments:**
 
