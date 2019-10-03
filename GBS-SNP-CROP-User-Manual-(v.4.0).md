@@ -269,22 +269,22 @@ Representing the reduced genomic space targeted by the GBS restriction protocol,
 |**-ref**|Reference FASTA file|File|--|
 |**-Q**|Minimum acceptable phred score base call quality|Numeric|30|
 |**-q**|Minimum acceptable alignment quality|Numeric|30|
+|**-F**|SAMtools flags controlled by capital F|Numeric|2308|
 |**-f**|SAMtools flags controlled by small f|Numeric|2|
-|**-F**|SAMtools flags controlled by CAPS F|Numeric|2308|
 |**-t**|Number of threads dedicated to BWA-mem and used by Parallel::ForkManager during SAMtools parsing|Numeric|10|
 |**-opt**|If desired, any additional options for SAMtools view|String within “quotes”|0|
 
 **UNIX command examples:**
 ```bash
 # Paired-End (PE) reads:
-perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 2 -F 2308 -t 10 -opt "-m1 -s156"
+perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -F 2308 -f 2 -t 10 -opt "-m1 -s156"
 # Single-End (SE) reads:
-perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d SE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 0 -F 2308 -t 10 -opt "-m1 -s156"
+perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d SE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -F 2308 -f 0 -t 10 -opt "-m1 -s156"
 ```
 
 If you do not wish to use some of the above parameters, simply set them to zero. For example, using only the **```-Q```**, **```-f```** and **```-t```** parameters:
 ```bash
-perl GBS-SNP-CROP-5.pl -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -f 2 -F 0 -t 10 -opt 0
+perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -F 0 -f 2 -t 10 -opt 0
 ```
 
 **Inputs:**  
@@ -293,16 +293,15 @@ perl GBS-SNP-CROP-5.pl -d PE -b BarcodeID.txt -ref GSC.MR.Genome.fa -Q 30 -q 0 -
 * Reference genome or Mock Reference [genome], created in Stage 2.
 
 **Outputs:**  
-* Aligned and filtered reads (.bam);  
-* Sorted BAM files (.sorted.bam);  
-* Indexed BAM files (.sorted.bam.bai);  
-* Indexed reference or Mock Reference (.fasta.idx);  
-* Base call alignment summary file (.mpileup).
-
-Note: One complete set of the above output files is created for each genotype in the population.
+* A set of six files created by BWA, necessary for its alignment (.fa.amb, .fa.ann, .fa.bwt, .fa.fai, .fa.pac, .fa.sa)
+* One alignment file (BAM) for each genotype (.bam)
+* One sorted BAM file for each genotype (.sorted.bam)
+* One indexed BAM file for each genotype (.sorted.bam.bai)
+* One base call alignment summary file for each genotype (.mpileup)
+* One human-readable "count" file for each genotype (.count.txt)
 
 **Requirements:**  
-* [BWA-mem][6] (Li & Durbin 2009) - script tested with v0.7.12
+* [BWA aligner][6] (Li & Durbin 2009) - script tested with v0.7.12
 * [SAMtools][7] (Li et al., 2009) - script tested with v1.7
 * cpan modules Getopt::Long, Parallel::ForkManager
 
