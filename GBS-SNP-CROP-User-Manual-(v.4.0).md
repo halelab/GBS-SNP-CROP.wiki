@@ -4,10 +4,13 @@
 [Step 3: Demultiplex](#step-3-demultiplex)  
 [Step 4: Cluster reads and assemble the Mock Reference](#step-4-cluster-reads-and-assemble-the-mock-reference)  
 [Step 5: Align with BWA-mem and process with SAMtools](#step-5-align-with-bwa-mem-and-process-with-samtools)  
-[Step 6: Parse mpileup outputs and produce the variants discovery matrix](#step-6-parse-mpileup-outputs-and-produce-the-variants-discovery-matrix)  
-[Step 7: Filter variants and call genotypes](#step-7-filter-variants-and-call-genotypes)  
-[Creating input files for downstream analyses](#script-8-creating-input-files-for-downstream-analyses)  
+[Step 6: Parse mpileup outputs and produce the variant discovery matrix](#step-6-parse-mpileup-outputs-and-produce-the-variant-discovery-matrix)  
+[Step 7: Filter variants and call genotypes](#step-7-filter-variants-and-call-genotypes)
+
+[Create input files for downstream analyses](#script-8-create-input-files-for-downstream-analyses)  
 [Provide descriptors for all called variants](#script-9-provide-descriptors-for-all-called-variants)  
+
+[Directory structure created by GBS-SNP-CROP](#DIRECTORY-STRUCTURE-CREATED-BY-GBS-SNP-CROP)  
 ***
 ## Step 1: Parse the raw reads
 **Help: perl GBS-SNP-CROP-1.pl**
@@ -308,20 +311,20 @@ perl GBS-SNP-CROP-5.pl -bw /usr/local/bin/bwa -st /usr/local/bin/samtools -d PE 
 **Details:**
 
 In this step, the BWA-mem algorithm (Li & Durbin, 2009) is called upon to align the Stage 1 processed reads, genotype-by-genotype, to the reference/Mock Reference.  
-SAMtools (Li et al., 2009) is then used to accomplish the following steps: 1) Filter the mapped reads via SAMtools flags, retaining only those which map appropriately as pairs without potentially confounding secondary or supplementary alignments to the reference; 2) Convert the filtered SAM files to BAM files; 3) Index and sort the BAM files; and 4) Index the FASTA reference sequence. These five steps (BWA-mem alignment and the four SAMtools procedures) are carried out individually for each genotype.  
+SAMtools (Li et al., 2009) is then called upon to accomplish the following steps: 1) Filter the mapped reads via user-specified SAMtools flags (e.g. retaining only those which map appropriately as pairs without potentially confounding secondary or supplementary alignments to the reference); 2) Convert the filtered SAM files to BAM files; 3) Index and sort the BAM files; and 4) Index the FASTA reference sequence. These steps (BWA-mem alignment and the four SAMtools procedures) are carried out individually for each genotype.
 After alignment, we encourage users to advance only those reads for further analysis that map in proper pairs (**```-f```** 2) with no supplementary alignments (**```-F```** 2308), criteria applied via SAMtools view flags. For more detailed explanation about SAMtools flags, please refer to [https://broadinstitute.github.io/picard/explain-flags.html][8]. Please note that requiring paired reads to map in proper orientation (**```-f```** 2) makes sense only for PE reads; so do not use this flag for SE reads or your .SAM file will be empty.  
-Finally, the SAMtools mpileup algorithm is used to make a liberal identification of all potential SNPs based on the individual alignments of each genotype considered separately, producing a base call alignment summary (mpileup file) for each genotype. In addition, this script calls upon SAMtools mpileup flags –B and –C50 to reduce false SNP calling caused by misalignment and delete reads with excessive mismatches, respectively.
+Finally, the SAMtools mpileup algorithm is used to make a liberal identification of all potential SNPs based on the individual alignments of each genotype considered separately, producing a base call alignment summary (i.e. an mpileup file) for each genotype. In addition, this script calls upon SAMtools mpileup flags –B and –C50 to reduce false SNP calling caused by misalignment and to delete reads with excessive mismatches, respectively.
 ***
-## Step 6: Parse mpileup outputs and produce the variants discovery matrix
-**Help: Perl GBS-SNP-CROP-6.pl**
+## Step 6: Parse mpileup outputs and produce the variant discovery matrix
+**Help: perl GBS-SNP-CROP-6.pl**
 
 **Arguments:**
 
 |Flag|Explanation|Type|Default|
 |---|---|---|---|
 |**-b**|BarcodeID file [See Appendix A][9]|File|--|
-|**-out**|Discovery master matrix|File output name|GSC.MasterMatrix.txt|
-|**-indel**|Turn on indel parsing|String|Off (SNPs only)|
+|**-out**|Filename for the discovery master matrix|File|GSC.MasterMatrix.txt|
+|**-indel**|A flag to turn on indel parsing|String|Off (SNPs only)|
 |**-t**|Number of threads dedicated to Parallel::ForkManager|Numeric|10|
 
 **UNIX command example:**
@@ -337,15 +340,15 @@ perl GBS-SNP-CROP-6.pl -b BarcodeID.txt -out GSC.MasterMatrix.txt -indel -t 10
 * BarcodeID file (.txt)
 
 **Outputs:**  
-* One base call alignment summary count file (.txt) per genotype
-* The variants (SNPs only or SNPs + indels) discovery master matrix (.txt)
+* One base call alignment summary count file (.count.txt) per genotype
+* The variants (SNPs only or SNPs + indels) discovery master matrix (filename declared via -out flag)
 
 **Requirements:**  
 * cpan modules Getopt::Long, List::Util, Parallel::ForkManager
 
 **Details:**
 
-The script for Step 6 scans the genotype-specific mpileup produced in Step 5 and extracts the necessary information to create distilled "count" files, human-readable text files containing four essential tab-delimited columns: (1) Reference genome/chromosome identifier; (2) Variant (SNP or indel) position; (3) Reference sequence at that position; and (4) A comma-delimited string containing alignment information (depth) at that position. 
+The script for Step 6 scans the genotype-specific mpileup files produced in Step 5 and extracts the necessary information to create distilled "count" files, human-readable text files containing four tab-delimited columns: (1) Reference genome/chromosome identifier; (2) Variant (SNP or indel) position; (3) Reference sequence at that position; and (4) A comma-delimited string containing alignment information (depth) at that position. 
 For SNPs only, the fourth column reports the depths of A, C, G and T reads, such that the the count file looks like: 
 
 |chr/MR|SNP pos|Ref|Count (A,C,G,T)|
@@ -363,18 +366,18 @@ When both SNPs and indels are called (**`-indel`**), this fourth column will be 
 |chr01|35378|T|0,0,0,115,-2AT,89,\_,\_|
 |chr01|37941|+3TGA|0,0,0,0,+3TGA,151,-2AT,87|
 
-During the mpileup parsing, all putative bi-allelic indels are rigorously detected and stored, along with putative SNPs, in a Perl hash along with their associated read counts. Thus using the basic strategy from previous versions, the count files can report indel information in addition to SNP information, provided the user calls the "-indel" flag. As before, each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence are retained. Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential variant positions throughout the target population. Comprehensive alignment information for all potential variants is then extracted from the original count files of all genotypes in the population and organized into a "master matrix" for downstream processing.
+During mpileup parsing, all putative bi-allelic SNPs are rigorously detected and stored, along with putative indels (if desired), in a Perl hash along with their associated read counts. Each genotype-specific count file is then parsed, such that only those rows containing reads polymorphic to the reference sequence are retained. Once this is completed for each genotype separately, Step 6 proceeds by mining the full set of reduced genotype-specific count files to generate a single, non-redundant master list of all potential variant positions throughout the target population. Comprehensive alignment information for all potential variants is then extracted from the original count files of all genotypes in the population and organized into a "master matrix" for downstream processing.
 ***
 ## Step 7: Filter variants and call genotypes
-**Help: GBS-SNP-CROP-7.pl**
+**Help: perl GBS-SNP-CROP-7.pl**
 
 **Arguments:**
 
 |Flag|Explanation|Type|Default|
 |---|---|---|---|
-|**-in**|Discovery master matrix input file. The output from last step|File|GSC.MasterMatrix.txt
-|**-out**|Genotyping matrix for the population|Output file|GSC.GenoMatrix.txt|
-|**-indel**|Turn on indel parsing|String|Off (SNPs only)|
+|**-in**|Discovery master matrix input file. The output from Step 6|File|GSC.MasterMatrix.txt
+|**-out**|Filename for final genotyping matrix output|File|GSC.GenoMatrix.txt|
+|**-indel**|Turn on indel parsing|Flag|Off (SNPs only)|
 |**-mnHoDepth0**|Minimum depth required for calling a homozygote when the alternative allele depth = 0|Numeric|5|
 |**-mnHoDepth1**|Minimum depth required for calling a homozygote when the alternative allele depth = 1|Numeric|20|
 |**-mnHetDepth**|Minimum depth required for each allele when calling a heterozygote|Numeric|3|
@@ -393,28 +396,28 @@ perl GBS-SNP-CROP-7.pl -in GSC.MasterMatrix.txt -out GSC.GenotMatrix.txt -indel 
 ```
 
 **Inputs:**  
-* Variant discovery master matrix (.txt), created in Step 6.
+* Variant discovery master matrix, created in Step 6.
 
 **Outputs:**  
-* Final genotyping matrix (.txt).
+* Final genotyping matrix (filename declared via -out flag).
 
 **Requirements:**  
 * cpan modules Getopt::Long, List::Util, Parallel::ForkManager
 
 **Details:**
 
-In this step, the master matrix created in Step 6 is systematically pared down, based on a series of variant culling filters, to arrive at a final "Genotyping matrix" that contains only high-confidence variants (SNPs or SNPs + Indels) for all genotypes. First, the master list of potential variants is parsed based upon a flat criterion of independence, namely that a variant is retained for further consideration if and only if there exist independent reads of the putative secondary allele at a specified minimum depth (**`-mnHetDepth`**) across at least three genotypes. This simple requirement for independent instances of the secondary allele is an essential strategy for minimizing false declarations due to random sequencing and PCR errors, including strand bias errors.  
+In this step, the master matrix created in Step 6 is systematically pared down, based on a series of variant culling filters, to arrive at a final "Genotyping matrix" that contains only high-confidence variants (SNPs only or SNPs + Indels) for all genotypes. First, the master list of potential variants is parsed based upon a flat criterion of independence, namely that a variant is retained for further consideration if and only if there exist independent reads of the putative secondary allele at a specified minimum depth (**`-mnHetDepth`**) across at least three genotypes. This simple requirement for independent instances of the secondary allele is an essential strategy for minimizing false declarations due to random sequencing and PCR errors, including strand bias errors.  
 GBS-SNP-CROP considers only potential bi-allelic markers (i.e. it excludes multi-allelic variants) by imposing a population-level allele frequency filter via a user-defined Alternative Allele Strength parameter (**`-altStrength`**). For each potential variant position, this parameter considers the total read depth, across the whole population, of all detected alleles (four bases, plus primary and secondary indels, if present). A potential variant is retained for further downstream analysis if and only if it is strongly bi-allelic, that is if:
  
 ((2° 𝐴𝑙𝑙𝑒𝑙𝑒 𝐷𝑒𝑝𝑡h / (Total Depth - 1° 𝐷𝑒𝑝𝑡h)) > 𝑎𝑙𝑡𝑆𝑡𝑟𝑒𝑛𝑔𝑡h   
 
-For an diploid species, we suggest a minimum value of 0.80 for this parameter, though higher values may be imposed in the interest of stricter error control ([see Appendix B][10]).  
+For diploid species, we suggest a minimum value of 0.80 for this parameter, though higher values may be imposed in the interest of stricter error control ([see Appendix B][10]).  
 For calling heterozygotes, a given genotype must have a user-specified minimum read depth for each allele (**`-mnHetDepth`**); and the depth ratio of the lower-depth to the higher-depth allele must exceed a specified ploidy-appropriate threshold (**`-mnAlleleRatio`**; [see Appendix B][10]). The GBS-SNP-CROP genotyping criterion for homozygotes is more stringent, requiring a relatively high, user-specified minimum depth when the secondary allele count is zero (**```-mnHoDepth0```**) and an even higher depth when the secondary allele count is one (**`-mnHoDepth1`**) in an effort to reduce the rate of erroneous calls (i.e. true heterozygotes called as homozygous due to sampling bias [see Appendix B][10]). 
 Finally, users are able to retain only those variants with an average depth (D) within a specified range, as a means of deleting all markers with low coverage as well as those that are over-represented. In our example analysis, we accept only those SNPs such that 4 < D < 200. The lower bound of this range is in agreement with our **```-mnHetDepth```** of 3, a bare minimum depth for genotyping with any confidence. The upper bound is a value commensurate with what "over-representation" means in our particular dataset, namely that roughly 5% of the detected variants had an average read depth > 200.
 
 **Filter homolog variants:**
 
-GBS-SNP-CROP v.4.0 integrates a novel metric for filtering artifactual polymorphisms among homologs. Whether the result of gene duplication (intragenomic homology) or polyploidization (homology across subgenomes), the existence of multiple copies of highly-related but non-allelic sequences hampers reliable short-read genotyping due to the challenge of separating such sequences into their respective loci. This problem is further exacerbated by the absence of a reference genome, the very situation for which GBS-SNP-CROP was intended. To address this fundamental issue and help users distinguish real allelic variation from apparent polymorphism due to homology (i.e. homolog variants), GBS-SNP-CROP now calculates for each called variant the mean allele depth ratio observed across all heterozygous individuals. Following the strategy described by McKinney et al. (2017), the deviation of this ratio from its expected value (1:1) is expressed as a Z-score, based on a binomial distribution with p = 0.5. For each locus i, the standard deviation is calculated as: `σi = sqrt(np*(1-p))`,
+Starting with v.4.0, GBS-SNP-CROP integrates a novel metric for filtering artifactual polymorphisms among homologs. Whether the result of gene duplication (intragenomic homology) or polyploidization (homology across subgenomes), the existence of multiple copies of highly-related but non-allelic sequences hampers reliable short-read genotyping due to the challenge of separating such sequences into their respective loci. This problem is further exacerbated by the absence of a reference genome, the very situation for which GBS-SNP-CROP was intended. To address this fundamental issue and help users distinguish real allelic variation from apparent polymorphism due to homology (i.e. homolog variants), GBS-SNP-CROP now calculates for each called variant the mean allele depth ratio observed across all heterozygous individuals. Following the strategy described by McKinney et al. (2017), the deviation of this ratio from its expected value (1:1) is expressed as a Z-score, based on a binomial distribution with p = 0.5. For each locus i, the standard deviation is calculated as: `σi = sqrt(np*(1-p))`,
 where n is the total number of reads summed over all heterozygous individuals.  The Z-score for each locus then follows as: `Zi = ((n/2)-nA)/σi`, where nA is the total number of reads for one of the two alleles, summed over all heterozygous individuals. Using these Z-scores, reported in a new column in the pipeline's final genotyping matrix, users can now identify and filter likely homolog variants (i.e. false/artifactual polymorphisms). While McKinney et al. suggest a threshold of |Zi| < 7 for declaring diploid loci, we suggest a more conservative threshold of |Zi| < 5. To further support filtering of likely homolog variants, an additional column reporting the minor allele frequency (MAF) for each called variant is also reported in the final genotyping matrix. By integrating metrics to enable the identification of likely homolog variants, GBS-SNP-CROP is better suited for reliable variant calling in polyploid species, thereby filling an important gap among bioinformatic tools for plant scientists.
 
 **The final genotyping matrix:**
@@ -425,8 +428,8 @@ To facilitate the characterization of those high-confidence variants that satisf
 ***
 ## DOWNSTREAM TOOLS
 
-### Script 8: Creating input files for downstream analyses.
-**Help: GBS-SNP-CROP-8.pl**
+## Script 8: Create input files for downstream analyses
+**Help: perl GBS-SNP-CROP-8.pl**
 
 **Arguments:**
 
@@ -435,18 +438,18 @@ To facilitate the characterization of those high-confidence variants that satisf
 |**-in**|Final genotyping matrix input file|File|GSC.GenoMatrix.txt|
 |**-out**|Output label name without extension|String|GSC|
 |**-b**|BarcodeID file name [See Appendix A][9]|File|--|
-|**-formats**|The name(s) (R, Tassel, Plink, vcf, H) for which the GBS-SNP-CROP final genotyping matrix should be converted. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below|String|R,T,P,V,H|
+|**-formats**|The desired formats (R, Tassel, Plink, vcf, H) into which the GBS-SNP-CROP final genotyping matrix should be converted. If more than one format is desired, the names should be separated by commas without any space, as in the examples shown below|String|R,T,P,V,H|
 
 **UNIX command example:**
 ```bash
-# Creating input files for R, Tassel GUI, PLINK, VCF format and Heterozygous loci depth ratio
+# Converting the genotyping matrix into R, Tassel GUI, PLINK, VCF, and Heterozygous loci depth ratio formats
 perl GBS-SNP-CROP-8.pl -in GSC.GenoMatrix.txt -out GSC -b BarcodeID.txt -formats R,T,P,V,H
-# Creating an input file only for Tassel GUI
+# COnverting the genotyping matrix into an input file appropriate for Tassel GUI only
 perl GBS-SNP-CROP-8.pl -in GSC.GenoMatrix.txt -out GSC -b BarcodeID.txt -formats Tassel
 ```
 
 **Inputs:**  
-* Final genotyping matrix (.txt), created in Step 7.
+* Final genotyping matrix, created in Step 7.
 
 **Outputs:**
 * R-compatible final genotyping matrix **(SNPs + Indels)** (*output*.R.txt);  
@@ -455,20 +458,23 @@ perl GBS-SNP-CROP-8.pl -in GSC.GenoMatrix.txt -out GSC -b BarcodeID.txt -formats
 * GBS-SNP-CROP final genotyping matrix **(SNPs + Indels)** in VCF format (*output*.vcf)
 * A matrix of allele depth ratios at all heterozygous loci **(SNPs + Indels)**, for use as input to PloidyVisualizer.R, as described below (*output*.HetFreq.txt)
 
+**Requirements:**  
+* cpan module Getopt::Long
+
 **Details:**
 
-To transform the final genotyping matrix into forms appropriate for downstream analyses via familiar software packages, specifically R (input matrix), TASSEL GUI (HapMap file), PLINK (.tped file) or convert to VCF format.  
-Based on the output formats specified by the user, this script converts the final SNP genotyping matrix from Step 7 into:  
+The purpose of this script is to facilitate the conversion of the final genotyping matrix into forms appropriate for downstream analyses via familiar software packages, specifically R (input matrix), TASSEL GUI (HapMap file), PLINK (.tped file) or convert to VCF format.  
+Based on the output formats specified by the user, this script can convert the final SNP genotyping matrix from Step 7 into:  
 * A version appropriate for diversity analyses within R (R Development Core Team, 2013) (e.g. calculating distance metrics, generating cladograms, etc.), achieved by replacing primary homozygotes with 0, heterozygotes with 0.5, secondary homozygotes with 1, and unassignable genotypes with “NA”;  
 * A HapMap file for use as input into Tassel GUI (Glaubitz et al., 2014), allowing users to easily access the functionality of that software package for forward analysis; 
 * The transposed .tped file required by the whole genome association analysis toolset PLINK (Purcell et al., 2007);
-* The VCF (Variant Call Format) version 4.1.
+* VCF (Variant Call Format) version 4.1.
 * A matrix of allele depth ratios for all heterozygous loci. The resulting file (GSC.HetFreq.txt) can be parsed using the PloidyVisualizer.R, an R script that generates allele depth distribution plots that provide insight into the ploidy levels of individual genotypes. Please see link for more details.
-
-### Script 9: Provide descriptors for all called variants 
+***
+## Script 9: Provide descriptors for all called variants 
 *Only for Mock Reference analysis*  
 
-**Help: GBS-SNP-CROP-9.pl**
+**Help: perl GBS-SNP-CROP-9.pl**
 
 **Arguments:**
 
@@ -496,9 +502,9 @@ To better support user decision-making in applying subsequent filters based on t
 ***
 ### DIRECTORY STRUCTURE CREATED BY GBS-SNP-CROP
 
-The figure below presents the structure of all directories created by GBS-SNP-CROP over the course of the analysis and is intended to help users navigate efficiently during pipeline execution. Starting with the raw reads (fastq.gz files) in directory “Raw GBS data”, Step 1 creates and populates several subdirectories: 1) "parsed" contains the parsed paired-end FASTQ files with barcode-annotated headers; 2) “singles” contains the parsed, unpaired R1 reads, with barcode-annotated headers; 2) “distribs” contains text files of read length distribution summaries; and 4) “summaries" contains text files of parsing summary information from Step 1. After Step 1 is completed, users should move to the “parsed” directory to execute Steps 2 and 3.  
-Inside the “demultiplexed” directory, created in Step 3, users will run all subsequent Steps (4, 5, 6 and 7). Step 4 creates the FASTA files (both PEAR-assembled and manually-stitched) used to assemble the Mock Reference and save them in the “fastaForRef” directory. Step 4 also creates two Mock References (*Cluster.fasta and *Genome.fasta), both stored in the “demultiplexed” directory. Finally, Step 4 generates a log file (Pear.log) that contains all summary results from both PEAR (Zhang et al., 2014) assembly and manual read stitching; this file is also saved to the "demultiplexed" directory.  
-After mapping all genotype-specific high quality reads to the chosen reference sequence, Step 5 writes all alignment files (.BAM and .BAM.BAI) to the “alignments” directory. At the end of Step 6, after all mpileup files have been parsed and the SNP discovery master matrix created, the alignment summary (.mpileup) and count (*count.txt) files for each genotype can be found in the “mpileup” directory. Finally, in the end (Step 7), both the SNP master matrix and the SNP genotyping matrix can be found inside the “variants” directory, within which the optional downstream scripts may be executed.
+The figure below presents the structure of all directories created by GBS-SNP-CROP over the course of the analysis and is intended to help users navigate efficiently during pipeline execution. Starting with the raw reads (fastq.gz files) in directory “Raw GBS data”, Step 1 creates and populates several sub-directories: 1) "parsed" contains the parsed paired-end FASTQ files with barcode-annotated headers; 2) “singles” contains the parsed, unpaired R1 reads, with barcode-annotated headers; 2) “distribs” contains text files of read length distribution summaries; and 4) “summaries" contains text files of parsing summary information from Step 1. After Step 1 is completed, users should move to the “parsed” directory to execute Steps 2 and 3.  
+Inside the “demultiplexed” sub-directory, created in Step 3, users will run all subsequent Steps (4 - 7). Step 4 creates the FASTA files (both PEAR-assembled and manually-stitched) used to assemble the Mock Reference and saves them in the “fastaForRef” directory. Step 4 also creates two Mock References (*Cluster.fasta and *Genome.fasta), both stored in the “demultiplexed” directory. Finally, in the case of PE data, Step 4 generates a log file (Pear.log) that contains all summary results from both PEAR (Zhang et al., 2014) assembly and manual read stitching; this file is also saved to the "demultiplexed" directory.  
+After mapping all genotype-specific high quality reads to the chosen reference sequence, Step 5 writes all alignment files (.BAM and .BAM.BAI) to the “alignments” sub-directory. At the end of Step 6, after all mpileup files have been parsed and the SNP discovery master matrix created, the alignment summary (.mpileup) and count (*count.txt) files for each genotype can be found in the “mpileup” sub-directory. Finally, in the end (Step 7), both the master matrix and the genotyping matrix can be found inside the “variants” sub-directory, within which the optional downstream scripts may be executed.
 ![](https://user-images.githubusercontent.com/14127603/36384305-db861abe-155c-11e8-8388-02429d093c5d.jpg)
 ***
 ### REFERENCES
