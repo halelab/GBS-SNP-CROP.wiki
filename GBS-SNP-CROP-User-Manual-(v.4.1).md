@@ -482,11 +482,11 @@ Based on the output formats specified by the user, this script can convert the f
 |---|---|---|---|
 |**-in**|Final genotyping matrix input file|File|GSC.GenoMatrix.txt|
 |**-out**|Output label name without extension|String|GSC|
-|**-ref**|Reference FASTA file (the Cluster Mock Reference)|File|GSC.MR.Cluster.fa|
+|**-ref**|Reference FASTA file (the Cluster Mock Reference)|File|GSC.MR.Clusters.fa|
 
 **UNIX command example:**
 ```bash
-perl GBS-SNP-CROP-9.pl -in GSC.GenoMatrix.txt -out GSC -ref GSC.MR.Cluster.fa
+perl GBS-SNP-CROP-9.pl -in GSC.GenoMatrix.txt -out GSC -ref GSC.MR.Clusters.fa
 ```
 
 **Inputs:**  
