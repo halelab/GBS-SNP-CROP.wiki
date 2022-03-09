@@ -16,7 +16,7 @@ AAAAAA	geno4	NO
 
 The barcode sequences in the first column of the barcode ID file is used exclusively in Stage 1; all subsequent analyses are based on genotype names (second column).
 
-**4. I am starting with data that has already been demultiplexed, and I do not have the previous barcode information. Can I start at Stage 2 of GBS-SNP-CROP? How should I create my barcode ID file?**
+**4. I am starting with data that has already been demultiplexed, and I do not have the previous barcode information. Can I start at Stage 2 of GBS-SNP-CROP? How should I create my barcode ID file?**   
 No problem! The barcode sequences in the first column of the barcodeID file is used exclusively in Stage 1; all subsequent analyses are based on genotype names (second column). So, as explained in FAQ #3 above, you can simply create a barcodeID file with dummy strings/barcodes in the first column and the full set of genotypes you wish to parse in the second column. For example:
 
 AAAAAA	geno1	NO   
